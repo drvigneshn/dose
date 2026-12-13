@@ -66,6 +66,8 @@ Created by Dr Vignesh N, paediatrician. A PediaOS tool.
 - `screenshot-2-drug-card.png`: amoxiclav card with every strength.
 - `screenshot-3-cough-syrups.png`: cough-syrup tab.
 - `screenshot-4-iv-infusion.png`: ceftriaxone with dilution and infusion rate.
+- `screenshot-5-night-quick-glance.png`: night (dark) mode, quick glance.
+- `screenshot-6-night-drug-card.png`: night mode, paracetamol card.
 - App icon for the listing (512×512): `../icon-maskable-512.png` (full-bleed; Play rounds the corners).
 
 Screenshots are 1080×2160. Play needs at least 2 phone screenshots.
