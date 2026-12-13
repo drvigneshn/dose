@@ -77,7 +77,7 @@ li{margin:2px 0}
 .qcat{display:flex;align-items:center;gap:8px;padding:10px 14px 4px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);break-after:avoid}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 76px;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;break-inside:avoid}
 .qrow:hover{background:var(--panel)}.qrow:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.qn{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.qn b{font-size:15.5px;font-weight:600}.qn small{font-size:12.5px;color:var(--mute)}
+.qn{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.qn b{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:7px}.qn b .dot{width:8px;height:8px}.qn small{padding-left:15px}.qn small{font-size:12.5px;color:var(--mute)}
 .qm,.qd{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
 .qm b{font-size:18px}.qm small,.qd small{font-size:11.5px;color:var(--mute)}
 .qd b{font-size:17px;color:var(--acc)}.qd small{white-space:normal;line-height:1.25}
@@ -104,7 +104,7 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion <span class="vbadge">v1.1.1</span></h1></div>
+  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion <span class="vbadge">v1.1.2</span></h1></div>
   <p class="sub">Enter the child's weight. Every card recalculates the dose per kg, caps it at the maximum, and converts it into ml or tablets for each strength on the shelf.</p>
 </header>
 
@@ -128,7 +128,7 @@ footer a{color:var(--acc)}
     <div class="qhead"><b id="qh">Quick glance</b><span id="qsub"></span></div>
     <div class="qcols" aria-hidden="true"><span>Drug</span><span>Dose</span><span>Give</span></div>
     <div class="qlist" id="quick"></div>
-    <p class="qfoot">Dose = usual dose for this weight; Give = volume or tablets at the strength shown under it. Usual dose at the commonest strength, capped at the maximum. Tap a drug for the full range, other strengths, regimens and cautions.</p>
+    <p class="qfoot">Most prescribed first; the dot shows the group (orange fever, blue cough, purple allergy, green antibiotics). Dose = usual dose for this weight; Give = volume or tablets at the strength shown under it. Usual dose at the commonest strength, capped at the maximum. Tap a drug for the full range, other strengths, regimens and cautions.</p>
   </section>
   <h2 class="sec" id="details">All details</h2>
   <div class="cats" id="cats" role="group" aria-label="Drug groups"></div>
@@ -139,7 +139,7 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.1.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.1.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -304,6 +304,8 @@ const QS={pcm:'Suspension 250',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Sy
  cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
  ctr:'1 g vial',gen:'Inj 10',amk:'Inj 100'};
 const QU={gen:5,amk:15};
+const ORDER=['pcm','ibu','amx','amc','cet','azi','cfx','lcz','amb','mef','cpd','met','cxm','ctx','cfl','cla','lev','dxm','brx','cpm','hyd','pro','ctr','gen','amk'];
+D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 
 const $=s=>document.querySelector(s);
@@ -355,7 +357,7 @@ function glance(x,w){
 }
 function qrow(x){
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':' TMP'):'';
-  return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${x.n}</b><small>${FQ[g.r.n]}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}</small></span>
+  return `<button class="qrow" data-go="${x.id}"><span class="qn"><b><span class="dot" style="background:var(${CATS.find(c=>c.id===x.cat).c})"></span>${x.n}</b><small>${FQ[g.r.n]}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}</small></span>
   <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${what?what.trim()+' ':''}${g.cap?'max dose':''}</small></span>
   <span class="qd"><b>${g.amt}</b><small>${g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
@@ -382,7 +384,7 @@ function card(x){
 function render(){
   const q=st.q.trim().toLowerCase();
   const ql=D.filter(x=>!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q));
-  $('#quick').innerHTML=ql.length?CATS.filter(c=>c.c).map(c=>{const xs=ql.filter(x=>x.cat===c.id);return xs.length?`<div class="qcat"><span class="dot" style="background:var(${c.c})"></span>${c.n}</div>`+xs.map(qrow).join(''):''}).join(''):'<p class="qfoot">No drug matches that search.</p>';
+  $('#quick').innerHTML=ql.length?ql.map(qrow).join(''):'<p class="qfoot">No drug matches that search.</p>';
   $('#qsub').textContent=st.w>0?`${st.w} kg · ${ql.length} drugs`:'';
   const list=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
   $('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No drug matches that search. Try a generic name such as "cefixime" or a combination partner such as "montelukast".</p>';
