@@ -26,7 +26,7 @@ shows its dose in mg and the volume or tablet to give, using strengths sold in
 India.
 
 WHAT IT DOES
-• Quick glance: the dose and ml for 40 common paediatric drugs on one screen,
+• Quick glance: the dose and ml for over 35 common paediatric drugs on one screen,
   ordered paracetamol and ibuprofen, antihistamines, cough and wheeze, oral
   antibiotics, then injectables.
 • Every dose labelled mg/kg/dose or mg/kg/day, with the maximum dose applied.
@@ -70,7 +70,7 @@ Created by Dr Vignesh N, paediatrician. A PediaOS tool.
 - `screenshot-6-night-drug-card.png`: night mode, paracetamol card.
 - App icon for the listing (512×512): `../icon-maskable-512.png` (full-bleed; Play rounds the corners).
 
-Screenshots are 1080×2160. Play needs at least 2 phone screenshots.
+Screenshots are 1080×1920 (9:16). Play needs 2–8 phone screenshots; 4 or more at 1080 px qualify for promotion.
 
 ---
 
