@@ -1,10 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.pediaos.dose.twa",
-    "sha256_cert_fingerprints": [
-      "FD:CC:9F:1D:1E:2E:73:87:15:42:68:08:3E:95:D8:94:79:96:4F:EC:6C:58:6C:36:E8:B1:70:99:57:C7:49:87"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pediaos.dose.twa",
+      "sha256_cert_fingerprints": [
+        "FD:CC:9F:1D:1E:2E:73:87:15:42:68:08:3E:95:D8:94:79:96:4F:EC:6C:58:6C:36:E8:B1:70:99:57:C7:49:87",
+        "22:D3:1B:76:94:3D:1A:63:16:96:AD:C4:2F:8A:DB:37:2F:21:15:8D:07:F5:01:A7:83:B6:59:98:0C:12:D8:82"
+      ]
+    }
   }
-}]
+]
