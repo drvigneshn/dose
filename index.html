@@ -217,7 +217,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.9.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.9.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -493,7 +493,7 @@ const fq=r=>r.fq||FQ[r.n];
    the syrup volume is set by whichever ingredient reaches its dose first. Compositions from Indian pharmacy listings, Dec 2026. */
 const K={dxm:{n:'Dextromethorphan',k:1/3,kl:'1 mg/kg/day ÷ 3',mx:10,age:48},cpm:{n:'Chlorpheniramine',k:0.1,mx:4,age:24},pro:{n:'Promethazine',k:0.1,mx:10,age:24},
  lev:{n:'Levodropropizine',k:1,mx:60,age:24},amb:{n:'Ambroxol',k:0.5,kl:'1.5 mg/kg/day ÷ 3',mx:30},lsb:{n:'Levosalbutamol',k:0.075,mx:2,age:24},
- gua:{n:'Guaifenesin'},amc:{n:'Ammonium chloride'},lcp:{n:'Levocloperastine'},
+ gua:{n:'Guaifenesin'},amc:{n:'Ammonium chloride'},lcp:{n:'Levocloperastine',k:1,mx:20,age:24,kl:'1 mg/kg/dose'},
  lcz:{n:'Levocetirizine',k:0.125,mx:m=>m!=null&&m>=144?5:2.5,age:24,kl:'0.125 mg/kg/day'},
  mtk:{n:'Montelukast',fix:(w,m)=>m!=null?(m<72?4:m<180?5:10):(w<20?4:w<45?5:10),age:6,kl:'fixed by age'}};
 const S=[
@@ -503,7 +503,7 @@ const S=[
  {id:'gdx',b:'Grilinctus DX',t:'Dry cough',i:{dxm:10,cpm:2}},
  {id:'gri',b:'Grilinctus',t:'Cough with cold',i:{dxm:5,cpm:2.5,gua:50,amc:60}},
  {id:'res',b:'Reswas',t:'Dry cough',i:{lev:30,cpm:2}},
- {id:'grl',b:'Grilinctus L',t:'Dry cough',i:{lcp:20},label:'No weight-based dose in the references: follow the label.'},
+ {id:'grl',b:'Grilinctus L',t:'Dry cough',i:{lcp:20},note:'Not in Meharban Singh. 1 mg/kg/dose 3 times a day from 2 y (EDQM review), adult 20 mg 3 times a day.'},
  {id:'aml',b:'Ambrolite Levo',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
  {id:'tls',b:'Tixylix LS',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
  {id:'phe',b:'Phenergan',t:'Allergy, sedation',i:{pro:5},note:'Night-time sedation: 0.5 mg/kg/dose once at night (see Promethazine).'},
