@@ -9,9 +9,14 @@ antihistamines, antimicrobials). Single page, no build step: `index.html` holds 
 - Product page on the company site: `dose-companion.html` in repo `drvigneshn/pediaos`.
 
 ## Versioning — bump on every change, keep in sync
-1. Header badge `<span class="vbadge">vX.Y.Z</span>` in `index.html`
-2. Footer `<span class="ver">vX.Y.Z</span>` in `index.html`
-3. `sw.js` `const CACHE = 'dose-vX.Y.Z';` (pushes the update to installed users; source of truth)
+1. Footer `<span class="ver">vX.Y.Z</span>` in `index.html`
+2. `sw.js` `const CACHE = 'dose-vX.Y.Z';` (pushes the update to installed users; source of truth)
+
+The header no longer carries a version badge (removed in v1.2.1: it competed with the title; see DESIGN.md).
+
+## Design
+Read `DESIGN.md` before UI changes: product character, tokens, type scale (12px floor), radii,
+44px targets, and the layout rules for the control bar, Quick glance and detail cards.
 
 `sw.js` must only delete its own `dose-` caches.
 
