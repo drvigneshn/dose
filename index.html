@@ -43,13 +43,13 @@ button{font:inherit;cursor:pointer}
 .pre:hover{border-color:var(--frame)}.pre[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
 #q{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink)}
 #q:focus-visible,.pre:focus-visible,.cat:focus-visible,.rg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.cats{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px 8px}
-.cat{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:500}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding-block:12px 10px}
+.cat{min-height:44px;padding:0 14px;font-size:var(--t-m);border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:500}
 .cat[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .note{font-size:14px;color:var(--mute);margin:4px 0 0}
 .empty{padding:40px 0;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px;padding-block:12px 40px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px;padding-block:14px 40px;align-items:start}
 .card{border:1px solid var(--line);border-radius:var(--r-l);padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .card h2{font-size:20px;margin:0;line-height:1.2}
@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px;font-size:14px}
 li{margin:2px 0}
 .fdc{font-size:var(--t-xs);color:var(--warn);font-weight:600;margin-left:4px}
 .ci{font-size:13.5px;color:var(--warn);background:var(--warnbg);border-radius:var(--r-m);padding:8px 10px;margin:0}
-.quick{border:2px solid var(--frame);border-radius:var(--r-l);overflow:hidden;margin:14px 0 6px}
+.quick{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;margin:4px 0 8px}
 .qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:10px 14px;background:var(--navy);color:var(--onnavy)}
 .qhead b{font-size:17px}.qhead span{font-size:13px}
 .qlist{columns:360px;column-gap:0;column-rule:1px solid var(--line)}
@@ -135,14 +135,14 @@ footer a{color:var(--acc)}
 
 <main class="wrap">
   <p class="note" id="wnote" role="status">For children beyond the newborn period.</p>
+  <div class="cats" id="cats" role="group" aria-label="Filter by drug group"></div>
   <section class="quick" aria-labelledby="qh">
     <div class="qhead"><b id="qh">Quick glance</b><span id="qsub" aria-live="polite"></span></div>
     <div class="qcols" aria-hidden="true"><span>Drug</span><span>Dose</span><span>Give</span></div>
     <div class="qlist" id="quick"></div>
-    <p class="qfoot">Usual dose at the commonest strength, capped at the maximum. Tap a drug for the range, other strengths and cautions.</p>
   </section>
-  <h2 class="sec" id="details">All details</h2>
-  <div class="cats" id="cats" role="group" aria-label="Drug groups"></div>
+  <p class="note">Usual dose at the commonest strength, capped at the maximum. Tap a drug for the range, other strengths and cautions.</p>
+  <h2 class="sec" id="details">Details</h2>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -150,17 +150,17 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.2.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.2.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
 {
 const CATS=[
- {id:'all',n:'All drugs'},
- {id:'ap',n:'Antipyretics',c:'--c1'},
- {id:'at',n:'Antitussives & mucolytics',c:'--c2'},
- {id:'ah',n:'Antihistamines',c:'--c3'},
- {id:'am',n:'Antimicrobials',c:'--c4'}];
+ {id:'all',n:'All'},
+ {id:'ap',n:'Fever & pain',c:'--c1'},
+ {id:'at',n:'Cough & cold',c:'--c2'},
+ {id:'ah',n:'Allergy',c:'--c3'},
+ {id:'am',n:'Antibiotics',c:'--c4'}];
 
 /* regimen: b = 'dose' (mg/kg/dose) or 'day' (mg/kg/day, divided into n), n = doses per day, mx = max mg/dose, md = max mg/day, rt = route
    form: c = mg per ml (u:'ml') or mg per unit (u:'tab' | 'supp'), rt = route */
@@ -394,15 +394,15 @@ function card(x){
 }
 function render(){
   const q=st.q.trim().toLowerCase();
-  const ql=D.filter(x=>!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q));
-  $('#quick').innerHTML=ql.length?ql.map(qrow).join(''):`<p class="qfoot">No drug matches “${st.q.trim().replace(/[<>&"]/g,'')}”. Try a generic name, e.g. cefixime.</p><button class="clr" type="button">Clear search</button>`;
+  const ql=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
+  $('#quick').innerHTML=ql.length?ql.map(qrow).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
   $('.qcols').hidden=!ql.length;
   $('#qsub').textContent=st.bad?'':`${st.w} kg · ${ql.length} drug${ql.length===1?'':'s'}`;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(!st.bad&&+b.dataset.w===st.w)));
   const m=$('main');m.classList.toggle('stale',st.bad);$('.quick').inert=st.bad;$('#grid').inert=st.bad;
   $('.wt').toggleAttribute('data-bad',st.bad);$('#w').setAttribute('aria-invalid',String(st.bad));
   const list=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
-  $('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No drug matches that search.</p>';
+  $('#grid').innerHTML=list.map(card).join('');$('#details').hidden=!list.length;
   $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${st.cat===c.id}">${c.c?`<span class="dot" style="background:var(${c.c})"></span>`:''}${c.n}</button>`).join('');
   const n=$('#wnote');n.classList.toggle('err',st.bad);n.textContent=st.bad?'Enter a weight from 1 to 150 kg. Doses are hidden until then.':'For children beyond the newborn period.';
 }
@@ -410,7 +410,7 @@ $('#w').value=st.w;
 $('#w').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.bad=!(v>=1&&v<=150);if(!st.bad){st.w=v;save()}render()});
 document.addEventListener('click',e=>{
   const p=e.target.closest('.pre');if(p){st.w=+p.dataset.w;st.bad=false;$('#w').value=st.w;save();render();return}
-  if(e.target.closest('.clr')){st.q='';$('#q').value='';render();$('#q').focus();return}
+  if(e.target.closest('.clr')){st.q='';st.cat='all';$('#q').value='';save();render();$('#q').focus();return}
   const c=e.target.closest('.cat');if(c){st.cat=c.dataset.c;save();render();return}
   const g=e.target.closest('.rg');if(g){st.reg[g.dataset.d]=+g.dataset.i;render();return}
   const o=e.target.closest('.qrow');if(o){if(st.cat!=='all'){st.cat='all';render()}const el=document.getElementById('d-'+o.dataset.go);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.classList.add('flash');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),1800)}}
