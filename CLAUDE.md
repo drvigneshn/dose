@@ -16,6 +16,10 @@ antihistamines, antimicrobials). Single page, no build step: `index.html` holds 
   `src` (book page shown on the card) and `nq:1` hides it from the quick glance (still in the cards and search).
 - Cough syrups: `S` (brand, `i` = mg per 5 ml) and `K` (per-ingredient mg/kg/dose and cap). The volume is set by the
   ingredient that reaches its dose first. Shown under the "Cough syrups" chip (`cat:'cs'`).
+- Syrup items: `u:'tab'` (per tab instead of per 5 ml), `by` (ingredient that fixes the dose, e.g. montelukast by age),
+  `f` (frequency text), `lab` ([fromMonths, toMonths, text] label age range). `CSD` lists single drugs (montelukast)
+  also shown under Cough syrups. `AGED` entries can return `{mg,n}` (fixed), `{md}` (daily cap) or overrides with `t`
+  (e.g. salbutamol max 4 mg, acyclovir 10 mg/kg/dose from 12 y).
 - Tapping a quick-glance row opens `#sheet` (dialog) with that drug's card; `st.open` keeps it in sync on re-render.
 - `QX` = ml above which the quick glance switches to the stronger syrup (amoxiclav 228 → 457 above 7.5 ml).
 - Disclaimer dialog `#gate` re-shows every 6 h (`localStorage pdc-ack`). Escape does not dismiss it.
