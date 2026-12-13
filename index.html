@@ -85,6 +85,7 @@ h3{font-size:13px;font-weight:600;margin:0 0 4px;color:var(--mute)}
 ul{margin:0;padding-left:18px;font-size:14px}
 li{margin:2px 0}
 .fdc{font-size:var(--t-xs);color:var(--warn);font-weight:600;margin-left:4px}
+.pk{display:block;font-size:var(--t-xs);color:var(--mute);white-space:nowrap}
 .card .src{color:var(--mute);font-size:var(--t-xs);margin:0}
 #sheet{border:0;padding:0 0 12px;max-width:640px;width:calc(100% - 24px);max-height:88vh;border-radius:var(--r-l);background:var(--bg);color:var(--ink);overscroll-behavior:contain}
 #sheet::backdrop{background:rgb(10 20 40/.6)}
@@ -214,7 +215,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.8.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.8.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -339,7 +340,7 @@ const D=[
     {l:'Enteric fever',b:'dose',lo:20,hi:20,n:1,f:'once daily × 7 days',mx:1000,md:1000,rt:'po'}],
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Suspension 200 mg/5 ml',c:40,u:'ml',rt:'po'},{n:'Tab 100 mg (kid)',c:100,u:'tab',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:['Azithromycin 250 mg + Cefixime 200 mg tab <span class="fdc">FDC</span>'],
- ci:'Avoid under 6 months. Give 1 h before or 2 h after food. Caution with QT prolongation. Book alternative: 10 mg/kg day 1, then 5 mg/kg days 2–5.'},
+ ci:'Avoid under 6 months. Give 1 h before or 2 h after food. Caution with QT prolongation. Book alternative: 10 mg/kg/dose on day 1, then 5 mg/kg/dose on days 2–5.'},
 {id:'cfx',src:'Meharban Singh, p. 36',cat:'am',n:'Cefixime',cl:'3rd-generation oral cephalosporin',
  r:[{l:'Standard',b:'day',lo:8,hi:10,n:2,f:'every 12 h (or once daily)',mx:200,md:400,rt:'po'},
     {l:'Enteric fever',b:'day',lo:15,hi:20,n:2,f:'every 12 h × 14 days',mx:400,md:800,rt:'po'}],
@@ -439,7 +440,7 @@ const D=[
  fm:[{n:'250 mg vial in 10 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},{n:'500 mg vial in 20 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},
      {n:'Suspension 400 mg/5 ml',c:80,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},{n:'Tab 800 mg',c:800,u:'tab',rt:'po'}],
  co:[],
- ci:'For chickenpox, not indicated under 2 years. From 12 years, HSV encephalitis is 10 mg/kg every 8 h. Keep well hydrated; reduce in renal impairment.'},
+ ci:'For chickenpox, not indicated under 2 years. From 12 years, HSV encephalitis is 10 mg/kg/dose every 8 h. Keep well hydrated; reduce in renal impairment.'},
 {id:'cps',src:'Meharban Singh, p. 37',cat:'iv',n:'Cefoperazone-sulbactam',cl:'3rd-generation cephalosporin + β-lactamase inhibitor (IV)',dose:'combined drug',
  r:[{l:'Serious infection',b:'day',lo:160,hi:160,n:2,f:'every 12 h (or split every 8 h)',mx:4000,md:8000,rt:'iv'},
     {l:'Standard',b:'day',lo:40,hi:80,n:2,f:'every 12 h (or every 6–8 h)',mx:4000,md:8000,rt:'iv'}],
@@ -482,8 +483,8 @@ const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 const fq=r=>r.fq||FQ[r.n];
 /* combination cough syrups. i = mg per 5 ml. Dose per ingredient (mg/kg/dose, 3 times a day) and cap per dose;
    the syrup volume is set by whichever ingredient reaches its dose first. Compositions from Indian pharmacy listings, Dec 2026. */
-const K={dxm:{n:'Dextromethorphan',k:1/3,mx:10,age:48},cpm:{n:'Chlorpheniramine',k:0.1,mx:4,age:24},pro:{n:'Promethazine',k:0.1,mx:10,age:24},
- lev:{n:'Levodropropizine',k:1,mx:60,age:24},amb:{n:'Ambroxol',k:0.5,mx:30},lsb:{n:'Levosalbutamol',k:0.075,mx:2,age:24},
+const K={dxm:{n:'Dextromethorphan',k:1/3,kl:'1 mg/kg/day ÷ 3',mx:10,age:48},cpm:{n:'Chlorpheniramine',k:0.1,mx:4,age:24},pro:{n:'Promethazine',k:0.1,mx:10,age:24},
+ lev:{n:'Levodropropizine',k:1,mx:60,age:24},amb:{n:'Ambroxol',k:0.5,kl:'1.5 mg/kg/day ÷ 3',mx:30},lsb:{n:'Levosalbutamol',k:0.075,mx:2,age:24},
  gua:{n:'Guaifenesin'},amc:{n:'Ammonium chloride'},lcp:{n:'Levocloperastine'}};
 const S=[
  {id:'cdx',b:'Cofstop CDX',t:'Dry cough',i:{dxm:10,cpm:2}},
@@ -495,7 +496,7 @@ const S=[
  {id:'grl',b:'Grilinctus L',t:'Dry cough',i:{lcp:20},label:'No weight-based dose in the references: follow the label.'},
  {id:'aml',b:'Ambrolite Levo',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
  {id:'tls',b:'Tixylix LS',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
- {id:'phe',b:'Phenergan',t:'Allergy, sedation',i:{pro:5},note:'Night-time sedation: 0.5 mg/kg once at night (see Promethazine).'}];
+ {id:'phe',b:'Phenergan',t:'Allergy, sedation',i:{pro:5},note:'Night-time sedation: 0.5 mg/kg/dose once at night (see Promethazine).'}];
 const comp=s=>Object.entries(s.i).map(([k,v])=>`${K[k].n} ${v} mg`).join(' + ')+' /5 ml';
 const sMin=s=>Math.max(0,...Object.keys(s.i).map(k=>K[k].age||0));
 const sYoung=s=>st.ageM!=null&&st.ageM<sMin(s);
@@ -599,7 +600,7 @@ function srow(s){
 function scard(s,sheet){
   const d=sDose(s,st.w),m=sMin(s);
   const rows=Object.entries(s.i).map(([k,v])=>{const a=K[k],got=d?d.ml*v/5:null,want=a.k?Math.min(a.k*st.w,a.mx):null;
-    return `<tr${d&&d.lim===k?' class="use"':''}><td>${a.n} ${v} mg${d&&d.lim===k?' <span class="tag">limits</span>':''}</td><td class="mono">${got!=null?fmtMg(got)+' mg':'—'}</td><td class="mono">${want!=null?fmtMg(want)+' mg':'—'}</td></tr>`}).join('');
+    return `<tr${d&&d.lim===k?' class="use"':''}><td>${a.n} ${v} mg${d&&d.lim===k?' <span class="tag">limits</span>':''}</td><td class="mono">${got!=null?fmtMg(got)+' mg':'—'}</td><td class="mono">${want!=null?fmtMg(want)+' mg<small class="pk">'+(a.kl||(+a.k.toFixed(3))+' mg/kg/dose')+(a.k*st.w>a.mx?', max':'')+'</small>':'—'}</td></tr>`}).join('');
   return `<article class="card" ${sheet?'':`id="d-${s.id}" `}tabindex="-1" aria-label="${s.b}">
   <div class="top"><h2>${s.b}</h2><span class="cls"><span class="dot" style="background:var(--c2)"></span>Cough syrup · ${s.t}</span></div>
   ${sYoung(s)?`<p class="ban">Not for this child (${ageTxt(st.ageM)}): avoid under ${minTxt(m)}.</p>`:''}
@@ -614,9 +615,9 @@ function qrow(x){
   const dot=`<span class="dot" style="background:var(${CATS.find(c=>c.id===x.cat).c})"></span>`;
   if(tooYoung(x))return `<button class="qrow off" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(x.r[0])}</small></span><span class="qno">Avoid<small>${MINAGE[x.id][1].toLowerCase()}</small></span></button>`;
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':x.dose.startsWith('comb')?' combined':' TMP'):'';
-  const from=st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'';
+  const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?' · <span class="from">dose by age</span>':'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
-  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?'(by age)':g.band?'(by weight band)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':''})`}</small>${what?'<small>'+what.trim()+'</small>':''}${g.cap?'<small class="qx">max dose</small>':''}</span>
+  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?'(by age)':g.band?'(by weight band)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${g.cap?'<small class="qx">max dose</small>':''}</span>
   <span class="qd"><b>${g.amt}</b><small>${g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){
@@ -641,6 +642,7 @@ function card(x,sheet){
     <div class="rule">${[r.n>1?`Up to ${fmtMg(d.day)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
     ${d.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
+    ${st.ageM==null&&AGED[x.id]&&ri===0?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
   </div>
   ${r.rt==='iv'&&x.inf?infLine(x.inf,g.mg):''}
   ${x.ci?`<p class="ci">${x.ci}</p>`:''}
