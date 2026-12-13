@@ -8,6 +8,11 @@ antihistamines, antimicrobials). Single page, no build step: `index.html` holds 
 - Drug data is the `D` array in `index.html` (regimens `r`, formulations `fm`, combinations `co`, cautions `ci`).
 - Age rules: `MINAGE` (minimum age in months per drug) and `AGED` (fixed by-age doses / daily caps), next to `D`.
   They were taken only from each drug's own caution text; keep them in step when a caution changes.
+- Other data fields: regimen `wb` (weight bands `[maxKg, mg, doses/day]`, used when no age: fexofenadine),
+  `mn` (minimum mg per dose: nebulised salbutamol), `fq` (frequency text override); drug `inf` `{c: mg/ml, t:[min,max] minutes}`
+  drives the Infusion line on IV cards. `QS` (quick-glance strength) can be a function of weight (paracetamol: 120/5 under 10 kg).
+- The IV dilution chart (`#ivc`) copies the unit's handwritten chart (Dr Vignesh's photo). Keep both in step.
+- Disclaimer dialog `#gate` re-shows every 6 h (`localStorage pdc-ack`). Escape does not dismiss it.
 - Product page on the company site: `dose-companion.html` in repo `drvigneshn/pediaos`.
 
 ## Versioning — bump on every change, keep in sync
