@@ -45,3 +45,6 @@ Never put secrets in this repo (it is public). Do not open a PR unless asked.
 
 ## Visit counter
 GoatCounter (cookie-free), same dashboard as pediaos.com: https://drvigneshn.goatcounter.com . Paths are prefixed with the host (dose.pediaos.com/). Script is the last <script> in index.html; sw.js ignores cross-origin requests so counts are never cached.
+
+## Android (TWA)
+Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, store assets and steps in `store/play-listing.md`. `.well-known/assetlinks.json` is added once the Play signing SHA-256 is known. Privacy policy: `privacy.html`.
