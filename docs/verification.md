@@ -44,3 +44,5 @@ Checked for v1.8.0 (Dec 2026). "Book" is the scanned copy supplied by Dr Vignesh
 
 Cough-syrup compositions are from Indian pharmacy listings (1mg, PharmEasy, Practo, Medibuddy), Dec 2026,
 and must be re-checked against the carton.
+
+| Linezolid (new, v1.10.0) | 20 /day ÷2 oral or IV, adult 600 every 12 h (p. 51) | same | New. IAP/BNFc 10 mg/kg/dose every 8 h under 12 y noted in the caution |
