@@ -59,7 +59,14 @@ button{font:inherit;cursor:pointer}
 .rg[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
 .res{background:var(--panel);border-radius:var(--r-m);padding:12px 14px}
 .dose{font-size:clamp(24px,3vw,28px);font-weight:600;line-height:1.1}
-.dose small{font-size:15px;font-weight:400;color:var(--mute)}
+.use1{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.use1 .give{font:600 var(--t-xl) "IBM Plex Mono",monospace;color:var(--acc)}
+.use1 .per{flex-basis:100%;font-size:var(--t-s);color:var(--mute);line-height:1.4}
+td.vol{color:var(--acc)}td.vol.na{color:var(--mute)}
+tr.use td{font-weight:600}tr.use td:first-child{box-shadow:inset 3px 0 0 var(--acc);padding-left:8px}
+.tag{font-size:var(--t-xs);font-weight:600;color:var(--acc);border:1px solid currentColor;border-radius:var(--r-s);padding:0 5px;margin-left:4px}
+details.co summary{min-height:44px;display:flex;align-items:center;font-size:var(--t-s);font-weight:600;color:var(--mute);cursor:pointer}
+details.co summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:var(--r-s)}
 .rule{font-size:14px;color:var(--mute);margin-top:4px}
 .cap{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--warn);background:var(--warnbg);padding:2px 8px;border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -150,7 +157,7 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.2.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.3.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -339,7 +346,7 @@ function calc(r,w){
   if(mx&&lo>mx){lo=mx}
   return{lo,hi,cap,day:hi*r.n};
 }
-function formRow(f,d){
+function formRow(f,d,use){
   let v;
   if(f.u==='ml'){const a=rMl(d.lo/f.c),b=rMl(d.hi/f.c);
     if(b<0.1)v='<td class="vol na">too small</td>';
@@ -350,11 +357,11 @@ function formRow(f,d){
   else if(f.u==='cap'){const n=Math.round(d.hi/f.c),ok=n>=1&&n*f.c>=d.lo*0.9&&n*f.c<=d.hi*1.1;
     v=ok?`<td class="vol">${n} cap</td>`:'<td class="vol na">not suitable</td>'}
   else{const ok=f.c>=d.lo*0.85&&f.c<=d.hi*1.1;v=ok?'<td class="vol">1 supp</td>':'<td class="vol na">not suitable</td>'}
-  return `<tr><td>${f.n}</td>${v}</tr>`;
+  return use?`<tr class="use"><td>${f.n} <span class="tag">usual</span></td>${v}</tr>`:`<tr><td>${f.n}</td>${v}</tr>`;
 }
 const fp=n=>n%1===0?0:n%0.5===0?1:2;
-function glance(x,w){
-  const r=x.r[0],u=QU[x.id]??r.hi,d=calc({...r,lo:u,hi:u},w),mg=d.hi;
+function glance(x,w,ri=0){
+  const r=x.r[ri],u=(ri===0&&QU[x.id])||r.hi,d=calc({...r,lo:u,hi:u},w),mg=d.hi;
   const fs=x.fm.filter(f=>f.rt===r.rt);
   if(w>=30){
     const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
@@ -377,19 +384,20 @@ function card(x){
   const fs=x.fm.filter(f=>f.rt===r.rt);
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
   const mxt=[r.mx?`max ${fmtMg(r.mx)} mg/dose`:'',r.md?`${fmtMg(r.md)} mg/day`:'',r.mdk?`${r.mdk} mg/kg/day`:''].filter(Boolean).join(', ');
+  const g=glance(x,st.w,ri),what=x.dose?' '+x.dose.split(' ')[0]:'';
   return `<article class="card" id="d-${x.id}" tabindex="-1" aria-label="${x.n}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
-  ${x.r.length>1?`<div class="rgs">${x.r.map((g,i)=>`<button class="rg" data-d="${x.id}" data-i="${i}" aria-pressed="${i===ri}">${g.l}</button>`).join('')}</div>`:''}
+  ${x.r.length>1?`<div class="rgs" role="group" aria-label="Regimen">${x.r.map((g,i)=>`<button class="rg" data-d="${x.id}" data-i="${i}" aria-pressed="${i===ri}">${g.l}</button>`).join('')}</div>`:''}
   <div class="res">
-    <div class="dose">${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg <small>per dose${x.dose?' ('+x.dose+')':''}</small></div>
-    <div class="rule">${rule}</div>
+    <div class="use1"><span class="dose">${fmtMg(g.mg)} mg</span><span class="give">${g.amt}</span><span class="per">${what?what.trim()+' · ':''}${FQ[r.n]}<br>${g.f.n}</span></div>
+    <div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>
     <div class="rule">${r.n>1?`Up to ${fmtMg(d.day)} mg/day · `:''}${mxt}</div>
     ${d.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
   </div>
-  <table><thead><tr><th>Available as</th><th style="text-align:right">Give per dose</th></tr></thead><tbody>${fs.map(f=>formRow(f,d)).join('')}</tbody></table>
-  ${x.co.length?`<div><h3>Combinations</h3><ul>${x.co.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:''}
   ${x.ci?`<p class="ci">${x.ci}</p>`:''}
+  <table><thead><tr><th scope="col">Available as</th><th scope="col" style="text-align:right">Give per dose</th></tr></thead><tbody>${fs.map(f=>formRow(f,d,f===g.f)).join('')}</tbody></table>
+  ${x.co.length?`<details class="co"><summary>Combinations (${x.co.length})</summary><ul>${x.co.map(c=>`<li>${c}</li>`).join('')}</ul></details>`:''}
 </article>`;
 }
 function render(){
