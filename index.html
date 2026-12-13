@@ -70,6 +70,19 @@ ul{margin:0;padding-left:18px;font-size:14px}
 li{margin:2px 0}
 .fdc{font-size:11.5px;color:var(--warn);font-weight:600;margin-left:4px}
 .ci{font-size:13.5px;color:var(--warn);background:var(--warnbg);border-radius:8px;padding:8px 10px;margin:0}
+.quick{border:2px solid var(--acc);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:10px 14px;background:var(--acc);color:var(--accink)}
+.qhead b{font-size:17px}.qhead span{font-size:13px}
+.qlist{columns:2 340px;column-gap:0;column-rule:1px solid var(--line)}
+.qcat{display:flex;align-items:center;gap:8px;padding:10px 14px 4px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);break-after:avoid}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;break-inside:avoid}
+.qrow:hover{background:var(--panel)}.qrow:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.qn{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.qn b{font-size:15.5px;font-weight:600}.qn small{font-size:12.5px;color:var(--mute)}
+.qd{display:flex;flex-direction:column;align-items:flex-end;flex:none;text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.qd b{font-size:19px;color:var(--acc)}.qd small{font-size:12px;color:var(--mute)}
+.qfoot{font-size:13px;color:var(--mute);padding:8px 14px;margin:0;background:var(--panel)}
+h2.sec{font-size:22px;margin:28px 0 0}
+.card{scroll-margin-top:150px}.card.flash{box-shadow:0 0 0 3px var(--acc)}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mute)}
 footer p{max-width:80ch;margin:0 0 8px}
 footer a{color:var(--acc)}
@@ -82,12 +95,12 @@ footer a{color:var(--acc)}
  .top{flex-wrap:wrap}.cls{white-space:normal}
 }
 @media (prefers-reduced-motion:no-preference){.dose{transition:color .2s}}
-@media print{.bar{position:static}.presets,#q,.cats{display:none}}
+@media print{.bar{position:static}.presets,#q,.cats{display:none}.qlist{columns:2}}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion <span class="vbadge">v1.0.0</span></h1></div>
+  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion <span class="vbadge">v1.1.0</span></h1></div>
   <p class="sub">Enter the child's weight. Every card recalculates the dose per kg, caps it at the maximum, and converts it into ml or tablets for each strength on the shelf.</p>
 </header>
 
@@ -106,8 +119,14 @@ footer a{color:var(--acc)}
 </div>
 
 <main class="wrap">
-  <div class="cats" id="cats" role="group" aria-label="Drug groups"></div>
   <p class="note" id="wnote">Showing doses for 12 kg (example weight). For children beyond the neonatal period only.</p>
+  <section class="quick" aria-labelledby="qh">
+    <div class="qhead"><b id="qh">Quick glance</b><span id="qsub"></span></div>
+    <div class="qlist" id="quick"></div>
+    <p class="qfoot">Usual dose at the commonest strength, capped at the maximum. Tap a drug for the full range, other strengths, regimens and cautions.</p>
+  </section>
+  <h2 class="sec" id="details">All details</h2>
+  <div class="cats" id="cats" role="group" aria-label="Drug groups"></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -115,7 +134,7 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.0.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.1.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -274,6 +293,14 @@ const D=[
  ci:'Monitor levels and renal function.'}
 ];
 
+/* quick glance: preferred strength (name prefix) and usual mg/kg where it is not the top of the range */
+const QS={pcm:'Suspension 250',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
+ cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 400',azi:'Suspension 200',
+ cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
+ ctr:'1 g vial',gen:'Inj 10',amk:'Inj 100'};
+const QU={gen:5,amk:15};
+const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
+
 const $=s=>document.querySelector(s);
 const st={w:12,cat:'all',q:'',reg:{}};
 try{const s=JSON.parse(localStorage.getItem('pdc')||'{}');if(s.w>0)st.w=s.w;if(s.cat)st.cat=s.cat;}catch(e){}
@@ -307,12 +334,31 @@ function formRow(f,d){
   else{const ok=f.c>=d.lo*0.85&&f.c<=d.hi*1.1;v=ok?'<td class="vol">1 supp</td>':'<td class="vol na">not suitable</td>'}
   return `<tr><td>${f.n}</td>${v}</tr>`;
 }
+const fp=n=>n%1===0?0:n%0.5===0?1:2;
+function glance(x,w){
+  const r=x.r[0],u=QU[x.id]??r.hi,d=calc({...r,lo:u,hi:u},w),mg=d.hi;
+  const fs=x.fm.filter(f=>f.rt===r.rt);
+  if(w>=30){
+    const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
+      .filter(o=>o.n>=0.5&&o.n<=2&&o.err<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
+    if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap};
+  }
+  let f=fs.find(f=>f.n.startsWith(QS[x.id]))||fs.find(f=>f.u==='ml');
+  if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
+  const v=rMl(mg/f.c);
+  return{f,amt:v+' ml',mg:v*f.c,r,cap:d.cap};
+}
+function qrow(x){
+  const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':' TMP'):'';
+  return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${x.n}</b><small>${g.f.n}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}</small></span>
+  <span class="qd"><b>${g.amt}</b><small>${fmtMg(g.mg)} mg${what}${g.cap?' · max':''}</small><small>${FQ[g.r.n]}</small></span></button>`;
+}
 function card(x){
   const ri=st.reg[x.id]||0,r=x.r[ri],d=calc(r,st.w),cat=CATS.find(c=>c.id===x.cat);
   const fs=x.fm.filter(f=>f.rt===r.rt);
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
   const mxt=[r.mx?`max ${fmtMg(r.mx)} mg/dose`:'',r.md?`${fmtMg(r.md)} mg/day`:'',r.mdk?`${r.mdk} mg/kg/day`:''].filter(Boolean).join(', ');
-  return `<article class="card">
+  return `<article class="card" id="d-${x.id}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
   ${x.r.length>1?`<div class="rgs">${x.r.map((g,i)=>`<button class="rg" data-d="${x.id}" data-i="${i}" aria-pressed="${i===ri}">${g.l}</button>`).join('')}</div>`:''}
   <div class="res">
@@ -329,6 +375,9 @@ function card(x){
 }
 function render(){
   const q=st.q.trim().toLowerCase();
+  const ql=D.filter(x=>!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q));
+  $('#quick').innerHTML=ql.length?CATS.filter(c=>c.c).map(c=>{const xs=ql.filter(x=>x.cat===c.id);return xs.length?`<div class="qcat"><span class="dot" style="background:var(${c.c})"></span>${c.n}</div>`+xs.map(qrow).join(''):''}).join(''):'<p class="qfoot">No drug matches that search.</p>';
+  $('#qsub').textContent=st.w>0?`${st.w} kg · ${ql.length} drugs`:'';
   const list=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
   $('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No drug matches that search. Try a generic name such as "cefixime" or a combination partner such as "montelukast".</p>';
   $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${st.cat===c.id}">${c.c?`<span class="dot" style="background:var(${c.c})"></span>`:''}${c.n}</button>`).join('');
@@ -339,7 +388,8 @@ $('#w').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0&&
 document.addEventListener('click',e=>{
   const p=e.target.closest('.pre');if(p){st.w=+p.dataset.w;$('#w').value=st.w;save();render();return}
   const c=e.target.closest('.cat');if(c){st.cat=c.dataset.c;save();render();return}
-  const g=e.target.closest('.rg');if(g){st.reg[g.dataset.d]=+g.dataset.i;render()}
+  const g=e.target.closest('.rg');if(g){st.reg[g.dataset.d]=+g.dataset.i;render();return}
+  const o=e.target.closest('.qrow');if(o){if(st.cat!=='all'){st.cat='all';render()}const el=document.getElementById('d-'+o.dataset.go);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
 });
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 render();
