@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.pediaos.dose.twa",
+    "sha256_cert_fingerprints": [
+      "FD:CC:9F:1D:1E:2E:73:87:15:42:68:08:3E:95:D8:94:79:96:4F:EC:6C:58:6C:36:E8:B1:70:99:57:C7:49:87"
+    ]
+  }
+}]
