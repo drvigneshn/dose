@@ -173,7 +173,7 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.5.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.6.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
@@ -183,7 +183,7 @@ const CATS=[
  {id:'ap',n:'Fever & pain',c:'--c1'},
  {id:'at',n:'Cough & cold',c:'--c2'},
  {id:'ah',n:'Allergy',c:'--c3'},
- {id:'am',n:'Antibiotics',c:'--c4'}];
+ {id:'am',n:'Antimicrobials',c:'--c4'}];
 
 /* regimen: b = 'dose' (mg/kg/dose) or 'day' (mg/kg/day, divided into n), n = doses per day, mx = max mg/dose, md = max mg/day, rt = route
    form: c = mg per ml (u:'ml') or mg per unit (u:'tab' | 'supp'), rt = route */
@@ -320,6 +320,37 @@ const D=[
  fm:[{n:'250 mg vial in 2.5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:['Ceftriaxone 1 g + Sulbactam 500 mg vial','Ceftriaxone 1 g + Tazobactam 125 mg vial'],
  ci:'Never mix or co-infuse with calcium-containing fluids.'},
+{id:'cft',cat:'am',n:'Cefotaxime',cl:'3rd-generation cephalosporin (IV/IM)',
+ r:[{l:'Standard',b:'dose',lo:50,hi:50,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
+    {l:'Meningitis',b:'dose',lo:75,hi:75,n:4,f:'every 6 h',mx:3000,md:12000,rt:'iv'}],
+ fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Safe with calcium-containing fluids and in jaundiced neonates, where ceftriaxone is avoided. Neonatal intervals differ.'},
+{id:'ptz',cat:'am',n:'Piperacillin-tazobactam',cl:'Penicillin + β-lactamase inhibitor (IV)',dose:'piperacillin component',
+ r:[{l:'Standard',b:'dose',lo:90,hi:90,n:3,f:'every 8 h',mx:4000,md:12000,rt:'iv'},
+    {l:'Febrile neutropenia / severe',b:'dose',lo:90,hi:90,n:4,f:'every 6 h',mx:4000,md:16000,rt:'iv'}],
+ fm:[{n:'4.5 g vial in 20 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'},{n:'2.25 g vial in 10 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'}],
+ co:['Vials are piperacillin + tazobactam 8:1 (4 g + 0.5 g, 2 g + 0.25 g)'],
+ ci:'Dose is the piperacillin component. Ask about penicillin allergy. Infuse over 30 min; reduce in renal impairment.'},
+{id:'mer',cat:'am',n:'Meropenem',cl:'Carbapenem (IV)',
+ r:[{l:'Standard',b:'dose',lo:20,hi:20,n:3,f:'every 8 h',mx:1000,md:3000,rt:'iv'},
+    {l:'Meningitis',b:'dose',lo:40,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
+ fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Sharply lowers valproate levels: avoid together. Reduce in renal impairment.'},
+{id:'van',cat:'am',n:'Vancomycin',cl:'Glycopeptide (IV)',
+ r:[{l:'Standard',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'}],
+ fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Dilute to 5 mg/ml or less and infuse over at least 60 min (red man syndrome). Adjust by trough levels and renal function.'},
+{id:'acv',cat:'am',n:'Acyclovir',cl:'Antiviral (IV/oral)',
+ r:[{l:'HSV encephalitis (IV)',b:'dose',lo:20,hi:20,n:3,f:'every 8 h × 14–21 days',mx:null,md:null,rt:'iv'},
+    {l:'Varicella, immunocompromised (IV)',b:'dose',lo:10,hi:10,n:3,f:'every 8 h × 7–10 days',mx:null,md:null,rt:'iv'},
+    {l:'Chickenpox (oral)',b:'dose',lo:20,hi:20,n:4,f:'4 times daily × 5 days',mx:800,md:3200,rt:'po'}],
+ fm:[{n:'250 mg vial in 10 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},{n:'500 mg vial in 20 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},
+     {n:'Suspension 400 mg/5 ml',c:80,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},{n:'Tab 800 mg',c:800,u:'tab',rt:'po'}],
+ co:[],
+ ci:'From 12 years, HSV encephalitis is 10 mg/kg every 8 h. Infuse over 1 h and keep well hydrated; reduce in renal impairment.'},
 {id:'gen',cat:'am',n:'Gentamicin',cl:'Aminoglycoside (IV/IM)',
  r:[{l:'Once daily',b:'dose',lo:5,hi:7.5,n:1,f:'once daily',mx:null,md:null,rt:'iv'}],
  fm:[{n:'Inj 10 mg/ml (paediatric)',c:10,u:'ml',rt:'iv'},{n:'Inj 40 mg/ml',c:40,u:'ml',rt:'iv'}],
@@ -336,9 +367,9 @@ const D=[
 const QS={pcm:'Suspension 250',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
  cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 400',azi:'Suspension 200',
  cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
- ctr:'1 g vial',gen:'Inj 10',amk:'Inj 100'};
+ ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 const QU={gen:5,amk:15};
-const ORDER=['pcm','ibu','amx','amc','cet','azi','cfx','lcz','amb','mef','cpd','met','cxm','ctx','cfl','cla','lev','dxm','brx','cpm','hyd','pro','ctr','gen','amk'];
+const ORDER=['pcm','ibu','amx','amc','cet','azi','cfx','lcz','amb','mef','cpd','met','cxm','ctx','cfl','cla','lev','dxm','brx','cpm','hyd','pro','ctr','cft','ptz','mer','van','acv','gen','amk'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 /* minimum age in months, taken from each drug's own caution text */
@@ -421,7 +452,7 @@ function glance(x,w,ri=0){
 function qrow(x){
   const dot=`<span class="dot" style="background:var(${CATS.find(c=>c.id===x.cat).c})"></span>`;
   if(tooYoung(x))return `<button class="qrow off" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${FQ[x.r[0].n]}</small></span><span class="qno">Avoid<small>${MINAGE[x.id][1].toLowerCase()}</small></span></button>`;
-  const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':' TMP'):'';
+  const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':' TMP'):'';
   const from=st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'';
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${FQ[g.r.n]}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
   <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?'(by age)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':''})`}</small>${what?'<small>'+what.trim()+'</small>':''}${g.cap?'<small class="qx">max dose</small>':''}</span>
@@ -440,7 +471,7 @@ function card(x){
   <div class="res">
     <div class="use1"><span class="dose">${fmtMg(g.mg)} mg</span><span class="give">${g.amt}</span><span class="per">${what?what.trim()+' · ':''}${FQ[g.r.n]}${g.byAge?` · by age (${ageTxt(st.ageM)})`:''}${A.capAge?` · daily cap for age ${fmtMg(r.md)} mg`:''}<br>${g.f.n}</span></div>
     <div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>
-    <div class="rule">${r.n>1?`Up to ${fmtMg(d.day)} mg/day · `:''}${mxt}</div>
+    <div class="rule">${[r.n>1?`Up to ${fmtMg(d.day)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
     ${d.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
   </div>
