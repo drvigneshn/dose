@@ -42,3 +42,6 @@ No test suite. After JS edits, extract the `<script>` and run `node --check` on 
 
 ## Commits
 Never put secrets in this repo (it is public). Do not open a PR unless asked.
+
+## Visit counter
+GoatCounter (cookie-free), same dashboard as pediaos.com: https://drvigneshn.goatcounter.com . Paths are prefixed with the host (dose.pediaos.com/). Script is the last <script> in index.html; sw.js ignores cross-origin requests so counts are never cached.

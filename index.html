@@ -217,7 +217,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.10.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.10.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool<span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -763,6 +763,12 @@ if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWo
   b.addEventListener('click',()=>set(M[(M.indexOf(m)+1)%3]));
   set(m);
 })();
+</script>
+<script>/* visit counter: GoatCounter, cookie-free, no personal data. Same dashboard as pediaos.com; paths are prefixed with the host. */
+window.goatcounter={path:function(p){return location.host+p}};
+(function(){var GC='https://drvigneshn.goatcounter.com',s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',GC+'/count');document.head.appendChild(s);
+ var el=document.getElementById('visits');if(!el||!window.fetch)return;
+ fetch(GC+'/counter/'+encodeURIComponent(location.host+'/')+'.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.count==null)return;el.textContent=' · '+d.count+' visits';el.hidden=false}).catch(function(){});})();
 </script>
 </body>
 </html>
