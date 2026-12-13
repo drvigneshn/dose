@@ -33,10 +33,12 @@ a problem, the problem is cited.
 | `--line` | `#e8d9cf` | `#2a3550` | hairlines |
 | `--navy` / `--onnavy` | `#13294b` / white | `#1d3461` / white | list header, selected states |
 | `--frame` | `#13294b` | `#5b74a8` | the weight box border (must stay visible in dark) |
-| `--acc` | `#c4432a` | `#ff8a6b` | **the amount to give**, focus rings |
+| `--acc` | `#b33a22` | `#ff8a6b` | **the amount to give**, focus rings (≥ 5:1 on bg and panel) |
 | `--warn` / `--warnbg` | `#8a4b00` / `#fff1d6` | `#ffc061` / `#2e2310` | cautions, "max dose" |
 | `--c1..c4` | fever / cough / allergy / antibiotic dots | | |
 
+- `--acc` was `#c4432a` (v1.2.0): 4.27:1 on `--panel`, failing AA where the detail card shows the usual
+  ml on the tinted dose box and on hovered Quick glance rows. Darkened to `#b33a22` in v1.3.1.
 - `--c1` (fever) is **ochre `#a16207`**, not orange. Audit: the old `#c2410c` dot sat beside coral ml
   figures in the Quick glance and read as the same colour.
 
