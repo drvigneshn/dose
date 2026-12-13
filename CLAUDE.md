@@ -12,6 +12,12 @@ antihistamines, antimicrobials). Single page, no build step: `index.html` holds 
   `mn` (minimum mg per dose: nebulised salbutamol), `fq` (frequency text override); drug `inf` `{c: mg/ml, t:[min,max] minutes}`
   drives the Infusion line on IV cards. `QS` (quick-glance strength) can be a function of weight (paracetamol: 120/5 under 10 kg).
 - The IV dilution chart (`#ivc`) copies the unit's handwritten chart (Dr Vignesh's photo). Keep both in step.
+- Doses are checked against Meharban Singh, Drug Dosages in Children (9th ed.); see docs/verification.md. Each drug has
+  `src` (book page shown on the card) and `nq:1` hides it from the quick glance (still in the cards and search).
+- Cough syrups: `S` (brand, `i` = mg per 5 ml) and `K` (per-ingredient mg/kg/dose and cap). The volume is set by the
+  ingredient that reaches its dose first. Shown under the "Cough syrups" chip (`cat:'cs'`).
+- Tapping a quick-glance row opens `#sheet` (dialog) with that drug's card; `st.open` keeps it in sync on re-render.
+- `QX` = ml above which the quick glance switches to the stronger syrup (amoxiclav 228 → 457 above 7.5 ml).
 - Disclaimer dialog `#gate` re-shows every 6 h (`localStorage pdc-ack`). Escape does not dismiss it.
 - Product page on the company site: `dose-companion.html` in repo `drvigneshn/pediaos`.
 

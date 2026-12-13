@@ -18,7 +18,7 @@
 --line:light-dark(#e8d9cf,#2a3550);--acc:light-dark(#b33a22,#ff8a6b);--accink:light-dark(#ffffff,#1a0a05);
 --navy:light-dark(#13294b,#1d3461);--frame:light-dark(#13294b,#5b74a8);--onnavy:#ffffff;
 --warn:light-dark(#8a4b00,#ffc061);--warnbg:light-dark(#fff1d6,#2e2310);
---c1:light-dark(#a16207,#eab308);--c2:light-dark(#0e7490,#4cc3e0);--c3:light-dark(#7c3aed,#b49bff);--c4:light-dark(#15803d,#5fd38a);
+--c1:light-dark(#a16207,#eab308);--c2:light-dark(#0e7490,#4cc3e0);--c3:light-dark(#7c3aed,#b49bff);--c4:light-dark(#15803d,#5fd38a);--c5:light-dark(#1d4ed8,#7aa2ff);--c6:light-dark(#be185d,#f472b6);
 --t-xs:12px;--t-s:13px;--t-m:15px;--t-l:18px;--t-xl:22px;--t-2xl:32px;--r-s:6px;--r-m:10px;--r-l:14px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -62,7 +62,7 @@ button{font:inherit;cursor:pointer}
 .card h2{font-size:20px;margin:0;line-height:1.2}
 .cls{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .rgs{display:flex;flex-wrap:wrap;gap:6px}
-.rg{min-height:44px;padding:0 10px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px}
+.rg{min-height:44px;min-width:44px;padding:0 10px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px}
 .rg[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
 .res{background:var(--panel);border-radius:var(--r-m);padding:12px 14px}
 .dose{font-size:clamp(24px,3vw,28px);font-weight:600;line-height:1.1}
@@ -85,6 +85,14 @@ h3{font-size:13px;font-weight:600;margin:0 0 4px;color:var(--mute)}
 ul{margin:0;padding-left:18px;font-size:14px}
 li{margin:2px 0}
 .fdc{font-size:var(--t-xs);color:var(--warn);font-weight:600;margin-left:4px}
+.card .src{color:var(--mute);font-size:var(--t-xs);margin:0}
+#sheet{border:0;padding:0 0 12px;max-width:640px;width:calc(100% - 24px);max-height:88vh;border-radius:var(--r-l);background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+#sheet::backdrop{background:rgb(10 20 40/.6)}
+.shd{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px 8px 0;background:var(--bg);z-index:2}
+.shx{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.shx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#sheetc .card{border:0;box-shadow:none;margin:0}
+@media (max-width:600px){#sheet{margin:auto 0 0;width:100%;max-width:100%;max-height:90vh;border-radius:var(--r-l) var(--r-l) 0 0}}
 .inf{font-size:13.5px;margin:0;padding:8px 10px;border-radius:var(--r-m);border:1px solid var(--line);color:var(--ink)}
 .inf b:first-child{color:var(--mute);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
 .ivc{margin-top:28px}.ivc summary{cursor:pointer;font-weight:700;font-size:var(--t-l);min-height:44px;display:flex;align-items:center}
@@ -110,6 +118,8 @@ li{margin:2px 0}
 .qd b{font-size:17px;color:var(--acc)}.qd small{white-space:normal;line-height:1.25}
 .qcols{display:grid;grid-template-columns:minmax(0,1fr) 112px 76px;gap:10px;padding:6px 14px;font-size:var(--t-xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);background:var(--panel);break-after:avoid}
 .qcols span+span{text-align:right}
+.qrow.sy,.qcols.sy{grid-template-columns:minmax(0,1fr) 84px!important}
+.qrow.sy.off .qno{grid-column:2/3}
 @media (min-width:783px){.qcols{display:none}} /* multi-column list: units label the figures */
 .qfoot{font-size:13px;color:var(--mute);padding:8px 14px;margin:0;background:var(--panel)}
 h2.sec{font-size:22px;margin:28px 0 0}
@@ -125,7 +135,11 @@ main.stale .quick,main.stale .grid,main.stale .sec{opacity:.25}
 .clr{min-height:44px;margin:12px 14px;padding:0 16px;border-radius:var(--r-m);border:1px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){.qrow,.pre,.cat,.rg{transition:none}}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mute)}
-footer p{max-width:80ch;margin:0 0 8px}
+footer p{margin:0 0 8px;line-height:1.5}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 40px}
+footer h3{font-size:var(--t-s);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin:0 0 8px}
+footer .refs{margin:0 0 8px;padding-left:18px}footer .refs li{margin-bottom:4px}
+footer .cred{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
 footer a{color:var(--acc)}
 .wt input::-webkit-inner-spin-button,.wt input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.wt input{-moz-appearance:textfield}
 @media (max-width:600px){
@@ -169,19 +183,20 @@ footer a{color:var(--acc)}
 
 <main class="wrap">
   <p class="note" id="wnote" role="status">For children beyond the newborn period.</p>
-  <div class="tools"><input id="q" type="search" placeholder="Search drugs" aria-label="Search drugs"><div class="cats" id="cats" role="group" aria-label="Filter by drug group"></div></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search drugs or brands" aria-label="Search drugs or cough syrup brands"><div class="cats" id="cats" role="group" aria-label="Filter by drug group"></div></div>
   <section class="quick" aria-labelledby="qh">
     <div class="qhead"><b id="qh">Quick glance</b><span id="qsub" aria-live="polite"></span></div>
     <div class="qcols" aria-hidden="true"><span>Drug</span><span>Dose</span><span>Give</span></div>
     <div class="qlist" id="quick"></div>
   </section>
-  <p class="note">Usual dose at the commonest strength, capped at the maximum. Tap a drug for the range, other strengths and cautions.</p>
+  <p class="note">Usual dose at the commonest strength, capped at the maximum. Tap a row to open that drug's full dose, strengths and cautions.</p>
   <h2 class="sec" id="details">Details</h2>
   <div class="grid" id="grid"></div>
   <details class="ivc" id="ivc"><summary>IV dilution and infusion chart</summary>
   <p class="src">Final concentration to dilute to, and how long to run it. Each IV drug card above works out the volume and ml/h for this child.</p>
   <table><thead><tr><th scope="col">Injection</th><th scope="col">Dilute to</th><th scope="col">Run over</th></tr></thead><tbody><tr><td>Acyclovir</td><td class="mono">7 mg/ml</td><td>60–90 min</td></tr><tr><td>Amikacin</td><td class="mono">5 mg/ml</td><td>30 min</td></tr><tr><td>Ampicillin</td><td class="mono">20 mg/ml</td><td>30 min</td></tr><tr><td>Azithromycin</td><td class="mono">2 mg/ml</td><td>1 h</td></tr><tr><td>Cefazolin</td><td class="mono">20 mg/ml</td><td>30 min</td></tr><tr><td>Cefotaxime</td><td class="mono">40 mg/ml</td><td>30 min</td></tr><tr><td>Ceftazidime</td><td class="mono">40 mg/ml</td><td>1 h</td></tr><tr><td>Ceftriaxone</td><td class="mono">40 mg/ml</td><td>30 min</td></tr><tr><td>Clindamycin</td><td class="mono">15 mg/ml</td><td>1 h</td></tr><tr><td>Doxycycline</td><td class="mono">1 mg/ml</td><td>1–2 h</td></tr><tr><td>Fosphenytoin</td><td class="mono">25 mg PE/ml</td><td>30–60 min</td></tr><tr><td>Levetiracetam</td><td class="mono">15 mg/ml</td><td>1 h</td></tr><tr><td>Meropenem</td><td class="mono">20 mg/ml</td><td>3 h (extended infusion)</td></tr><tr><td>Methylprednisolone</td><td class="mono">10 mg/ml</td><td>4 h</td></tr><tr><td>Phenobarbitone</td><td class="mono">20 mg/ml</td><td>30 min</td></tr><tr><td>Piperacillin-tazobactam</td><td class="mono">100 mg/ml</td><td>1 h</td></tr><tr><td>Vancomycin</td><td class="mono">5 mg/ml</td><td>1 h</td></tr><tr><td>Sodium valproate</td><td class="mono">100 mg/ml</td><td>30 min</td></tr></tbody></table></details>
 </main>
+<dialog id="sheet" aria-label="Drug details"><div class="shd"><button type="button" class="shx" aria-label="Close">✕</button></div><div id="sheetc"></div></dialog>
 <dialog id="gate" aria-labelledby="gt">
   <h2 id="gt">For healthcare professionals only</h2>
   <p><strong>Not for the general public.</strong> Dose Companion is decision support for doctors and trained clinical staff.</p>
@@ -190,27 +205,34 @@ footer a{color:var(--acc)}
 </dialog>
 
 <footer class="wrap">
-  <p><strong>Use as a cross-check, not a prescription.</strong> Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
-  <p><strong>References used to build this app</strong></p>
-  <ul class="refs"><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul>
-  <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
-  <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.7.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <div class="fgrid">
+    <section><h3>Before you prescribe</h3>
+      <p><strong>Use as a cross-check, not a prescription.</strong> Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
+      <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p></section>
+    <section><h3>How numbers are rounded</h3>
+      <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
+    <section><h3>References used to build this app</h3>
+      <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
+  </div>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.8.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
 {
 const CATS=[
  {id:'all',n:'All'},
+ {id:'cs',n:'Cough syrups',c:'--c2'},
  {id:'ap',n:'Fever & pain',c:'--c1'},
- {id:'at',n:'Cough & cold',c:'--c2'},
  {id:'ah',n:'Allergy',c:'--c3'},
- {id:'am',n:'Antimicrobials',c:'--c4'}];
+ {id:'at',n:'Cough & wheeze',c:'--c2'},
+ {id:'am',n:'Oral antibiotics',c:'--c4'},
+ {id:'iv',n:'Injectables',c:'--c5'},
+ {id:'sz',n:'Seizures',c:'--c6'}];
 
 /* regimen: b = 'dose' (mg/kg/dose) or 'day' (mg/kg/day, divided into n), n = doses per day, mx = max mg/dose, md = max mg/day, rt = route
    form: c = mg per ml (u:'ml') or mg per unit (u:'tab' | 'supp'), rt = route */
 const D=[
-{id:'pcm',cat:'ap',n:'Paracetamol',cl:'Analgesic-antipyretic',
+{id:'pcm',src:'Meharban Singh, p. 23',cat:'ap',n:'Paracetamol',cl:'Analgesic-antipyretic',
  r:[{l:'Oral',b:'dose',lo:10,hi:15,n:4,f:'every 4–6 h',mx:1000,md:4000,mdk:60,rt:'po'},
     {l:'Rectal',b:'dose',lo:15,hi:20,n:4,f:'every 6 h',mx:1000,md:4000,mdk:60,rt:'pr'},
     {l:'IV (>10 kg)',b:'dose',lo:15,hi:15,n:4,f:'every 6 h over 15 min',mx:1000,md:4000,mdk:60,rt:'iv',note:'Under 10 kg use 7.5–10 mg/kg/dose, max 30 mg/kg/day.'}],
@@ -220,188 +242,224 @@ const D=[
      {n:'Infusion 10 mg/ml',c:10,u:'ml',rt:'iv'}],
  co:['Paracetamol 162.5 mg + Ibuprofen 100 mg /5 ml suspension','Paracetamol 125 mg + Mefenamic acid 50 mg /5 ml suspension','Paracetamol 250 mg + Mefenamic acid 100 mg /5 ml suspension','Paracetamol 125 mg + Phenylephrine 5 mg + Chlorpheniramine 1 mg /5 ml syrup','Paracetamol 125 mg + Phenylephrine 2.5 mg + Chlorpheniramine 1 mg /ml drops','Paracetamol 325 mg + Ibuprofen 400 mg tab'],
  ci:'Do not exceed 60 mg/kg/day in routine use. Check for paracetamol inside cold combinations to avoid double dosing.'},
-{id:'ibu',cat:'ap',n:'Ibuprofen',cl:'NSAID',
+{id:'ibu',src:'Meharban Singh, p. 21',cat:'ap',n:'Ibuprofen',cl:'NSAID',
  r:[{l:'Oral',b:'dose',lo:5,hi:10,n:3,f:'every 6–8 h with food',mx:400,md:1200,mdk:40,rt:'po'}],
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'}],
  co:['Ibuprofen 100 mg + Paracetamol 162.5 mg /5 ml suspension','Ibuprofen 400 mg + Paracetamol 325 mg tab'],
  ci:'Avoid under 3 months, in dengue or suspected dengue, dehydration, renal impairment and active GI bleeding.'},
-{id:'mef',cat:'ap',n:'Mefenamic acid',cl:'NSAID',
- r:[{l:'Oral',b:'day',lo:25,hi:25,n:3,f:'every 8 h, max 7 days',mx:500,md:1500,rt:'po'}],
+{id:'mef',nq:1,src:'Meharban Singh, p. 22',cat:'ap',n:'Mefenamic acid',cl:'NSAID',
+ r:[{l:'Antipyretic',b:'dose',lo:5,hi:8,n:3,f:'every 8 h, max 7 days',mx:500,md:1500,rt:'po'},
+    {l:'Arthritis',b:'day',lo:25,hi:25,n:3,f:'every 8 h with food',mx:500,md:1500,rt:'po'}],
  fm:[{n:'Suspension 50 mg/5 ml',c:10,u:'ml',rt:'po'},{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:['Mefenamic acid 50 mg + Paracetamol 125 mg /5 ml suspension','Mefenamic acid 100 mg + Paracetamol 250 mg /5 ml suspension','Mefenamic acid 500 mg + Paracetamol 325 mg tab','Mefenamic acid 250 mg + Dicyclomine 10 mg tab'],
  ci:'Not under 6 months. Same cautions as ibuprofen; avoid in dengue.'},
 
-{id:'dxm',cat:'at',n:'Dextromethorphan',cl:'Antitussive (dry cough)',
- r:[{l:'Oral',b:'day',lo:1,hi:1,n:3,f:'every 6–8 h',mx:15,md:60,rt:'po'}],
+{id:'dxm',src:'Meharban Singh, p. 176',cat:'at',n:'Dextromethorphan',cl:'Antitussive (dry cough)',
+ r:[{l:'Oral',b:'day',lo:1,hi:2,n:3,f:'every 8 h',mx:20,md:60,rt:'po'}],
  fm:[{n:'Syrup 10 mg/5 ml',c:2,u:'ml',rt:'po'},{n:'Syrup 15 mg/5 ml',c:3,u:'ml',rt:'po'}],
  co:['Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylephrine 5 mg /5 ml syrup','Dextromethorphan 5 mg + Chlorpheniramine 2 mg /5 ml syrup'],
  ci:'Not under 4 years. Not for productive cough or asthma.'},
-{id:'lev',cat:'at',n:'Levodropropizine',cl:'Peripheral antitussive',
+{id:'lev',src:'IAP Drug Formulary / BNFc (not in Meharban Singh)',cat:'at',n:'Levodropropizine',cl:'Peripheral antitussive',
  r:[{l:'Oral',b:'dose',lo:1,hi:1,n:3,f:'every 8 h',mx:60,md:180,rt:'po'}],
  fm:[{n:'Syrup 30 mg/5 ml',c:6,u:'ml',rt:'po'},{n:'Tab 60 mg',c:60,u:'tab',rt:'po'}],
  co:['Levodropropizine 30 mg + Chlorpheniramine 2 mg /5 ml syrup'],
  ci:'Not under 2 years.'},
-{id:'sal',cat:'at',n:'Salbutamol',cl:'Short-acting β2 agonist',
+{id:'sal',src:'Meharban Singh, p. 125',cat:'at',n:'Salbutamol',cl:'Short-acting β2 agonist',
  r:[{l:'Oral',b:'dose',lo:0.1,hi:0.15,n:3,f:'every 8 h',mx:2,md:8,rt:'po',note:'12 y and over: 2–4 mg per dose.'},
     {l:'Nebulised',b:'dose',lo:0.15,hi:0.15,n:1,fq:'every 20 min × 3, then every 4–6 h',f:'every 20 min × 3 for acute wheeze, then every 4–6 h',mn:2.5,mx:5,rt:'neb',note:'Minimum 2.5 mg, maximum 5 mg per neb. Make up to 3–4 ml with normal saline.'}],
  fm:[{n:'Syrup 2 mg/5 ml',c:0.4,u:'ml',rt:'po'},{n:'Tab 2 mg',c:2,u:'tab',rt:'po'},{n:'Tab 4 mg',c:4,u:'tab',rt:'po'},
      {n:'Respules 2.5 mg/2.5 ml',c:1,u:'ml',rt:'neb'},{n:'Nebuliser solution 5 mg/ml',c:5,u:'ml',rt:'neb'}],
  co:['Salbutamol 2 mg + Ambroxol 15 mg + Guaiphenesin 50 mg /5 ml syrup <span class="fdc">FDC</span>'],
  ci:'Inhaled or nebulised salbutamol is preferred for wheeze. Tremor, tachycardia and low potassium at high doses.'},
-{id:'lsb',cat:'at',n:'Levosalbutamol',cl:'Short-acting β2 agonist (R-isomer)',
+{id:'lsb',src:'Meharban Singh, p. 124',cat:'at',n:'Levosalbutamol',cl:'Short-acting β2 agonist (R-isomer)',
  r:[{l:'Oral',b:'dose',lo:0.05,hi:0.075,n:3,f:'every 8 h',mx:2,md:6,rt:'po',note:'Nebulised: 0.31–0.63 mg every 6–8 h (respules 0.31, 0.63, 1.25 mg per 2.5 ml); 12 y and over 0.63–1.25 mg.'}],
  fm:[{n:'Syrup 1 mg/5 ml',c:0.2,u:'ml',rt:'po'},{n:'Tab 1 mg',c:1,u:'tab',rt:'po'},{n:'Tab 2 mg',c:2,u:'tab',rt:'po'}],
  co:['Levosalbutamol 0.5 mg + Ambroxol 15 mg + Guaiphenesin 50 mg /5 ml syrup <span class="fdc">FDC</span>'],
  ci:'Oral form not under 2 years. Half the salbutamol dose. Tremor and palpitations; caution in cardiac disease.'},
-{id:'amb',cat:'at',n:'Ambroxol',cl:'Mucolytic',
+{id:'amb',src:'IAP Drug Formulary / BNFc (not in Meharban Singh)',cat:'at',n:'Ambroxol',cl:'Mucolytic',
  r:[{l:'Oral',b:'day',lo:1.2,hi:1.6,n:3,f:'every 8 h',mx:30,md:90,rt:'po'}],
  fm:[{n:'Drops 7.5 mg/ml',c:7.5,u:'ml',rt:'po'},{n:'Syrup 15 mg/5 ml',c:3,u:'ml',rt:'po'},{n:'Syrup 30 mg/5 ml',c:6,u:'ml',rt:'po'},{n:'Tab 30 mg',c:30,u:'tab',rt:'po'}],
  co:['Ambroxol 15 mg + Levosalbutamol 0.5 mg + Guaiphenesin 50 mg /5 ml (paediatric)','Ambroxol 30 mg + Levosalbutamol 1 mg + Guaiphenesin 50 mg /5 ml','Ambroxol 15 mg + Guaiphenesin 50 mg + Terbutaline 1.25 mg /5 ml'],
  ci:'When using a levosalbutamol combination, also check the bronchodilator dose (levosalbutamol about 0.05 mg/kg/dose).'},
-{id:'brx',cat:'at',n:'Bromhexine',cl:'Mucolytic',
+{id:'brx',src:'IAP Drug Formulary / BNFc (not in Meharban Singh)',cat:'at',n:'Bromhexine',cl:'Mucolytic',
  r:[{l:'Oral',b:'day',lo:0.3,hi:0.5,n:3,f:'every 8 h',mx:8,md:24,rt:'po'}],
  fm:[{n:'Syrup 4 mg/5 ml',c:0.8,u:'ml',rt:'po'},{n:'Tab 8 mg',c:8,u:'tab',rt:'po'}],
  co:['Bromhexine 4 mg + Guaiphenesin 50 mg + Terbutaline 1.25 mg /5 ml syrup','Bromhexine 2 mg + Guaiphenesin 50 mg + Salbutamol 1 mg /5 ml syrup'],
  ci:'Not under 2 years.'},
 
-{id:'cet',cat:'ah',n:'Cetirizine',cl:'2nd-generation H1 blocker',
+{id:'cet',src:'Meharban Singh, p. 76',cat:'ah',n:'Cetirizine',cl:'2nd-generation H1 blocker',
  r:[{l:'Oral',b:'dose',lo:0.25,hi:0.25,n:2,f:'every 12 h (or total once daily)',mx:5,md:10,rt:'po',note:'By age: 6 mo–2 y 2.5 mg OD; 2–6 y 2.5 mg BD; 6 y and over 10 mg OD.'}],
  fm:[{n:'Syrup 5 mg/5 ml',c:1,u:'ml',rt:'po'},{n:'Tab 5 mg',c:5,u:'tab',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'}],
  co:['Cetirizine 5 mg + Phenylephrine 10 mg + Paracetamol 325 mg tab','Cetirizine 5 mg + Phenylephrine 10 mg + Paracetamol 500 mg tab','Cetirizine 2.5 mg + Phenylephrine 5 mg + Paracetamol 125 mg /5 ml syrup'],
  ci:'Not under 6 months. Halve the dose in renal impairment.'},
-{id:'fex',cat:'ah',n:'Fexofenadine',cl:'Non-sedating H1 blocker (Allegra)',
+{id:'fex',src:'Meharban Singh, p. 78',cat:'ah',n:'Fexofenadine',cl:'Non-sedating H1 blocker (Allegra)',
  r:[{l:'Oral',b:'dose',lo:0,hi:0,n:2,f:'every 12 h',rt:'po',wb:[[12,15,2],[40,30,2],[1e9,120,1]],
      note:'By age: 6 mo–2 y 15 mg BD; 2–11 y 30 mg BD; 12 y and over 120 mg OD (180 mg OD for urticaria). Without age, weight bands are used: under 12 kg 15 mg BD, 12–39 kg 30 mg BD, 40 kg and over 120 mg OD.'}],
  fm:[{n:'Suspension 30 mg/5 ml',c:6,u:'ml',rt:'po'},{n:'Tab 30 mg',c:30,u:'tab',rt:'po'},{n:'Tab 120 mg',c:120,u:'tab',rt:'po'},{n:'Tab 180 mg',c:180,u:'tab',rt:'po'}],
  co:['Fexofenadine 60 mg + Pseudoephedrine 120 mg tab (12 y and over)'],
  ci:'Not under 6 months. Avoid fruit juice within 4 h (reduces absorption). Halve in renal impairment.'},
-{id:'lcz',cat:'ah',n:'Levocetirizine',cl:'2nd-generation H1 blocker',
- r:[{l:'Oral',b:'dose',lo:0.125,hi:0.125,n:2,f:'every 12 h (or total once daily)',mx:2.5,md:5,rt:'po',note:'By age: 6 mo–5 y 1.25 mg OD (2 y and over may be BD); 6–11 y 2.5 mg OD; 12 y and over 5 mg OD.'}],
+{id:'lcz',src:'Meharban Singh, p. 79',cat:'ah',n:'Levocetirizine',cl:'2nd-generation H1 blocker',
+ r:[{l:'Oral',b:'day',lo:0.125,hi:0.125,n:1,f:'once daily',mx:2.5,md:2.5,rt:'po',note:'By age (Meharban Singh): 2–6 y 0.125 mg/kg/day once; over 6 y 2.5 mg once or in 2 doses; 12 y and over 5 mg.'}],
  fm:[{n:'Syrup 2.5 mg/5 ml',c:0.5,u:'ml',rt:'po'},{n:'Tab 5 mg',c:5,u:'tab',rt:'po'}],
  co:['Levocetirizine 2.5 mg + Montelukast 4 mg /5 ml syrup','Levocetirizine 2.5 mg + Montelukast 4 mg kid tab','Levocetirizine 5 mg + Montelukast 10 mg tab','Levocetirizine 2.5 mg + Ambroxol 30 mg /5 ml syrup'],
- ci:'Montelukast in combinations is age-dosed: 4 mg (6 mo–5 y), 5 mg (6–14 y), 10 mg (15 y and over). Watch for neuropsychiatric effects.'},
-{id:'cpm',cat:'ah',n:'Chlorpheniramine',cl:'1st-generation H1 blocker',
+ ci:'Avoid under 2 years. Montelukast in combinations is age-dosed: 4 mg (6 mo–5 y), 5 mg (6–14 y), 10 mg (15 y and over). Watch for neuropsychiatric effects.'},
+{id:'cpm',src:'Meharban Singh, p. 76',cat:'ah',n:'Chlorpheniramine',cl:'1st-generation H1 blocker',
  r:[{l:'Oral',b:'dose',lo:0.1,hi:0.1,n:4,f:'every 6 h',mx:4,md:12,rt:'po',note:'Daily cap 6 mg for 2–5 y, 12 mg for 6–11 y.'}],
  fm:[{n:'Syrup 2 mg/5 ml',c:0.4,u:'ml',rt:'po'},{n:'Tab 4 mg',c:4,u:'tab',rt:'po'}],
  co:['Chlorpheniramine 1 mg + Phenylephrine 2.5 mg /ml nasal decongestant drops (oral)','Chlorpheniramine 1 mg + Phenylephrine 5 mg + Paracetamol 125 mg /5 ml syrup','Chlorpheniramine 2 mg + Phenylephrine 5 mg + Dextromethorphan 10 mg /5 ml syrup'],
  ci:'Avoid under 2 years. Sedating; paradoxical excitation in young children.'},
-{id:'hyd',cat:'ah',n:'Hydroxyzine',cl:'1st-generation H1 blocker',
- r:[{l:'Oral',b:'day',lo:2,hi:2,n:3,f:'every 8 h',mx:25,md:100,rt:'po',note:'Daily cap 50 mg under 6 years.'}],
+{id:'hyd',src:'Meharban Singh, p. 79',cat:'ah',n:'Hydroxyzine',cl:'1st-generation H1 blocker',
+ r:[{l:'Oral',b:'day',lo:2,hi:2,n:4,f:'every 6 h',mx:25,md:100,rt:'po',note:'Daily cap 50 mg under 6 years.'}],
  fm:[{n:'Syrup 10 mg/5 ml',c:2,u:'ml',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 25 mg',c:25,u:'tab',rt:'po'}],
  co:[],
- ci:'Sedating. Avoid with QT-prolonging drugs.'},
-{id:'pro',cat:'ah',n:'Promethazine',cl:'Phenothiazine H1 blocker',
- r:[{l:'Oral',b:'dose',lo:0.25,hi:0.5,n:3,f:'every 8 h',mx:25,md:75,rt:'po'}],
+ ci:'Not under 6 months. Sedating. Avoid with QT-prolonging drugs.'},
+{id:'pro',src:'Meharban Singh, p. 80',cat:'ah',n:'Promethazine',cl:'Phenothiazine H1 blocker',
+ r:[{l:'Allergy',b:'dose',lo:0.1,hi:0.1,n:3,f:'every 6–8 h',mx:10,md:40,rt:'po'},
+    {l:'At night',b:'dose',lo:0.5,hi:0.5,n:1,fq:'once at night',f:'once at night',mx:25,md:25,rt:'po'},
+    {l:'Nausea / sedation',b:'dose',lo:0.25,hi:1,n:4,f:'every 4–6 h',mx:25,md:100,rt:'po'}],
  fm:[{n:'Syrup 5 mg/5 ml',c:1,u:'ml',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 25 mg',c:25,u:'tab',rt:'po'}],
  co:[],
  ci:'Contraindicated under 2 years: fatal respiratory depression reported.'},
 
-{id:'amx',cat:'am',n:'Amoxicillin',cl:'Aminopenicillin',
+{id:'amx',src:'Meharban Singh, p. 43',cat:'am',n:'Amoxicillin',cl:'Aminopenicillin',
  r:[{l:'Standard',b:'day',lo:40,hi:50,n:3,f:'every 8 h',mx:500,md:1500,rt:'po'},
     {l:'High dose (AOM, CAP)',b:'day',lo:80,hi:90,n:2,f:'every 12 h',mx:2000,md:4000,rt:'po'}],
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Dry syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'DT 125 mg',c:125,u:'tab',rt:'po'},{n:'DT 250 mg',c:250,u:'tab',rt:'po'},{n:'Cap 250 mg',c:250,u:'cap',rt:'po'},{n:'Cap 500 mg',c:500,u:'cap',rt:'po'}],
  co:['Amoxicillin + Clavulanate (see separate card)','Amoxicillin 250 mg + Cloxacillin 250 mg cap','Amoxicillin 125 mg + Cloxacillin 125 mg /5 ml dry syrup'],
  ci:'Ask about penicillin allergy.'},
-{id:'amc',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
+{id:'amc',src:'IAP Drug Formulary / BNFc (Meharban Singh pp. 44–45 missing from the scan)',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
  r:[{l:'Standard',b:'day',lo:25,hi:45,n:2,f:'every 12 h',mx:875,md:1750,rt:'po'},
     {l:'High dose (AOM)',b:'day',lo:90,hi:90,n:2,f:'every 12 h, use 600 mg/5 ml (14:1)',mx:2000,md:4000,rt:'po'}],
- fm:[{n:'Dry syrup 200+28.5 mg/5 ml (7:1)',c:40,u:'ml',rt:'po'},{n:'Dry syrup 400+57 mg/5 ml (7:1)',c:80,u:'ml',rt:'po'},{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'},{n:'Dry syrup 125+31.25 mg/5 ml (4:1)',c:25,u:'ml',rt:'po'},
-     {n:'Tab 375 (250+125)',c:250,u:'tab',rt:'po'},{n:'Tab 625 (500+125)',c:500,u:'tab',rt:'po'},{n:'Tab 1 g (875+125)',c:875,u:'tab',rt:'po'}],
+ fm:[{n:'Dry syrup 228 mg/5 ml (200+28.5)',c:40,u:'ml',rt:'po'},{n:'Dry syrup 457 mg/5 ml (400+57)',c:80,u:'ml',rt:'po'},{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'},{n:'Dry syrup 125+31.25 mg/5 ml (4:1)',c:25,u:'ml',rt:'po'},
+     {n:'Tab 375 (250+125)',c:250,u:'tab',ns:1,rt:'po'},{n:'Tab 625 (500+125)',c:500,u:'tab',ns:1,rt:'po'},{n:'Tab 1 g (875+125)',c:875,u:'tab',ns:1,rt:'po'}],
  co:['7:1 and 14:1 forms suit 12-hourly dosing; 4:1 form is for 8-hourly dosing','IV 1.2 g (1000+200) and 600 mg (500+100) vials: 30 mg/kg/dose of combined drug every 8 h'],
  ci:'Keep clavulanate under 10 mg/kg/day to limit diarrhoea; for high doses use the 14:1 ES form.'},
-{id:'azi',cat:'am',n:'Azithromycin',cl:'Macrolide',
+{id:'azi',src:'Meharban Singh, p. 42',cat:'am',n:'Azithromycin',cl:'Macrolide',
  r:[{l:'Standard (3 days)',b:'dose',lo:10,hi:10,n:1,f:'once daily × 3 days',mx:500,md:500,rt:'po'},
     {l:'Enteric fever',b:'dose',lo:20,hi:20,n:1,f:'once daily × 7 days',mx:1000,md:1000,rt:'po'}],
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Suspension 200 mg/5 ml',c:40,u:'ml',rt:'po'},{n:'Tab 100 mg (kid)',c:100,u:'tab',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:['Azithromycin 250 mg + Cefixime 200 mg tab <span class="fdc">FDC</span>'],
- ci:'Give 1 h before or 2 h after food. Caution with QT prolongation.'},
-{id:'cfx',cat:'am',n:'Cefixime',cl:'3rd-generation oral cephalosporin',
+ ci:'Avoid under 6 months. Give 1 h before or 2 h after food. Caution with QT prolongation. Book alternative: 10 mg/kg day 1, then 5 mg/kg days 2–5.'},
+{id:'cfx',src:'Meharban Singh, p. 36',cat:'am',n:'Cefixime',cl:'3rd-generation oral cephalosporin',
  r:[{l:'Standard',b:'day',lo:8,hi:10,n:2,f:'every 12 h (or once daily)',mx:200,md:400,rt:'po'},
     {l:'Enteric fever',b:'day',lo:15,hi:20,n:2,f:'every 12 h × 14 days',mx:400,md:800,rt:'po'}],
  fm:[{n:'Drops 25 mg/ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 50 mg/5 ml',c:10,u:'ml',rt:'po'},{n:'Dry syrup 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'DT 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'}],
  co:['Cefixime 50 mg + Clavulanate 31.25 mg /5 ml dry syrup','Cefixime 200 mg + Clavulanate 125 mg tab','Cefixime 200 mg + Lactic acid bacillus tab','Cefixime 200 mg + Ofloxacin 200 mg tab <span class="fdc">FDC</span>','Cefixime 200 mg + Azithromycin 250 mg tab <span class="fdc">FDC</span>'],
  ci:''},
-{id:'cpd',cat:'am',n:'Cefpodoxime',cl:'3rd-generation oral cephalosporin',
+{id:'cpd',src:'Meharban Singh, p. 38',cat:'am',n:'Cefpodoxime',cl:'3rd-generation oral cephalosporin',
  r:[{l:'Oral',b:'day',lo:10,hi:10,n:2,f:'every 12 h',mx:200,md:400,rt:'po'}],
  fm:[{n:'Dry syrup 50 mg/5 ml',c:10,u:'ml',rt:'po'},{n:'Dry syrup 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'DT 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'}],
  co:['Cefpodoxime 50 mg + Clavulanate 31.25 mg /5 ml dry syrup','Cefpodoxime 200 mg + Clavulanate 125 mg tab'],
  ci:''},
-{id:'cxm',cat:'am',n:'Cefuroxime axetil',cl:'2nd-generation cephalosporin',
+{id:'cxm',nq:1,src:'Meharban Singh, p. 39',cat:'am',n:'Cefuroxime axetil',cl:'2nd-generation cephalosporin',
  r:[{l:'Oral',b:'day',lo:20,hi:30,n:2,f:'every 12 h with food',mx:500,md:1000,rt:'po'}],
  fm:[{n:'Suspension 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Tab 125 mg',c:125,u:'tab',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:['Cefuroxime 250 mg + Clavulanate 62.5 mg tab','Cefuroxime 500 mg + Clavulanate 125 mg tab'],
  ci:''},
-{id:'cfl',cat:'am',n:'Cephalexin',cl:'1st-generation cephalosporin',
+{id:'cfl',src:'Meharban Singh, p. 39',cat:'am',n:'Cephalexin',cl:'1st-generation cephalosporin',
  r:[{l:'Oral',b:'day',lo:25,hi:50,n:3,f:'every 8 h',mx:500,md:2000,rt:'po'}],
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Dry syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'DT 125 mg',c:125,u:'tab',rt:'po'},{n:'Cap 250 mg',c:250,u:'cap',rt:'po'},{n:'Cap 500 mg',c:500,u:'cap',rt:'po'}],
  co:[],
  ci:'Severe skin and bone infections may need up to 100 mg/kg/day.'},
-{id:'cla',cat:'am',n:'Clarithromycin',cl:'Macrolide',
+{id:'cla',nq:1,src:'Meharban Singh, p. 43',cat:'am',n:'Clarithromycin',cl:'Macrolide',
  r:[{l:'Oral',b:'day',lo:15,hi:15,n:2,f:'every 12 h',mx:500,md:1000,rt:'po'}],
  fm:[{n:'Suspension 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Suspension 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:[],
  ci:'Many interactions (CYP3A4). Caution with QT prolongation.'},
-{id:'ctx',cat:'am',n:'Cotrimoxazole',cl:'Sulfonamide + trimethoprim',dose:'trimethoprim component',
+{id:'ctx',src:'Meharban Singh, p. 48',cat:'am',n:'Cotrimoxazole',cl:'Sulfonamide + trimethoprim',dose:'trimethoprim component',
  r:[{l:'Treatment',b:'day',lo:6,hi:8,n:2,f:'every 12 h',mx:160,md:320,rt:'po'},
     {l:'UTI prophylaxis',b:'dose',lo:2,hi:2,n:1,f:'once at night',mx:80,md:80,rt:'po'}],
  fm:[{n:'Suspension TMP 40 + SMX 200 mg/5 ml',c:8,u:'ml',rt:'po'},{n:'Paed tab TMP 20 + SMX 100',c:20,u:'tab',rt:'po'},{n:'SS tab TMP 80 + SMX 400',c:80,u:'tab',rt:'po'},{n:'DS tab TMP 160 + SMX 800',c:160,u:'tab',rt:'po'}],
  co:[],
  ci:'Not under 6 weeks. Avoid in G6PD deficiency.'},
-{id:'met',cat:'am',n:'Metronidazole',cl:'Nitroimidazole',
+{id:'met',src:'Meharban Singh, p. 99',cat:'am',n:'Metronidazole',cl:'Nitroimidazole',
  r:[{l:'Amoebiasis',b:'day',lo:35,hi:50,n:3,f:'every 8 h × 7–10 days',mx:750,md:2250,rt:'po'},
-    {l:'Giardiasis',b:'day',lo:15,hi:15,n:3,f:'every 8 h × 5–7 days',mx:250,md:750,rt:'po'},
+    {l:'Giardiasis',b:'day',lo:15,hi:20,n:3,f:'every 8 h × 5–7 days',mx:250,md:750,rt:'po'},
     {l:'IV anaerobic',b:'dose',lo:7.5,hi:7.5,n:3,f:'every 8 h',mx:500,md:1500,rt:'iv'}],
  fm:[{n:'Suspension 200 mg/5 ml',c:40,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},{n:'Infusion 500 mg/100 ml',c:5,u:'ml',rt:'iv'}],
  co:['Metronidazole 100 mg + Norfloxacin 100 mg /5 ml suspension <span class="fdc">FDC</span>'],
  ci:'Metallic taste; take with food.'},
-{id:'ctr',cat:'am',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
+{id:'ctr',src:'Meharban Singh, p. 39',cat:'iv',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
  r:[{l:'Standard',b:'day',lo:50,hi:75,n:1,f:'once daily (or split every 12 h)',mx:2000,md:2000,rt:'iv'},
     {l:'Meningitis',b:'day',lo:100,hi:100,n:2,f:'every 12 h',mx:2000,md:4000,rt:'iv'}],
  fm:[{n:'250 mg vial in 2.5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:['Ceftriaxone 1 g + Sulbactam 500 mg vial','Ceftriaxone 1 g + Tazobactam 125 mg vial'],
  ci:'Never mix or co-infuse with calcium-containing fluids.'},
-{id:'cft',cat:'am',n:'Cefotaxime',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
+{id:'cft',src:'Meharban Singh, p. 37',cat:'iv',n:'Cefotaxime',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
  r:[{l:'Standard',b:'dose',lo:50,hi:50,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
-    {l:'Meningitis',b:'dose',lo:75,hi:75,n:4,f:'every 6 h',mx:3000,md:12000,rt:'iv'}],
+    {l:'Meningitis',b:'dose',lo:50,hi:50,n:4,f:'every 6 h',mx:3000,md:12000,rt:'iv'}],
  fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Safe with calcium-containing fluids and in jaundiced neonates, where ceftriaxone is avoided. Neonatal intervals differ.'},
-{id:'ptz',cat:'am',n:'Piperacillin-tazobactam',inf:{c:100,t:[60,60]},cl:'Penicillin + β-lactamase inhibitor (IV)',dose:'piperacillin component',
+{id:'amp',cat:'iv',src:'IAP Drug Formulary / BNFc (Meharban Singh pp. 44–45 missing from the scan)',n:'Ampicillin',inf:{c:20,t:[30,30]},cl:'Aminopenicillin (IV/IM)',
+ r:[{l:'Standard',b:'day',lo:100,hi:200,n:4,f:'every 6 h',mx:2000,md:8000,rt:'iv'},
+    {l:'Meningitis',b:'day',lo:300,hi:400,n:4,f:'every 6 h',mx:3000,md:12000,rt:'iv'}],
+ fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ co:['Ampicillin 250 mg + Cloxacillin 250 mg vial and cap'],
+ ci:'Ask about penicillin allergy. Rash is common with EBV infection.'},
+{id:'cfz',cat:'iv',src:'Meharban Singh, p. 35',n:'Cefazolin',inf:{c:20,t:[30,30]},cl:'1st-generation cephalosporin (IV/IM)',
+ r:[{l:'Standard',b:'day',lo:50,hi:100,n:4,f:'every 6 h',mx:2000,md:6000,rt:'iv'}],
+ fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Safety not established in newborns. Ask about cephalosporin allergy.'},
+{id:'caz',cat:'iv',src:'Meharban Singh, p. 38',n:'Ceftazidime',inf:{c:40,t:[60,60]},cl:'3rd-generation cephalosporin, antipseudomonal (IV/IM)',
+ r:[{l:'Standard',b:'day',lo:100,hi:150,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
+    {l:'Meningitis',b:'day',lo:150,hi:150,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
+ fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Reserve for Pseudomonas. Maximum 6 g/day. Reduce in renal impairment.'},
+{id:'cld',cat:'iv',src:'Meharban Singh, p. 42',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
+ r:[{l:'IV',b:'day',lo:20,hi:40,n:3,f:'every 8 h',mx:900,md:2700,rt:'iv'},
+    {l:'Oral',b:'day',lo:20,hi:30,n:3,f:'every 8 h',mx:450,md:1350,rt:'po'}],
+ fm:[{n:'Inj 150 mg/ml (2 ml, 4 ml)',c:150,u:'ml',rt:'iv'},{n:'Cap 150 mg',c:150,u:'cap',rt:'po'},{n:'Cap 300 mg',c:300,u:'cap',rt:'po'}],
+ co:[],
+ ci:'Pseudomembranous colitis: stop if diarrhoea. Do not give with erythromycin. Useful for MRSA and anaerobes.'},
+{id:'ptz',src:'Meharban Singh, p. 46',cat:'iv',n:'Piperacillin-tazobactam',inf:{c:100,t:[60,60]},cl:'Penicillin + β-lactamase inhibitor (IV)',dose:'piperacillin component',
  r:[{l:'Standard',b:'dose',lo:100,hi:100,n:3,f:'every 8 h',mx:4000,md:12000,rt:'iv'},
     {l:'Febrile neutropenia / severe',b:'dose',lo:100,hi:100,n:4,f:'every 6 h',mx:4000,md:16000,rt:'iv'}],
  fm:[{n:'4.5 g vial in 20 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'},{n:'2.25 g vial in 10 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'}],
  co:['Vials are piperacillin + tazobactam 8:1 (4 g + 0.5 g, 2 g + 0.25 g)'],
  ci:'Dose is the piperacillin component. Ask about penicillin allergy. Reduce in renal impairment.'},
-{id:'mer',cat:'am',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
+{id:'mer',src:'Meharban Singh, p. 47',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
  r:[{l:'Standard',b:'dose',lo:20,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
     {l:'Meningitis',b:'dose',lo:40,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Sharply lowers valproate levels: avoid together. Reduce in renal impairment.'},
-{id:'van',cat:'am',n:'Vancomycin',inf:{c:5,t:[60,60]},cl:'Glycopeptide (IV)',
- r:[{l:'Standard',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'}],
+{id:'van',src:'Meharban Singh, p. 53',cat:'iv',n:'Vancomycin',inf:{c:5,t:[60,60]},cl:'Glycopeptide (IV)',
+ r:[{l:'Standard',b:'dose',lo:10,hi:10,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'},
+    {l:'CNS / severe',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dilute to 5 mg/ml or less and infuse over at least 60 min (red man syndrome). Adjust by trough levels and renal function.'},
-{id:'acv',cat:'am',n:'Acyclovir',inf:{c:7,t:[60,90]},cl:'Antiviral (IV/oral)',
+{id:'acv',src:'Meharban Singh, p. 115',cat:'iv',n:'Acyclovir',inf:{c:7,t:[60,90]},cl:'Antiviral (IV/oral)',
  r:[{l:'HSV encephalitis (IV)',b:'dose',lo:20,hi:20,n:3,f:'every 8 h × 14–21 days',mx:null,md:null,rt:'iv'},
     {l:'Varicella, immunocompromised (IV)',b:'dose',lo:10,hi:10,n:3,f:'every 8 h × 7–10 days',mx:null,md:null,rt:'iv'},
     {l:'Chickenpox (oral)',b:'dose',lo:20,hi:20,n:4,f:'4 times daily × 5 days',mx:800,md:3200,rt:'po'}],
  fm:[{n:'250 mg vial in 10 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},{n:'500 mg vial in 20 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},
      {n:'Suspension 400 mg/5 ml',c:80,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},{n:'Tab 800 mg',c:800,u:'tab',rt:'po'}],
  co:[],
- ci:'From 12 years, HSV encephalitis is 10 mg/kg every 8 h. Keep well hydrated; reduce in renal impairment.'},
-{id:'cps',cat:'am',n:'Cefoperazone-sulbactam',cl:'3rd-generation cephalosporin + β-lactamase inhibitor (IV)',dose:'combined drug',
- r:[{l:'Standard',b:'day',lo:160,hi:160,n:2,f:'every 12 h (or split every 8 h)',mx:4000,md:8000,rt:'iv'}],
- fm:[{n:'1.5 g vial (1 g + 0.5 g, 2:1) in 15 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'3 g vial (2 g + 1 g, 2:1) in 30 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'2 g vial (1 g + 1 g, 1:1) in 20 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ ci:'For chickenpox, not indicated under 2 years. From 12 years, HSV encephalitis is 10 mg/kg every 8 h. Keep well hydrated; reduce in renal impairment.'},
+{id:'cps',src:'Meharban Singh, p. 37',cat:'iv',n:'Cefoperazone-sulbactam',cl:'3rd-generation cephalosporin + β-lactamase inhibitor (IV)',dose:'combined drug',
+ r:[{l:'Serious infection',b:'day',lo:160,hi:160,n:2,f:'every 12 h (or split every 8 h)',mx:4000,md:8000,rt:'iv'},
+    {l:'Standard',b:'day',lo:40,hi:80,n:2,f:'every 12 h (or every 6–8 h)',mx:4000,md:8000,rt:'iv'}],
+ fm:[{n:'1 g vial (0.5 g + 0.5 g, 1:1) in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'2 g vial (1 g + 1 g, 1:1) in 20 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1.5 g vial (1 g + 0.5 g, 2:1) in 15 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dose is the combined drug. Keep sulbactam at or below 80 mg/kg/day: at 160 mg/kg/day the 1:1 vial reaches that limit. Can cause bleeding (vitamin K): watch the INR.'},
-{id:'gen',cat:'am',n:'Gentamicin',cl:'Aminoglycoside (IV/IM)',
+{id:'lvt',cat:'sz',src:'Meharban Singh, p. 60',n:'Levetiracetam',inf:{c:15,t:[60,60]},cl:'Anticonvulsant',
+ r:[{l:'Starting dose',b:'day',lo:10,hi:10,n:2,f:'every 12 h',mx:1500,md:3000,rt:'po',note:'Increase by 10 mg/kg/day every 2 weeks up to 60 mg/kg/day.'},
+    {l:'Maximum',b:'day',lo:60,hi:60,n:2,f:'every 12 h',mx:1500,md:3000,rt:'po'},
+    {l:'IV (nil by mouth)',b:'day',lo:10,hi:10,n:2,f:'every 12 h, same mg as the oral dose',mx:1500,md:3000,rt:'iv',note:'Give the same daily mg as the current oral dose.'}],
+ fm:[{n:'Syrup 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'},{n:'Tab 750 mg',c:750,u:'tab',rt:'po'},{n:'Tab 1000 mg',c:1000,u:'tab',rt:'po'},
+     {n:'Inj 500 mg/5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'Can be given to newborns. Watch for irritability and behaviour change. Reduce in renal impairment.'},
+{id:'gen',nq:1,src:'Meharban Singh, p. 34',cat:'iv',n:'Gentamicin',cl:'Aminoglycoside (IV/IM)',
  r:[{l:'Once daily',b:'dose',lo:5,hi:7.5,n:1,f:'once daily',mx:null,md:null,rt:'iv'}],
  fm:[{n:'Inj 10 mg/ml (paediatric)',c:10,u:'ml',rt:'iv'},{n:'Inj 40 mg/ml',c:40,u:'ml',rt:'iv'}],
  co:[],
  ci:'Monitor trough levels and renal function. Avoid with other nephrotoxic or ototoxic drugs.'},
-{id:'amk',cat:'am',n:'Amikacin',inf:{c:5,t:[30,30]},cl:'Aminoglycoside (IV/IM)',
+{id:'amk',nq:1,src:'Meharban Singh, p. 34',cat:'iv',n:'Amikacin',inf:{c:5,t:[30,30]},cl:'Aminoglycoside (IV/IM)',
  r:[{l:'Once daily',b:'dose',lo:15,hi:20,n:1,f:'once daily',mx:1500,md:1500,rt:'iv'}],
  fm:[{n:'Inj 100 mg/2 ml',c:50,u:'ml',rt:'iv'},{n:'Inj 250 mg/2 ml',c:125,u:'ml',rt:'iv'},{n:'Inj 500 mg/2 ml',c:250,u:'ml',rt:'iv'}],
  co:[],
@@ -409,22 +467,50 @@ const D=[
 ];
 
 /* quick glance: preferred strength (name prefix) and usual mg/kg where it is not the top of the range */
-const QS={pcm:w=>w<10?'Syrup 120':'Suspension 250',fex:'Suspension 30',sal:'Syrup 2',lsb:'Syrup 1',cps:'1.5 g vial',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
- cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 400',azi:'Suspension 200',
+const QS={lvt:'Syrup 100',amp:'1 g vial',cfz:'1 g vial',caz:'1 g vial',cld:'Inj 150',pcm:w=>w<10?'Syrup 120':'Suspension 250',fex:'Suspension 30',sal:'Syrup 2',lsb:'Syrup 1',cps:'1 g vial',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
+ cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 228',azi:'Suspension 200',
  cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
  ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
-const QU={gen:5,amk:15,cfl:40,mer:20};
-const ORDER=['pcm','ibu','amx','amc','cet','azi','cfx','lcz','fex','sal','lsb','amb','mef','cpd','met','cxm','ctx','cfl','cla','lev','dxm','brx','cpm','hyd','pro','ctr','cft','ptz','cps','mer','van','acv','gen','amk'];
+/* quick glance: switch to the stronger syrup above this many ml */
+const QX={amc:7.5};
+const QU={gen:5,amk:15,cfl:40,mer:20,dxm:1};
+const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb',
+ 'amx','amc','azi','cfx','cpd','cfl','ctx','met','cxm','cla',
+ 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 const fq=r=>r.fq||FQ[r.n];
+/* combination cough syrups. i = mg per 5 ml. Dose per ingredient (mg/kg/dose, 3 times a day) and cap per dose;
+   the syrup volume is set by whichever ingredient reaches its dose first. Compositions from Indian pharmacy listings, Dec 2026. */
+const K={dxm:{n:'Dextromethorphan',k:1/3,mx:10,age:48},cpm:{n:'Chlorpheniramine',k:0.1,mx:4,age:24},pro:{n:'Promethazine',k:0.1,mx:10,age:24},
+ lev:{n:'Levodropropizine',k:1,mx:60,age:24},amb:{n:'Ambroxol',k:0.5,mx:30},lsb:{n:'Levosalbutamol',k:0.075,mx:2,age:24},
+ gua:{n:'Guaifenesin'},amc:{n:'Ammonium chloride'},lcp:{n:'Levocloperastine'}};
+const S=[
+ {id:'cdx',b:'Cofstop CDX',t:'Dry cough',i:{dxm:10,cpm:2}},
+ {id:'alj',b:'Alex Junior',t:'Dry cough',i:{dxm:5,cpm:2}},
+ {id:'tix',b:'Tixylix (new)',t:'Dry cough',i:{dxm:5,cpm:2}},
+ {id:'gdx',b:'Grilinctus DX',t:'Dry cough',i:{dxm:10,cpm:2}},
+ {id:'gri',b:'Grilinctus',t:'Cough with cold',i:{dxm:5,cpm:2.5,gua:50,amc:60}},
+ {id:'res',b:'Reswas',t:'Dry cough',i:{lev:30,cpm:2}},
+ {id:'grl',b:'Grilinctus L',t:'Dry cough',i:{lcp:20},label:'No weight-based dose in the references: follow the label.'},
+ {id:'aml',b:'Ambrolite Levo',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
+ {id:'tls',b:'Tixylix LS',t:'Wet cough, wheeze',i:{amb:30,lsb:1,gua:50}},
+ {id:'phe',b:'Phenergan',t:'Allergy, sedation',i:{pro:5},note:'Night-time sedation: 0.5 mg/kg once at night (see Promethazine).'}];
+const comp=s=>Object.entries(s.i).map(([k,v])=>`${K[k].n} ${v} mg`).join(' + ')+' /5 ml';
+const sMin=s=>Math.max(0,...Object.keys(s.i).map(k=>K[k].age||0));
+const sYoung=s=>st.ageM!=null&&st.ageM<sMin(s);
+function sDose(s,w){
+  if(s.label)return null;let best=null;
+  for(const [k,v] of Object.entries(s.i)){const a=K[k];if(!a.k)continue;const mg=Math.min(a.k*w,a.mx),ml=mg/(v/5);if(!best||ml<best.ml)best={ml,k}}
+  return{ml:rMl(best.ml),lim:best.k};
+}
 /* minimum age in months, taken from each drug's own caution text */
 const MINAGE={ibu:[3,'Avoid under 3 months'],mef:[6,'Not under 6 months'],dxm:[48,'Not under 4 years'],lev:[24,'Not under 2 years'],brx:[24,'Not under 2 years'],
- cet:[6,'Not under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[6,'Not under 6 months'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks']};
+ cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks']};
 /* age-based doses and caps, taken from each drug's own note */
 const AGED={
  cet:m=>m<24?{mg:2.5,n:1}:m<72?{mg:2.5,n:2}:{mg:10,n:1},
- lcz:m=>m<72?{mg:1.25,n:1}:m<144?{mg:2.5,n:1}:{mg:5,n:1},
+ lcz:m=>m<72?null:m<144?{mg:2.5,n:1}:{mg:5,n:1},
  cpm:m=>m<72?{md:6}:m<144?{md:12}:null,
  hyd:m=>m<72?{md:50}:null,
  fex:m=>m<24?{mg:15,n:2}:m<144?{mg:30,n:2}:{mg:120,n:1}};
@@ -433,7 +519,7 @@ const minTxt=m=>m<2?'6 wk':m<24?m+' mo':m/12+' y';
 const expWt=m=>m<12?m/2+4:m<72?2*m/12+8:3*m/12+7;
 
 const $=s=>document.querySelector(s);
-const st={w:12,cat:'all',q:'',reg:{},bad:false,ay:'',am:'',ageM:null,ageBad:false};
+const st={open:null,w:12,cat:'all',q:'',reg:{},bad:false,ay:'',am:'',ageM:null,ageBad:false};
 try{const s=JSON.parse(localStorage.getItem('pdc')||'{}');if(s.w>0)st.w=s.w;if(s.cat)st.cat=s.cat;if(s.ay!=null)st.ay=String(s.ay);if(s.am!=null)st.am=String(s.am);}catch(e){}
 const save=()=>{try{localStorage.setItem('pdc',JSON.stringify({w:st.w,cat:st.cat,ay:st.ay,am:st.am}))}catch(e){}};
 function readAge(){
@@ -477,6 +563,8 @@ function formRow(f,d,use){
   if(f.u==='ml'){const a=rMl(d.lo/f.c),b=rMl(d.hi/f.c);
     if(b<0.1)v='<td class="vol na">too small</td>';
     else v=`<td class="vol">${a===b?a:a+'–'+b} ml</td>`;}
+  else if(f.u==='tab'&&f.ns){const n=Math.round(d.hi/f.c),ok=n>=1&&n*f.c>=d.lo*0.9&&n*f.c<=d.hi*1.1;
+    v=ok?`<td class="vol">${n} tab</td>`:'<td class="vol na">not suitable</td>'}
   else if(f.u==='tab'){const a=d.lo/f.c,b=d.hi/f.c;
     if(b<0.25||a>4)v='<td class="vol na">not practical</td>';
     else{const A=qtr(a),B=qtr(b);v=`<td class="vol">${A===B?A:A+'–'+B} tab</td>`}}
@@ -490,15 +578,37 @@ function glance(x,w,ri=0){
   const A=ageReg(x,x.r[ri],ri),r=A.r,u=(ri===0&&QU[x.id])||r.hi,d=A.fixed!=null?{hi:A.fixed,cap:false}:calc({...r,lo:u,hi:u},w),mg=d.hi;
   const fs=x.fm.filter(f=>f.rt===r.rt);
   if(w>=30){
-    const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
+    const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'||f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
       .filter(o=>o.n>=0.5&&o.n<=2&&o.err<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
     if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band};
   }
   const qs=typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id];
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
+  if(QX[x.id]&&mg/f.c>QX[x.id]){const a=fs.filter(g=>g.u==='ml'&&g.c>f.c).sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
   const v=rMl(mg/f.c);
   return{f,amt:v+' ml',mg:v*f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band};
+}
+function srow(s){
+  const dot=`<span class="dot" style="background:var(--c2)"></span>`,m=sMin(s);
+  if(sYoung(s))return `<button class="qrow sy off" data-s="${s.id}"><span class="qn"><b>${dot}${s.b}</b><small>${comp(s)}</small></span><span class="qno">Avoid<small>under ${minTxt(m)}</small></span></button>`;
+  const d=sDose(s,st.w),from=st.ageM==null&&m?` · <span class="from">from ${minTxt(m)}</span>`:'';
+  return `<button class="qrow sy" data-s="${s.id}"><span class="qn"><b>${dot}${s.b}</b><small>${comp(s)}</small><small>${s.t}${from}</small></span>
+  <span class="qd"><b>${d?d.ml+' ml':'label'}</b><small>${d?'every 8 h':'see card'}</small></span></button>`;
+}
+function scard(s,sheet){
+  const d=sDose(s,st.w),m=sMin(s);
+  const rows=Object.entries(s.i).map(([k,v])=>{const a=K[k],got=d?d.ml*v/5:null,want=a.k?Math.min(a.k*st.w,a.mx):null;
+    return `<tr${d&&d.lim===k?' class="use"':''}><td>${a.n} ${v} mg${d&&d.lim===k?' <span class="tag">limits</span>':''}</td><td class="mono">${got!=null?fmtMg(got)+' mg':'—'}</td><td class="mono">${want!=null?fmtMg(want)+' mg':'—'}</td></tr>`}).join('');
+  return `<article class="card" ${sheet?'':`id="d-${s.id}" `}tabindex="-1" aria-label="${s.b}">
+  <div class="top"><h2>${s.b}</h2><span class="cls"><span class="dot" style="background:var(--c2)"></span>Cough syrup · ${s.t}</span></div>
+  ${sYoung(s)?`<p class="ban">Not for this child (${ageTxt(st.ageM)}): avoid under ${minTxt(m)}.</p>`:''}
+  <div class="res">${d?`<div class="use1"><span class="give">${d.ml} ml</span><span class="per">every 8 h<br>${comp(s)}</span></div>
+    <div class="rule">Volume set by ${K[d.lim].n.toLowerCase()}, the ingredient that reaches its dose first.</div>`:`<div class="rule">${s.label}</div>`}
+    ${s.note?`<div class="rule">${s.note}</div>`:''}</div>
+  <p class="ci">${m?`Not under ${minTxt(m)}. `:''}Combination cough syrups have little evidence in young children; prefer single drugs where possible. Brand formulas change: check the label.</p>
+  <table><thead><tr><th scope="col">Ingredient per 5 ml</th><th scope="col">In this dose</th><th scope="col">Target</th></tr></thead><tbody>${rows}</tbody></table>
+</article>`;
 }
 function qrow(x){
   const dot=`<span class="dot" style="background:var(${CATS.find(c=>c.id===x.cat).c})"></span>`;
@@ -515,13 +625,13 @@ function infLine(i,mg){
   const rate=i.t[0]===i.t[1]?rt(i.t[0]):rt(i.t[1])+'–'+rt(i.t[0]);
   return `<p class="inf"><b>Infusion</b> Dilute ${fmtMg(mg)} mg to <b>${vol} ml</b> (${i.c} mg/ml) · run over ${t} · <b>${rate} ml/h</b></p>`;
 }
-function card(x){
+function card(x,sheet){
   const ri=st.reg[x.id]||0,A=ageReg(x,x.r[ri],ri),r=A.r,d=A.fixed!=null?{lo:A.fixed,hi:A.fixed,cap:false,day:A.fixed*r.n}:calc(r,st.w),cat=CATS.find(c=>c.id===x.cat);
   const fs=x.fm.filter(f=>f.rt===r.rt);
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
   const mxt=[r.mx?`max ${fmtMg(r.mx)} mg/dose`:'',r.md?`${fmtMg(r.md)} mg/day`:'',r.mdk?`${r.mdk} mg/kg/day`:''].filter(Boolean).join(', ');
   const g=glance(x,st.w,ri),what=x.dose?' '+x.dose.split(' ')[0]:'';
-  return `<article class="card" id="d-${x.id}" tabindex="-1" aria-label="${x.n}">
+  return `<article class="card" ${sheet?'':`id="d-${x.id}" `}tabindex="-1" aria-label="${x.n}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
   ${tooYoung(x)?`<p class="ban">Not for this child (${ageTxt(st.ageM)}): ${MINAGE[x.id][1].toLowerCase()}.</p>`:''}
   ${x.r.length>1?`<div class="rgs" role="group" aria-label="Regimen">${x.r.map((g,i)=>`<button class="rg" data-d="${x.id}" data-i="${i}" aria-pressed="${i===ri}">${g.l}</button>`).join('')}</div>`:''}
@@ -535,22 +645,28 @@ function card(x){
   ${r.rt==='iv'&&x.inf?infLine(x.inf,g.mg):''}
   ${x.ci?`<p class="ci">${x.ci}</p>`:''}
   <table><thead><tr><th scope="col">Available as</th><th scope="col" style="text-align:right">Give per dose</th></tr></thead><tbody>${fs.map(f=>formRow(f,d,f===g.f)).join('')}</tbody></table>
+  ${x.src?`<p class="src">Reference: ${x.src}</p>`:''}
   ${x.co.length?`<details class="co"><summary>Combinations (${x.co.length})</summary><ul>${x.co.map(c=>`<li>${c}</li>`).join('')}</ul></details>`:''}
 </article>`;
 }
 function render(){
-  const q=st.q.trim().toLowerCase();
-  const ql=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
-  $('#quick').innerHTML=ql.length?ql.map(qrow).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
+  const q=st.q.trim().toLowerCase(),cs=st.cat==='cs';
+  const hit=x=>!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q);
+  const sl=cs?S.filter(s=>!q||(s.b+' '+comp(s)+' '+s.t).toLowerCase().includes(q)):[];
+  const list=cs?[]:D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&hit(x));
+  const ql=cs?sl:list.filter(x=>!x.nq||q||st.cat!=='all');
+  $('#qh').textContent=cs?'Cough syrups':'Quick glance';
+  $('.qcols').classList.toggle('sy',cs);$('.qcols').innerHTML=cs?'<span>Syrup (per 5 ml)</span><span>Give</span>':'<span>Drug</span><span>Dose</span><span>Give</span>';
+  $('#quick').innerHTML=ql.length?(cs?ql.map(srow):ql.map(qrow)).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
   $('.qcols').hidden=!ql.length;
   const hide=st.bad||newborn();
-  $('#qsub').textContent=hide?'':`${st.w} kg${st.ageM!=null?' · '+ageTxt(st.ageM):''} · ${ql.length} drug${ql.length===1?'':'s'}`;
+  $('#qsub').textContent=hide?'':`${st.w} kg${st.ageM!=null?' · '+ageTxt(st.ageM):''} · ${ql.length} ${cs?'syrup':'drug'}${ql.length===1?'':'s'}`;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(!st.bad&&+b.dataset.w===st.w)));
   const m=$('main');m.classList.toggle('stale',hide);$('.quick').inert=hide;$('#grid').inert=hide;
   $('#wbox').toggleAttribute('data-bad',st.bad);$('#w').setAttribute('aria-invalid',String(st.bad));
   $('#abox').toggleAttribute('data-bad',st.ageBad||newborn());['#ay','#am'].forEach(i=>$(i).setAttribute('aria-invalid',String(st.ageBad)));
-  const list=D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&(!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q)));
-  $('#grid').innerHTML=list.map(card).join('');$('#details').hidden=!list.length;
+  $('#grid').innerHTML=cs?sl.map(s=>scard(s)).join(''):list.map(x=>card(x)).join('');$('#details').hidden=!(cs?sl:list).length;
+  if(st.open&&$('#sheet').open)$('#sheetc').innerHTML=sheetHtml();
   $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${st.cat===c.id}">${c.c?`<span class="dot" style="background:var(${c.c})"></span>`:''}${c.n}</button>`).join('');
   const n=$('#wnote');let t='For children beyond the newborn period. Add age to check age limits.',k='';
   if(st.bad){t='Enter a weight from 1 to 150 kg. Doses are hidden until then.';k='err'}
@@ -569,9 +685,12 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.clr')){st.q='';st.cat='all';$('#q').value='';save();render();$('#q').focus();return}
   const c=e.target.closest('.cat');if(c){st.cat=c.dataset.c;save();render();return}
   const g=e.target.closest('.rg');if(g){st.reg[g.dataset.d]=+g.dataset.i;render();return}
-  const o=e.target.closest('.qrow');if(o){if(st.cat!=='all'){st.cat='all';render()}const el=document.getElementById('d-'+o.dataset.go);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.classList.add('flash');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),1800)}}
+  if(e.target.closest('.shx')||e.target.id==='sheet'){$('#sheet').close();return}
+  const o=e.target.closest('.qrow');if(o){st.open=o.dataset.go?{d:o.dataset.go}:{s:o.dataset.s};$('#sheetc').innerHTML=sheetHtml();const sh=$('#sheet');if(!sh.open)sh.showModal();sh.querySelector('.shx').focus();sh.scrollTop=0}
 });
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+function sheetHtml(){const o=st.open;if(!o)return'';if(o.s){const s=S.find(v=>v.id===o.s);return s?scard(s,1):''}const x=D.find(v=>v.id===o.d);return x?card(x,1):''}
+$('#sheet').addEventListener('close',()=>{st.open=null});
 render();
 }
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
