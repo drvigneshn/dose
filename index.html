@@ -25,18 +25,18 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .mono,.dose,.vol{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{padding-block:28px 12px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.brand img{width:44px;height:44px;border-radius:var(--r-m);flex:none}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
-.sub{color:var(--mute);margin:0;max-width:68ch}
+header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
+h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
+.sub{color:var(--mute);margin:0;font-size:var(--t-s)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
 .barin{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .wt{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--frame);border-radius:var(--r-l);padding:6px 14px}
 .wt label{font-weight:600;font-size:15px}
-#w{width:5.5ch;min-height:44px;font:600 30px "IBM Plex Mono",monospace;border:0;background:transparent;color:var(--ink);padding:2px 0;text-align:right}
+#w{width:4.2ch;min-height:44px;font:600 36px "IBM Plex Mono",monospace;border:0;background:transparent;color:var(--ink);padding:2px 0;text-align:right}
 #w:focus{outline:none}.wt:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
-.wt .u{font:600 18px "IBM Plex Mono",monospace;color:var(--mute)}
+.wt .u{font:600 var(--t-l) "IBM Plex Mono",monospace;color:var(--mute)}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer}
 .pre{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-m);font-family:"IBM Plex Mono",monospace;font-size:14px}
@@ -102,10 +102,11 @@ footer a{color:var(--acc)}
 #w::-webkit-inner-spin-button,#w::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#w{-moz-appearance:textfield}
 @media (max-width:600px){
  .qrow,.qcols{grid-template-columns:minmax(0,1fr) 96px 66px;gap:8px;padding-inline:10px}.qm b{font-size:16px}.qd b{font-size:16px}
- .bar{padding-block:8px}.barin{gap:8px}
- .wt{padding:2px 10px;gap:6px}.wt label{font-size:14px}#w{font-size:24px;width:4ch}.wt .u{font-size:15px}
- .presets{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;gap:4px}.pre{min-width:44px;padding:0 6px;flex:none}
- #q{flex-basis:100%;min-height:44px}
+ .bar{padding-block:8px}
+ .barin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+ .wt{padding:0 10px;gap:6px}.wt label{font-size:var(--t-s)}#w{font-size:30px;width:4ch}.wt .u{font-size:var(--t-m)}
+ #q{min-height:48px;grid-column:2;grid-row:1}
+ .presets{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.pre{min-width:0;padding:0}
  .top{flex-wrap:wrap}.cls{white-space:normal}
 }
 @media (prefers-reduced-motion:no-preference){.dose{transition:color .2s}}
@@ -128,7 +129,7 @@ footer a{color:var(--acc)}
     <div class="presets" role="group" aria-label="Quick weights in kg">
       <button class="pre" data-w="5">5</button><button class="pre" data-w="10">10</button><button class="pre" data-w="15">15</button><button class="pre" data-w="20">20</button><button class="pre" data-w="30">30</button><button class="pre" data-w="40">40</button>
     </div>
-    <input id="q" type="search" placeholder="Search drug or combination" aria-label="Search drugs">
+    <input id="q" type="search" placeholder="Search" aria-label="Search drugs">
   </div>
 </div>
 
@@ -149,7 +150,7 @@ footer a{color:var(--acc)}
   <p><strong>Use as a cross-check, not a prescription.</strong> Doses follow common paediatric references (IAP Drug Formulary, BNF for Children, Harriet Lane). Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
   <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p>
   <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p>
-  <p>Decision support for trained health-care professionals only · <span class="ver">v1.2.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
+  <p>Decision support for trained health-care professionals only · <span class="ver">v1.2.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool</p>
 </footer>
 
 <script>
