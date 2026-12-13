@@ -6,6 +6,8 @@ antihistamines, antimicrobials). Single page, no build step: `index.html` holds 
 - **Live at:** https://dose.pediaos.com — GitHub Pages from `main`, root. `CNAME` holds the domain;
   DNS is a CNAME at Hostinger (`dose` → `drvigneshn.github.io`).
 - Drug data is the `D` array in `index.html` (regimens `r`, formulations `fm`, combinations `co`, cautions `ci`).
+- Age rules: `MINAGE` (minimum age in months per drug) and `AGED` (fixed by-age doses / daily caps), next to `D`.
+  They were taken only from each drug's own caution text; keep them in step when a caution changes.
 - Product page on the company site: `dose-companion.html` in repo `drvigneshn/pediaos`.
 
 ## Versioning — bump on every change, keep in sync

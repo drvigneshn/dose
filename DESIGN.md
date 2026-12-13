@@ -55,8 +55,14 @@ Audit: six radii were in use (6, 8, 10, 12, 999 and mixed per component).
 - Focus ring: 3px `--acc` outline. Jumping to a card moves focus into it.
 
 ## Layout
-- **Control bar** (sticky): weight first and largest, then search; quick weights below on phones so all
-  six are visible. Audit: at 390px the 30 and 40 kg presets were hidden in a sideways scroll.
+- **Control bar** (sticky): weight first and largest, then age (years + months); quick weights below on
+  phones so all six are visible. On phones weight and age split the row 50/50 with their labels as small
+  captions inside the box. Audit: at 390px the 30 and 40 kg presets were hidden in a sideways scroll.
+- **Search** sits in the tools row with the group filter, not in the bar: the bar holds only patient facts.
+- **Age** is optional. With it, drugs below their minimum age show as "Avoid" in the Quick glance and get a
+  red-amber banner on the card; fixed by-age doses replace mg/kg. Without it, drugs with a minimum age show
+  an amber "from 2 y" hint. Under 1 month all doses are hidden (the app is not for newborns). A weight far
+  from the expected weight for age (<0.6x or >1.8x) gets a "Check the weight" note, never a block.
 - **Group filter** sits above the Quick glance and filters **both** the list and the detail cards; it also
   serves as the colour legend. Audit: it used to sit under "All details" and filtered only the cards, while
   search filtered both.
