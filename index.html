@@ -25,6 +25,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .mono,.dose,.vol{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.pad{background:var(--navy);color:var(--onnavy)}.pad .wrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-s)}.pad p{margin:0;flex:1;line-height:1.35}.pad a{color:var(--onnavy);font-weight:600;text-underline-offset:3px}.pad a:focus-visible,.pad button:focus-visible{outline:3px solid var(--onnavy);outline-offset:2px}.pad b{letter-spacing:.04em;font-size:var(--t-xs);text-transform:uppercase;opacity:.85;margin-right:6px}.pad button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--onnavy);font-size:20px;line-height:1;cursor:pointer}
 header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
@@ -160,6 +161,10 @@ footer a{color:var(--acc)}
 <script>try{var t=localStorage.getItem('pdc-theme');if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
 </head>
 <body>
+<aside class="pad" id="pad" hidden aria-label="More from PediaOS">
+  <div class="wrap"><p><b>PediaOS</b>Also from PediaOS: <a href="https://cbc.pediaos.com">Code Blue Companion</a> for paediatric resuscitation, and <a href="https://pediaos.com/#products">more tools</a>.</p><button type="button" id="padx" aria-label="Hide this banner">&times;</button></div>
+</aside>
+<script>try{var a=+localStorage.getItem('pdc-pad')||0;if(Date.now()-a>6048e5)document.getElementById('pad').hidden=false;document.getElementById('padx').onclick=function(){document.getElementById('pad').hidden=true;try{localStorage.setItem('pdc-pad',String(Date.now()))}catch(e){}}}catch(e){document.getElementById('pad').hidden=false}</script>
 <header class="wrap">
   <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion</h1></div>
   <p class="sub">Paediatric doses in mg and ml, by weight.</p>
@@ -217,7 +222,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.10.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool · <a href="privacy.html">Privacy</a><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.11.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool · <a href="privacy.html">Privacy</a><span id="visits" hidden></span></p>
 </footer>
 
 <script>
