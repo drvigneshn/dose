@@ -25,7 +25,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .mono,.dose,.vol{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-.pad{background:var(--navy);color:var(--onnavy)}.pad .wrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-s)}.pad p{margin:0;flex:1;line-height:1.35}.pad a{color:var(--onnavy);font-weight:600;text-underline-offset:3px}.pad a:focus-visible,.pad button:focus-visible{outline:3px solid var(--onnavy);outline-offset:2px}.pad b{letter-spacing:.04em;font-size:var(--t-xs);text-transform:uppercase;opacity:.85;margin-right:6px}.pad button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--onnavy);font-size:20px;line-height:1;cursor:pointer}
+.pad{background:var(--navy);color:var(--onnavy)}.pad .wrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-s)}.pad .padl{flex:1;display:block;line-height:44px;min-height:44px;color:var(--onnavy);font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad .padl:hover{text-decoration:underline;text-underline-offset:3px}.pad a:focus-visible,.pad button:focus-visible{outline:3px solid var(--onnavy);outline-offset:2px}.pad b{letter-spacing:.04em;font-size:var(--t-xs);text-transform:uppercase;opacity:.85;margin-right:6px}.pad button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--onnavy);font-size:20px;line-height:1;cursor:pointer}
 header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
@@ -162,7 +162,7 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <aside class="pad" id="pad" hidden aria-label="More from PediaOS">
-  <div class="wrap"><p><b>PediaOS</b>Also from PediaOS: <a href="https://cbc.pediaos.com">Code Blue Companion</a> for paediatric resuscitation, and <a href="https://pediaos.com/#products">more tools</a>.</p><button type="button" id="padx" aria-label="Hide this banner">&times;</button></div>
+  <div class="wrap"><a class="padl" href="https://cbc.pediaos.com"><b>PediaOS</b>Try Code Blue Companion &rarr;</a><button type="button" id="padx" aria-label="Hide this banner">&times;</button></div>
 </aside>
 <script>try{var a=+localStorage.getItem('pdc-pad')||0;if(Date.now()-a>6048e5)document.getElementById('pad').hidden=false;document.getElementById('padx').onclick=function(){document.getElementById('pad').hidden=true;try{localStorage.setItem('pdc-pad',String(Date.now()))}catch(e){}}}catch(e){document.getElementById('pad').hidden=false}</script>
 <header class="wrap">
