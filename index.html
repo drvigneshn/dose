@@ -224,7 +224,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.13.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.13.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -326,9 +326,9 @@ const D=[
  fm:[{n:'Syrup 2 mg/5 ml',c:0.4,u:'ml',rt:'po'},{n:'Tab 4 mg',c:4,u:'tab',rt:'po'}],
  co:['Chlorpheniramine 1 mg + Phenylephrine 2.5 mg /ml nasal decongestant drops (oral)','Chlorpheniramine 1 mg + Phenylephrine 5 mg + Paracetamol 125 mg /5 ml syrup','Chlorpheniramine 2 mg + Phenylephrine 5 mg + Dextromethorphan 10 mg /5 ml syrup'],
  ci:'Avoid under 2 years. Sedating; paradoxical excitation in young children.'},
-{id:'hyd',src:'Meharban Singh, p. 79',cat:'ah',n:'Hydroxyzine',cl:'1st-generation H1 blocker',
+{id:'hyd',br:'Atarax',src:'Meharban Singh, p. 79',cat:'ah',n:'Hydroxyzine',cl:'1st-generation H1 blocker',
  r:[{l:'Oral',b:'day',lo:2,hi:2,n:4,f:'every 6 h',mx:25,md:100,rt:'po',note:'Daily cap 50 mg under 6 years.'}],
- fm:[{n:'Syrup 10 mg/5 ml',c:2,u:'ml',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 25 mg',c:25,u:'tab',rt:'po'}],
+ fm:[{n:'Syrup 10 mg/5 ml',c:2,u:'ml',rt:'po'},{n:'Tab 10 mg (Atarax 10)',c:10,u:'tab',rt:'po'},{n:'Tab 25 mg (Atarax 25)',c:25,u:'tab',rt:'po'}],
  co:[],
  ci:'Not under 6 months. Sedating. Avoid with QT-prolonging drugs.'},
 {id:'pro',src:'Meharban Singh, p. 80',cat:'ah',n:'Promethazine',cl:'Phenothiazine H1 blocker',
@@ -807,7 +807,7 @@ function card(x,sheet){
 }
 function render(){
   const q=st.q.trim().toLowerCase(),cs=st.cat==='cs';
-  const hit=x=>!q||(x.n+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q);
+  const hit=x=>!q||(x.n+' '+(x.br||'')+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q);
   const sl=cs?S.filter(s=>!q||(s.b+' '+comp(s)+' '+s.t).toLowerCase().includes(q)):[];
   const list=cs?[]:D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&hit(x));
   const ql=cs?sl:list.filter(x=>!x.nq||q||st.cat!=='all');
