@@ -51,4 +51,4 @@ Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, 
 
 ## Age stepper and feedback
 - Age box has − / + buttons (#aminus, #aplus): 1 month up to 2 y, then 1 year; − at 1 month clears the age. Below 360 px the age box drops to its own row.
-- Footer "Send feedback" is a mailto to contact@pediaos.com.
+- Footer shows "Feedback: contact@pediaos.com" as plain text (no mailto link).
