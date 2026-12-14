@@ -52,3 +52,6 @@ Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, 
 ## Age stepper and feedback
 - Age box has − / + buttons (#aminus, #aplus): 1 month up to 2 y, then 1 year; − at 1 month clears the age. Below 360 px the age box drops to its own row.
 - Footer shows "Feedback: contact@pediaos.com" as plain text (no mailto link).
+
+## Categories (v1.13.0)
+CATS now include Vomiting (`ae`: ondansetron, domperidone), Seizures (`sz`) and Blood pressure (`hp`). Quick glance starting doses for BP drugs are set in `QU`; tablet-only drugs show "no tablet small enough" when a child is too small. Seizure loading doses set `fq:"single dose"`.

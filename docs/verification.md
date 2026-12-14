@@ -46,3 +46,26 @@ Cough-syrup compositions are from Indian pharmacy listings (1mg, PharmEasy, Prac
 and must be re-checked against the carton.
 
 | Linezolid (new, v1.10.0) | 20 /day ÷2 oral or IV, adult 600 every 12 h (p. 51) | same | New. IAP/BNFc 10 mg/kg/dose every 8 h under 12 y noted in the caution |
+
+## v1.13.0 additions (Meharban Singh, 9th ed)
+
+| Drug | Book | App | Result |
+|---|---|---|---|
+| Ondansetron (p. 68) | oral by age: 2 mg under 4 y, 4 mg 4–11 y, 8 mg from 12 y, every 4 h; IV 0.15–0.45 mg/kg/dose; contraindicated under 3 y | 0.15 mg/kg/dose every 8 h capped at the book's age amounts; IV 0.15–0.45 | Frequency changed from the book's 4 h to 8 h and weight basis added. Flagged in the card. |
+| Domperidone (pp. 67–68) | 0.2–0.4 mg/kg/dose every 4–8 h, max 80 mg/day | quick glance 0.25 mg/kg/dose every 8 h; range 0.2–0.4 | Lower end shown (EU limit 0.25 mg/kg three times a day, 30 mg/day, in the caution) |
+| Phenobarbitone (pp. 62–63) | load 15–20 IV, extra 5 mg/kg to 30 total; maintenance 3–5/day | same | Matches |
+| Phenytoin (p. 63) | load 15–20 IV at 1 mg/kg/min; maintenance 5–8/day | same | Matches |
+| Valproate (p. 65) | 10–15/day ÷ 8–12 h up to 60; IV load 20 then 5–10 q8h | same | Matches |
+| Carbamazepine (p. 56) | 10–30/day q8h, max 1000/day | same | Matches |
+| Oxcarbazepine (p. 62) | 8–10/day BD to 30, max 1800; avoid under 6 y | same | Matches |
+| Clobazam (p. 57) | 0.1/day start; 0.3–1/day; febrile prophylaxis 1/day | same, max 60 mg/day | Matches |
+| Midazolam (p. 61) | status 0.2 mg/kg IV/IM; intranasal/buccal 0.3 mg/kg | same, 10 mg cap added | Cap is not from the book (stated in the card) |
+| Diazepam (p. 57) | IV 0.2–0.5 mg/kg; max total 5 mg under 5 y, 10 mg over; rectal 0.3–0.5 | same | Matches |
+| Lorazepam (p. 60) | 0.05–0.1 mg/kg IV/IM, max 4 mg | same | Matches |
+| Amlodipine (p. 82) | 0.05–0.5 mg/kg/day q12–24 h | same; quick glance shows 0.1 | Starting dose shown |
+| Enalapril (p. 84) | 0.1–1.0 mg/kg/day q12–24 h | same; quick glance shows 0.1 | Starting dose shown |
+| Atenolol (p. 82) | 0.5–2 mg/kg/day | same; quick glance 0.5 | Starting dose shown |
+| Propranolol (p. 87) | 0.5–1 mg/kg/day q6–12 h, max 4 mg/kg/day | same, every 12 h | Matches |
+| Losartan (p. 85) | over 6 y: 0.7–1.4 mg/kg once daily | same | Matches |
+| Labetalol (p. 85) | 10–40 mg/kg/day q12 h; IV 0.25–1 mg/kg | same | Matches |
+| Hydralazine (pp. 84–85) | oral 0.5–7 mg/kg/day q6–8 h; IV 0.1–0.2 mg/kg q6h | same | Matches. Tablet-only: too small a dose for small children is shown as "no tablet small enough". |

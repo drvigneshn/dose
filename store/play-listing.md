@@ -26,8 +26,8 @@ shows its dose in mg and the volume or tablet to give, using strengths sold in
 India.
 
 WHAT IT DOES
-• Quick glance: the dose and ml for over 35 common paediatric drugs on one screen,
-  ordered paracetamol and ibuprofen, antihistamines, cough and wheeze, oral
+• Quick glance: the dose and ml for over 55 common paediatric drugs on one screen,
+  ordered paracetamol and ibuprofen, antihistamines, cough and wheeze, vomiting, oral
   antibiotics, then injectables.
 • Every dose labelled mg/kg/dose or mg/kg/day, with the maximum dose applied.
 • Age checks: drugs to avoid at the child's age are flagged, and age-based
