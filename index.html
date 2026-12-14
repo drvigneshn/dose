@@ -25,9 +25,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .mono,.dose,.vol{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-.pad{background:var(--navy);color:var(--onnavy)}.pad .wrap{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-s)}.pad .padl{flex:1;display:block;line-height:44px;min-height:44px;color:var(--onnavy);font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad .padl:hover{text-decoration:underline;text-underline-offset:3px}.pad a:focus-visible,.pad button:focus-visible{outline:3px solid var(--onnavy);outline-offset:2px}.pad b{letter-spacing:.04em;font-size:var(--t-xs);text-transform:uppercase;opacity:.85;margin-right:6px}.pad button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--onnavy);font-size:20px;line-height:1;cursor:pointer}
 header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
+.by{color:var(--mute);font-size:var(--t-s);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.by:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
 h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
 .sub{color:var(--mute);margin:0;font-size:var(--t-s);order:2}
@@ -36,7 +36,7 @@ h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
 .thm:hover{border-color:var(--frame)}
 .thm:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .thm svg{width:18px;height:18px;flex:none}
-@media (max-width:600px){.thm{order:2}.sub{order:3;flex-basis:100%}}
+@media (max-width:600px){.thm{order:3}.sub{order:2;flex:1 1 150px;min-width:0}}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
 .barin{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .wt{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--frame);border-radius:var(--r-l);padding:6px 14px}
@@ -164,12 +164,8 @@ footer a{color:var(--acc)}
 <script>try{var t=localStorage.getItem('pdc-theme');if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
 </head>
 <body>
-<aside class="pad" id="pad" hidden aria-label="More from PediaOS">
-  <div class="wrap"><a class="padl" href="https://cbc.pediaos.com"><b>PediaOS</b>Try Code Blue Companion &rarr;</a><button type="button" id="padx" aria-label="Hide this banner">&times;</button></div>
-</aside>
-<script>try{var a=+localStorage.getItem('pdc-pad')||0;if(Date.now()-a>6048e5)document.getElementById('pad').hidden=false;document.getElementById('padx').onclick=function(){document.getElementById('pad').hidden=true;try{localStorage.setItem('pdc-pad',String(Date.now()))}catch(e){}}}catch(e){document.getElementById('pad').hidden=false}</script>
 <header class="wrap">
-  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion</h1></div>
+  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion</h1><a class="by" href="https://pediaos.com" target="_blank" rel="noopener">&ndash; a PediaOS tool</a></div>
   <p class="sub">Paediatric doses in mg and ml, by weight.</p>
   <button type="button" class="thm" id="thm"></button>
 </header>
@@ -227,7 +223,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.12.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool · <a href="privacy.html">Privacy</a> · <a id="fb" href="mailto:contact@pediaos.com?subject=Dose%20Companion%20feedback&amp;body=Drug%20or%20feature%3A%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A%0A">Send feedback</a><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.12.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a id="fb" href="mailto:contact@pediaos.com?subject=Dose%20Companion%20feedback&amp;body=Drug%20or%20feature%3A%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A%0A">Send feedback</a><span id="visits" hidden></span></p>
 </footer>
 
 <script>
