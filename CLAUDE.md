@@ -48,3 +48,7 @@ GoatCounter (cookie-free), same dashboard as pediaos.com: https://drvigneshn.goa
 
 ## Android (TWA)
 Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, store assets and steps in `store/play-listing.md`. `.well-known/assetlinks.json` is added once the Play signing SHA-256 is known. Privacy policy: `privacy.html`.
+
+## Age stepper and feedback
+- Age box has − / + buttons (#aminus, #aplus): 1 month up to 2 y, then 1 year; − at 1 month clears the age. Below 360 px the age box drops to its own row.
+- Footer "Send feedback" is a mailto to contact@pediaos.com.

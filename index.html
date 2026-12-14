@@ -43,6 +43,7 @@ h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
 .wt label,.wt .lbl{font-weight:600;font-size:15px}
 #w{width:4.2ch;min-height:44px;font:600 36px "IBM Plex Mono",monospace;border:0;background:transparent;color:var(--ink);padding:2px 0;text-align:right}
 #w:focus,.an:focus{outline:none}.an{width:2.3ch;min-width:44px;min-height:44px;font:600 30px "IBM Plex Mono",monospace;border:0;background:transparent;color:var(--ink);padding:2px 0;text-align:right}.an::placeholder{color:var(--mute)}#abox{gap:6px}.wt:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.stp{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font:600 24px/1 "IBM Plex Mono",monospace;padding:0;display:inline-flex;align-items:center;justify-content:center}.stp:hover{border-color:var(--frame)}.stp:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .wt .u{font:600 var(--t-l) "IBM Plex Mono",monospace;color:var(--mute)}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer}
@@ -149,12 +150,14 @@ footer a{color:var(--acc)}
 @media (max-width:600px){
  .qrow,.qcols{grid-template-columns:minmax(0,1fr) 96px 66px;gap:8px;padding-inline:10px}.qm b{font-size:16px}.qd b{font-size:16px}
  .bar{padding-block:8px}
- .barin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .barin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
  .wt{position:relative;padding:16px 8px 0;gap:2px;justify-content:flex-end}.wt label,.wt .lbl{position:absolute;top:3px;left:10px;font-size:var(--t-xs);color:var(--mute)}#w{font-size:28px;width:4ch}.an{font-size:26px;width:44px}.wt .u{font-size:var(--t-m)}
  .tools #q{flex-basis:100%;max-width:none}
+ #abox{padding-inline:4px;gap:4px}#abox .lbl{left:50%;transform:translateX(-50%)}#w{width:3.6ch}
  .presets{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.pre{min-width:0;padding:0}
  .top{flex-wrap:wrap}.cls{white-space:normal}
 }
+@media (max-width:359px){#abox{grid-column:1/-1}}
 @media (prefers-reduced-motion:no-preference){.dose{transition:color .2s}}
 @media print{.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
 </style>
@@ -180,8 +183,10 @@ footer a{color:var(--acc)}
     </div>
     <div class="wt" id="abox" role="group" aria-labelledby="al">
       <span class="lbl" id="al">Age</span>
+      <button type="button" class="stp" id="aminus" aria-label="Decrease age">&minus;</button>
       <input id="ay" class="an" type="number" inputmode="numeric" min="0" max="18" step="1" placeholder="–" aria-label="Age in years"><span class="u">y</span>
       <input id="am" class="an" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="–" aria-label="Age in months"><span class="u">m</span>
+      <button type="button" class="stp" id="aplus" aria-label="Increase age">+</button>
     </div>
     <div class="presets" role="group" aria-label="Quick weights in kg">
       <button class="pre" data-w="5">5</button><button class="pre" data-w="10">10</button><button class="pre" data-w="15">15</button><button class="pre" data-w="20">20</button><button class="pre" data-w="30">30</button><button class="pre" data-w="40">40</button>
@@ -222,7 +227,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.11.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool · <a href="privacy.html">Privacy</a><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.12.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com">PediaOS</a> tool · <a href="privacy.html">Privacy</a> · <a id="fb" href="mailto:contact@pediaos.com?subject=Dose%20Companion%20feedback&amp;body=Drug%20or%20feature%3A%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A%0A">Send feedback</a><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -723,6 +728,17 @@ function render(){
     k=odd?'chk':''}
   n.className='note'+(k?' '+k:'');n.textContent=t;
 }
+
+/* age stepper: steps 1 month up to 2 y, then 1 year; minus at 1 month clears the age */
+function stepAge(d){
+  const m=st.ageM,u=m!=null&&(d>0?m<24:m<=24)?1:12;
+  let n;
+  if(m==null){if(d<0)return;n=12}
+  else{n=m+d*u;if(d<0&&m<=1)n=null;n=n==null?null:Math.min(227,Math.max(1,n))}
+  if(n==null){st.ay='';st.am=''}else{st.ay=n>=12?String(Math.floor(n/12)):'';st.am=n%12?String(n%12):''}
+  $('#ay').value=st.ay;$('#am').value=st.am;readAge();save();render();
+}
+$('#aminus').addEventListener('click',()=>stepAge(-1));$('#aplus').addEventListener('click',()=>stepAge(1));
 $('#w').value=st.w;$('#ay').value=st.ay;$('#am').value=st.am;
 ['#ay','#am'].forEach(i=>$(i).addEventListener('input',e=>{st[i.slice(1)]=e.target.value;readAge();save();render()}));
 $('#w').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.bad=!(v>=1&&v<=150);if(!st.bad){st.w=v;save()}render()});
