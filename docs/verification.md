@@ -1,7 +1,7 @@
 # Dose verification against Meharban Singh, *Drug Dosages in Children* (9th ed.)
 
-Checked for v1.8.0 (Dec 2026). "Book" is the scanned copy supplied by Dr Vignesh. Pages 44–45
-(ampicillin, amoxicillin-clavulanate and part of the penicillins) are missing from the scan.
+Checked for v1.8.0 (Dec 2026). "Book" is Meharban Singh. From v1.17.0 the Harriet Lane Handbook (24th ed.)
+and Frank Shann, *Drug Doses* (17th ed.) are cross-check references; the page is on each drug card.
 
 | Drug | App | Book (page) | Result |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Checked for v1.8.0 (Dec 2026). "Book" is the scanned copy supplied by Dr Vignesh
 | Hydroxyzine | was 2 mg/kg/day ÷3 | 2 mg/kg/day q6h; not <6 mo (79) | **Changed** to q6h, not under 6 months |
 | Promethazine | was 0.25–0.5 mg/kg q8h | 0.1 mg/kg q6–8h; 0.5 mg/kg at night; nausea 0.25–1 (80) | **Changed** to three regimens |
 | Amoxicillin | 40–50 /day; high dose 80–90 | 25–50 /day q8–12h (43) | Matches (high dose from IAP) |
-| Amoxicillin-clavulanate | 25–45 /day | pages missing | IAP/BNFc |
+| Amoxicillin-clavulanate | 25–45 /day; high dose 90 | Harriet Lane p. 860: 25–45 /day q12h; 90 high dose | Matches |
 | Azithromycin | 10 mg/kg × 3 days | 10 day 1 then 5 × 4 days; avoid <6 mo (42) | Kept 3-day course; book course and <6 mo caution added |
 | Cefixime | 8–10 /day (quick glance 10, your choice) | 8 /day; enteric 20 (36) | Your 10 kept; flagged |
 | Cefpodoxime | 10 /day | 10 /day, max 400 (38) | Matches |
@@ -31,7 +31,7 @@ Checked for v1.8.0 (Dec 2026). "Book" is the scanned copy supplied by Dr Vignesh
 | Cefotaxime | meningitis was 75 mg/kg q6h | 100–150 /day; meningitis 200 /day q6h (37) | **Changed** meningitis to 50 mg/kg q6h |
 | Ceftazidime (new) | 100–150 /day q8h; meningitis 150 | same, max 6 g (38) | New |
 | Cefazolin (new) | 50–100 /day q6h | same (35) | New |
-| Ampicillin (new) | 100–200 /day; meningitis 300–400 | pages missing | IAP/BNFc |
+| Ampicillin (new) | 100–200 /day; meningitis 300–400 | Harriet Lane p. 866: 100–200 (max 8 g); severe 300–400 (max 12 g) | Matches |
 | Clindamycin (new) | IV 20–40 /day; oral 20–30 | same (42) | New |
 | Piperacillin-tazobactam | 100 mg/kg/dose q8h or q6h | 300–400 /day (46) | Matches |
 | Cefoperazone-sulbactam | 160 /day (serious); 40–80 standard | 40–80; serious up to 160; sulbactam max 80/day; vials 1:1 (37) | Matches; 1:1 vials now listed first |
@@ -69,3 +69,20 @@ and must be re-checked against the carton.
 | Losartan (p. 85) | over 6 y: 0.7–1.4 mg/kg once daily | same | Matches |
 | Labetalol (p. 85) | 10–40 mg/kg/day q12 h; IV 0.25–1 mg/kg | same | Matches |
 | Hydralazine (pp. 84–85) | oral 0.5–7 mg/kg/day q6–8 h; IV 0.1–0.2 mg/kg q6h | same | Matches. Tablet-only: too small a dose for small children is shown as "no tablet small enough". |
+
+## v1.15–v1.17 changes, checked against Harriet Lane (24th ed.) and Frank Shann (17th ed.)
+
+| Drug | App | Reference | Result |
+|---|---|---|---|
+| Ceftriaxone | 100 mg/kg/day ÷ q12h, max 2 g/dose, 4 g/day | HL p. 917: severe/meningitis 100 /day ÷ q12h; mild 50–75 /day | Matches the severe dose (Dr Vignesh's choice for the glance) |
+| Clindamycin IV | 20 mg/kg/day ÷ q8h (range 20–40) | HL p. 933: 20–40 /day ÷ q6–8h, max 2.7 g/day | Matches |
+| Meropenem | 40 mg/kg/dose q8h | HL p. 1095: 40 mg/kg/dose q8h for severe infection/meningitis | Matches |
+| Vancomycin | 15 mg/kg/dose q6h | HL pp. 1265–1266: 15 mg/kg/dose q6h; CNS/severe 20 mg/kg/dose q6h | General dose matches; app CNS regimen is 15, HL says 20 |
+| Cetirizine | 6 y+ 10 mg OD | HL p. 921: 6 y–adult 5–10 mg OD | Matches |
+| Levocetirizine | 12 y+ 5 mg at night | Shann p. 59: 6–11 y 2.5 mg, adult 5 mg daily | Matches |
+| Fexofenadine | 12 y+ 180 mg OD | HL p. 998: 60 mg BD or 180 mg OD | Matches |
+| Chlorpheniramine | 12 y+ 4 mg q6h, max 24 mg/day | HL p. 924 | Matches |
+| Pantoprazole | 15–39 kg 20 mg, 40 kg+ 40 mg | HL p. 1153 | Matches |
+| Lansoprazole | ≤30 kg 15 mg, >30 kg 30 mg | HL p. 1070 | Matches |
+| Esomeprazole | <20 kg 10 mg, 20 kg+ 20 mg | HL p. 989 | Matches |
+| Rabeprazole | adult 20 mg | Shann p. 90 (not in HL) | Adult matches; child bands from product label |
