@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li><strong>The Harriet Lane Handbook</strong> (Johns Hopkins): second reference, used to cross-check doses</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.16.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.16.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -739,6 +739,11 @@ function calc(r,w){
   if(r.mn){if(hi<r.mn)hi=r.mn;if(lo<r.mn)lo=r.mn}
   return{lo,hi,cap,day:hi*r.n};
 }
+/* absolute ceilings for this child: per dose and per day (mg), whichever limit is lowest; null if the drug has none */
+function maxInfo(r,w){
+  const pd=[r.mx||(r.md&&r.md/r.n)].filter(v=>v>0),dy=[r.md,r.mdk&&r.mdk*w].filter(v=>v>0);
+  return{dose:pd.length?Math.min(...pd):null,day:dy.length?Math.min(...dy):null};
+}
 function formRow(f,d,use){
   let v;
   if(f.u==='ml'){const a=rMl(d.lo/f.c),b=rMl(d.hi/f.c);
@@ -810,7 +815,7 @@ function qrow(x){
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':x.dose.startsWith('comb')?' combined':' TMP'):'';
   const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?' · <span class="from">dose by age</span>':'')+(g.ageAdj?` · <span class="from">${x.id==='ond'||x.id==='dzp'?'age cap':'12 y+ dose'}</span>`:'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
-  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?'(by age)':g.band?'(by weight band)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${g.cap?'<small class="qx">max dose</small>':''}</span>
+  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?'(by age)':g.band?'(by weight band)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w).dose;return g.cap?'<small class="qx">at max dose</small>':m&&!g.byAge&&!g.band?`<small>max ${fmtMg(m)} mg</small>`:''})()}</span>
   <span class="qd"><b>${g.amt}</b><small>${g.small?'no tablet small enough':g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){
@@ -824,7 +829,7 @@ function card(x,sheet){
   const ri=st.reg[x.id]||0,A=ageReg(x,x.r[ri],ri),r=A.r,d=A.fixed!=null?{lo:A.fixed,hi:A.fixed,cap:false,day:A.fixed*r.n}:calc(r,st.w),cat=CATS.find(c=>c.id===x.cat);
   const fs=x.fm.filter(f=>f.rt===r.rt);
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
-  const mxt=[r.mx?`max ${fmtMg(r.mx)} mg/dose`:'',r.md?`${fmtMg(r.md)} mg/day`:'',r.mdk?`${r.mdk} mg/kg/day`:''].filter(Boolean).join(', ');
+  const mi=maxInfo(r,st.w),mxt=mi.dose||mi.day?`<b>Maximum</b> ${[mi.dose?fmtMg(mi.dose)+' mg per dose':'',mi.day?fmtMg(mi.day)+' mg/day':''].filter(Boolean).join(' · ')}${r.mdk?` (${r.mdk} mg/kg/day)`:''}`:'';
   const g=glance(x,st.w,ri),what=x.dose?' '+x.dose.split(' ')[0]:'';
   return `<article class="card" ${sheet?'':`id="d-${x.id}" `}tabindex="-1" aria-label="${x.n}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
@@ -833,7 +838,7 @@ function card(x,sheet){
   <div class="res">
     <div class="use1"><span class="dose">${fmtMg(g.mg)} mg</span><span class="give">${g.amt}</span><span class="per">${what?what.trim()+' · ':''}${fq(g.r)}${g.byAge?` · by age (${ageTxt(st.ageM)})`:g.band?' · by weight band':''}${A.ageAdj?' · '+A.ageAdj:''}${A.capAge?` · daily cap for age ${fmtMg(r.md)} mg`:''}<br>${g.f.n}</span></div>
     ${r.wb?'':`<div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>`}
-    <div class="rule">${[r.n>1?`Up to ${fmtMg(d.day)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
+    <div class="rule">${[r.n>1?`This dose ×${r.n} = ${fmtMg(d.day)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
     ${d.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
     ${st.ageM==null&&AGED[x.id]&&ri===0?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
