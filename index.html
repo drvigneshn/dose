@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.17.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.17.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -444,12 +444,12 @@ const D=[
  fm:[{n:'Inj 150 mg/ml (2 ml, 4 ml)',c:150,u:'ml',rt:'iv'},{n:'Cap 150 mg',c:150,u:'cap',rt:'po'},{n:'Cap 300 mg',c:300,u:'cap',rt:'po'}],
  co:[],
  ci:'Pseudomembranous colitis: stop if diarrhoea. Do not give with erythromycin. Useful for MRSA and anaerobes.'},
-{id:'ptz',src:'Meharban Singh, p. 46',cat:'iv',n:'Piperacillin-tazobactam',inf:{c:100,t:[60,60]},cl:'Penicillin + β-lactamase inhibitor (IV)',dose:'piperacillin component',
+{id:'ptz',src:'Meharban Singh, p. 46; Harriet Lane Handbook (24th ed.), pp. 1170–1171',cat:'iv',n:'Piperacillin-tazobactam',inf:{c:100,t:[60,60]},cl:'Penicillin + β-lactamase inhibitor (IV)',dose:'piperacillin component',
  r:[{l:'Standard',b:'dose',lo:100,hi:100,n:3,f:'every 8 h',mx:4000,md:12000,rt:'iv'},
     {l:'Febrile neutropenia / severe',b:'dose',lo:100,hi:100,n:4,f:'every 6 h',mx:4000,md:16000,rt:'iv'}],
  fm:[{n:'4.5 g vial in 20 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'},{n:'2.25 g vial in 10 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'}],
  co:['Vials are piperacillin + tazobactam 8:1 (4 g + 0.5 g, 2 g + 0.25 g)'],
- ci:'Dose is the piperacillin component. Ask about penicillin allergy. Reduce in renal impairment.'},
+ ci:'Dose is the piperacillin component. Maximum 4 g piperacillin per dose = one 4.5 g vial (adult dose, reached at 40 kg). Max 16 g/day. Ask about penicillin allergy. Reduce in renal impairment.'},
 {id:'mer',src:'Meharban Singh, p. 47; Harriet Lane Handbook (24th ed.), p. 1095',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
  r:[{l:'Standard',b:'dose',lo:20,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
     {l:'Meningitis',b:'dose',lo:40,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
