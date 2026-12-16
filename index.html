@@ -226,9 +226,9 @@ footer a{color:var(--acc)}
     <section><h3>How numbers are rounded</h3>
       <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
     <section><h3>References used to build this app</h3>
-      <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
+      <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li><strong>The Harriet Lane Handbook</strong> (Johns Hopkins): second reference, used to cross-check doses</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.14.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.15.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -408,8 +408,8 @@ const D=[
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 600 mg',c:600,u:'tab',ns:1,rt:'po'},{n:'Infusion 200 mg/100 ml',c:2,u:'ml',rt:'iv'},{n:'Infusion 600 mg/300 ml',c:2,u:'ml',rt:'iv'}],
  co:[],
  ci:'For MRSA and vancomycin-resistant enterococci only. Protect the infusion from light. IAP/BNFc give 10 mg/kg/dose every 8 h under 12 y for serious infection. Watch for lactic acidosis, seizures and, beyond 2 weeks, bone-marrow suppression (check counts weekly).'},
-{id:'ctr',src:'Meharban Singh, p. 39',cat:'iv',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
- r:[{l:'Standard',b:'day',lo:50,hi:75,n:1,f:'once daily (or split every 12 h)',mx:2000,md:2000,rt:'iv'},
+{id:'ctr',src:'Meharban Singh, p. 39; The Harriet Lane Handbook',cat:'iv',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
+ r:[{l:'Standard',b:'day',lo:50,hi:100,n:2,f:'every 12 h',mx:2000,md:4000,rt:'iv',note:'Book range 50–75 mg/kg/day; this app shows 100 mg/kg/day split every 12 h (max 2 g per dose, 4 g/day).'},
     {l:'Meningitis',b:'day',lo:100,hi:100,n:2,f:'every 12 h',mx:2000,md:4000,rt:'iv'}],
  fm:[{n:'250 mg vial in 2.5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:['Ceftriaxone 1 g + Sulbactam 500 mg vial','Ceftriaxone 1 g + Tazobactam 125 mg vial'],
@@ -437,7 +437,7 @@ const D=[
  fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Reserve for Pseudomonas. Maximum 6 g/day. Reduce in renal impairment.'},
-{id:'cld',cat:'iv',src:'Meharban Singh, p. 42',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
+{id:'cld',cat:'iv',src:'Meharban Singh, p. 42; The Harriet Lane Handbook',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
  r:[{l:'IV',b:'day',lo:20,hi:40,n:3,f:'every 8 h',mx:900,md:2700,rt:'iv'},
     {l:'Oral',b:'day',lo:20,hi:30,n:3,f:'every 8 h',mx:450,md:1350,rt:'po'}],
  fm:[{n:'Inj 150 mg/ml (2 ml, 4 ml)',c:150,u:'ml',rt:'iv'},{n:'Cap 150 mg',c:150,u:'cap',rt:'po'},{n:'Cap 300 mg',c:300,u:'cap',rt:'po'}],
@@ -449,7 +449,7 @@ const D=[
  fm:[{n:'4.5 g vial in 20 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'},{n:'2.25 g vial in 10 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'}],
  co:['Vials are piperacillin + tazobactam 8:1 (4 g + 0.5 g, 2 g + 0.25 g)'],
  ci:'Dose is the piperacillin component. Ask about penicillin allergy. Reduce in renal impairment.'},
-{id:'mer',src:'Meharban Singh, p. 47',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
+{id:'mer',src:'Meharban Singh, p. 47; The Harriet Lane Handbook',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
  r:[{l:'Standard',b:'dose',lo:20,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
     {l:'Meningitis',b:'dose',lo:40,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
@@ -606,7 +606,7 @@ const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200'
  ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 /* quick glance: switch to the stronger syrup above this many ml */
 const QX={amc:7.5};
-const QU={gen:5,amk:15,cfl:40,mer:20,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
+const QU={ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','ond','dom',
  'amx','amc','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
  'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz'];
@@ -698,8 +698,8 @@ function ageReg(x,r,ri){
   return{r:{...r,md:Math.min(r.md||Infinity,a.md)},capAge:true};
 }
 
-const fmtMg=x=>x>=100?String(Math.round(x/5)*5):x>=10?String(Math.round(x)):String(+x.toFixed(2));
-const rMl=x=>x<5?Math.round(x*10)/10:Math.round(x*2)/2;
+const fmtMg=x=>x>=100?String(Math.round(x)):x>=10?String(+x.toFixed(1)):String(+x.toFixed(2));
+const rMl=x=>x<10?Math.round(x*10)/10:Math.round(x*2)/2;
 const FR={0:'',0.25:'¼',0.5:'½',0.75:'¾'};
 const qtr=x=>{const r=Math.round(x*4)/4,i=Math.floor(r),f=r-i;return (i?i:'')+(FR[f]||'')||'0'};
 
@@ -735,7 +735,8 @@ function glance(x,w,ri=0){
   const fs=x.fm.filter(f=>f.rt===r.rt);
   if(w>=30){
     const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'||f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
-      .filter(o=>o.n>=0.5&&o.n<=2&&o.err<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
+      
+      .filter(o=>o.n>=0.5&&o.n<=2&&(o.err<=0.02||(o.err<=0.12&&!fs.some(f=>f.u==='ml')))).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
     if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
   }
   if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:Math.round(mg/fs[0].c*4)/4};
@@ -746,7 +747,7 @@ function glance(x,w,ri=0){
   if(QX[x.id]&&mg/f.c>QX[x.id]){const a=fs.filter(g=>g.u==='ml'&&g.c>f.c).sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
   const v=rMl(mg/f.c);
-  return{f,amt:v+' ml',mg:v*f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+  return{f,amt:v+' ml',mg,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
 }
 function srow(s){
   const dot=`<span class="dot" style="background:var(--c2)"></span>`,m=sMin(s);
