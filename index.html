@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
-.by{color:var(--mute);font-size:var(--t-s);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.by:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.by{color:var(--acc);font-size:var(--t-s);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.by::after{content:'\00a0\2197';text-decoration:none;display:inline-block}.by:hover{color:var(--ink)}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
 h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
 .sub{color:var(--mute);margin:0;font-size:var(--t-s);order:2}
@@ -127,6 +127,10 @@ li{margin:2px 0}
 .qrow.sy,.qcols.sy{grid-template-columns:minmax(0,1fr) 84px!important}
 .qrow.sy.off .qno{grid-column:2/3}
 @media (min-width:783px){.qcols{display:none}} /* multi-column list: units label the figures */
+.qhead{align-items:center}.qedit{min-height:44px;padding:0 14px;border:1.5px solid var(--onnavy);border-radius:var(--r2,8px);background:transparent;color:var(--onnavy);font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}.qedit[aria-pressed=true]{background:var(--onnavy);color:var(--navy)}.qedit:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.qrow.ed{grid-template-columns:minmax(0,1fr) auto;cursor:default}.qrow.ed:hover{background:var(--bg)}.eda{display:flex;gap:6px}
+.eb{width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.eb:disabled{opacity:.35;cursor:default}.eb.on{color:var(--acc);border-color:var(--acc)}.eb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.qfoot .clr,.qfoot+button{margin:0 14px 14px}
 .qfoot{font-size:13px;color:var(--mute);padding:8px 14px;margin:0;background:var(--panel)}
 h2.sec{font-size:22px;margin:28px 0 0}
 .card{scroll-margin-top:150px}.card.flash{box-shadow:0 0 0 3px var(--acc)}
@@ -195,7 +199,7 @@ footer a{color:var(--acc)}
   <p class="note" id="wnote" role="status">For children beyond the newborn period.</p>
   <div class="tools"><input id="q" type="search" placeholder="Search drugs or brands" aria-label="Search drugs or cough syrup brands"><div class="cats" id="cats" role="group" aria-label="Filter by drug group"></div></div>
   <section class="quick" aria-labelledby="qh">
-    <div class="qhead"><b id="qh">Quick glance</b><span id="qsub" aria-live="polite"></span></div>
+    <div class="qhead"><b id="qh">Quick glance</b><span id="qsub" aria-live="polite"></span><button class="qedit" id="qedit" type="button" aria-pressed="false">Edit list</button></div>
     <div class="qcols" aria-hidden="true"><span>Drug</span><span>Dose</span><span>Give</span></div>
     <div class="qlist" id="quick"></div>
   </section>
@@ -224,13 +228,14 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>The Harriet Lane Handbook (Johns Hopkins)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.13.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.14.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
 {
 const CATS=[
  {id:'all',n:'All'},
+ {id:'fav',n:'★ My list'},
  {id:'cs',n:'Cough syrups',c:'--c2'},
  {id:'ap',n:'Fever & pain',c:'--c1'},
  {id:'ah',n:'Allergy',c:'--c3'},
@@ -668,6 +673,9 @@ const expWt=m=>m<12?m/2+4:m<72?2*m/12+8:3*m/12+7;
 const $=s=>document.querySelector(s);
 const st={open:null,w:12,cat:'all',q:'',reg:{},bad:false,ay:'',am:'',ageM:null,ageBad:false};
 try{const s=JSON.parse(localStorage.getItem('pdc')||'{}');if(s.w>0)st.w=s.w;if(s.cat)st.cat=s.cat;if(s.ay!=null)st.ay=String(s.ay);if(s.am!=null)st.am=String(s.am);}catch(e){}
+st.fav=[];st.edit=false;
+try{const f=JSON.parse(localStorage.getItem('pdc-fav')||'[]');if(Array.isArray(f))st.fav=f.filter((id,i)=>D.some(x=>x.id===id)&&f.indexOf(id)===i)}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('pdc-fav',JSON.stringify(st.fav))}catch(e){}};
 const save=()=>{try{localStorage.setItem('pdc',JSON.stringify({w:st.w,cat:st.cat,ay:st.ay,am:st.am}))}catch(e){}};
 function readAge(){
   const y=st.ay.trim(),m=st.am.trim();
@@ -764,6 +772,12 @@ function scard(s,sheet){
   <table class="syt"><thead><tr><th scope="col">Ingredient ${s.u==='tab'?'per tab':'per 5 ml'}</th><th scope="col">In this dose</th><th scope="col">Target</th></tr></thead><tbody>${rows}</tbody></table>
 </article>`;
 }
+function qrowEd(x,i,n,fav){
+  const on=st.fav.includes(x.id),c=CATS.find(c=>c.id===x.cat);
+  const dot=c&&c.c?`<span class="dot" style="background:var(${c.c})"></span>`:'';
+  const mv=fav?`<button class="eb" type="button" data-mv="${x.id}" data-d="-1" aria-label="Move ${x.n} up"${i===0?' disabled':''}>▲</button><button class="eb" type="button" data-mv="${x.id}" data-d="1" aria-label="Move ${x.n} down"${i===n-1?' disabled':''}>▼</button>`:'';
+  return `<div class="qrow ed"><span class="qn"><b>${dot}${x.n}</b><small>${x.cl}</small></span><span class="eda">${mv}<button class="eb star${on?' on':''}" type="button" data-fv="${x.id}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${x.n} ${on?'from':'to'} My list">${on?'★':'☆'}</button></span></div>`;
+}
 function qrow(x){
   const dot=`<span class="dot" style="background:var(${CATS.find(c=>c.id===x.cat).c})"></span>`;
   if(tooYoung(x))return `<button class="qrow off" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(x.r[0])}</small></span><span class="qno">Avoid<small>${MINAGE[x.id][1].toLowerCase()}</small></span></button>`;
@@ -809,13 +823,19 @@ function render(){
   const q=st.q.trim().toLowerCase(),cs=st.cat==='cs';
   const hit=x=>!q||(x.n+' '+(x.br||'')+' '+x.cl+' '+x.co.join(' ')).toLowerCase().includes(q);
   const sl=cs?S.filter(s=>!q||(s.b+' '+comp(s)+' '+s.t).toLowerCase().includes(q)):[];
-  const list=cs?[]:D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&hit(x));
-  const ql=cs?sl:list.filter(x=>!x.nq||q||st.cat!=='all');
-  $('#qh').textContent=cs?'Cough syrups':'Quick glance';
+  const fav=st.cat==='fav';if(cs)st.edit=false;
+  const list=cs?[]:fav?st.fav.map(id=>D.find(x=>x.id===id)).filter(x=>x&&hit(x)):D.filter(x=>(st.cat==='all'||x.cat===st.cat)&&hit(x));
+  const ql=cs?sl:list.filter(x=>!x.nq||q||st.cat!=='all'||st.edit);
+  $('#qh').textContent=cs?'Cough syrups':fav?'My list':'Quick glance';
+  const eb=$('#qedit');eb.hidden=cs;eb.textContent=st.edit?'Done':'Edit list';eb.setAttribute('aria-pressed',String(st.edit));
   $('.qcols').classList.toggle('sy',cs);$('.qcols').innerHTML=cs?'<span>Syrup (per 5 ml)</span><span>Give</span>':'<span>Drug</span><span>Dose</span><span>Give</span>';
   const extra=cs?D.filter(x=>CSD.includes(x.id)&&hit(x)):[];
-  $('#quick').innerHTML=ql.length?(cs?ql.map(srow).concat(extra.map(qrow)):ql.map(qrow)).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
-  $('.qcols').hidden=!ql.length;
+  const hint=st.edit?`<p class="qfoot">${fav?'Use ▲ ▼ to reorder. Tap ★ to remove a drug.':'Tap ☆ to add a drug to My list, ★ to remove it.'}</p>`:'';
+  const favEmpty=fav&&!st.fav.length&&!q;
+  if(favEmpty&&!st.edit)$('#quick').innerHTML='<p class="qfoot">My list is empty. Pick the drugs you use most and they will show here, in your order, on this device.</p><button class="clr" type="button" data-edit="1">Choose drugs</button>';
+  else if(st.edit&&!cs)$('#quick').innerHTML=hint+(ql.length?ql.map((x,i)=>qrowEd(x,i,ql.length,fav)).join(''):'<p class="qfoot">Nothing here yet. Choose "All" and tap ☆ to add drugs.</p>');
+  else $('#quick').innerHTML=ql.length?(cs?ql.map(srow).concat(extra.map(qrow)):ql.map(qrow)).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
+  $('.qcols').hidden=!ql.length||st.edit||favEmpty;
   const hide=st.bad||newborn();
   $('#qsub').textContent=hide?'':`${st.w} kg${st.ageM!=null?' · '+ageTxt(st.ageM):''} · ${ql.length+extra.length} ${cs?'item':'drug'}${ql.length+extra.length===1?'':'s'}`;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(!st.bad&&+b.dataset.w===st.w)));
@@ -850,11 +870,14 @@ $('#w').value=st.w;$('#ay').value=st.ay;$('#am').value=st.am;
 $('#w').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.bad=!(v>=1&&v<=150);if(!st.bad){st.w=v;save()}render()});
 document.addEventListener('click',e=>{
   const p=e.target.closest('.pre');if(p){st.w=+p.dataset.w;st.bad=false;$('#w').value=st.w;save();render();return}
+  const ed=e.target.closest('#qedit,[data-edit]');if(ed){if(ed.dataset.edit)st.cat='all';else if(st.edit&&false){}st.edit=ed.dataset.edit?true:!st.edit;if(!ed.dataset.edit&&st.edit&&st.cat==='cs'){st.cat='all'}save();render();(document.getElementById('qedit')).focus();return}
+  const fv=e.target.closest('[data-fv]');if(fv){const id=fv.dataset.fv,i=st.fav.indexOf(id);if(i<0)st.fav.push(id);else st.fav.splice(i,1);saveFav();render();const b=document.querySelector(`[data-fv="${id}"]`);if(b)b.focus();else document.getElementById('qedit').focus();return}
+  const mv=e.target.closest('[data-mv]');if(mv){const id=mv.dataset.mv,d=+mv.dataset.d,i=st.fav.indexOf(id),j=i+d;if(i>=0&&j>=0&&j<st.fav.length){[st.fav[i],st.fav[j]]=[st.fav[j],st.fav[i]];saveFav()}render();const b=document.querySelector(`[data-mv="${id}"][data-d="${d}"]`)||document.querySelector(`[data-mv="${id}"]:not(:disabled)`);if(b)b.focus();return}
   if(e.target.closest('.clr')){st.q='';st.cat='all';$('#q').value='';save();render();$('#q').focus();return}
-  const c=e.target.closest('.cat');if(c){st.cat=c.dataset.c;save();render();return}
+  const c=e.target.closest('.cat');if(c){st.cat=c.dataset.c;if(st.cat==='cs')st.edit=false;save();render();return}
   const g=e.target.closest('.rg');if(g){st.reg[g.dataset.d]=+g.dataset.i;render();return}
   if(e.target.closest('.shx')||e.target.id==='sheet'){$('#sheet').close();return}
-  const o=e.target.closest('.qrow');if(o){st.open=o.dataset.go?{d:o.dataset.go}:{s:o.dataset.s};$('#sheetc').innerHTML=sheetHtml();const sh=$('#sheet');if(!sh.open)sh.showModal();sh.querySelector('.shx').focus();sh.scrollTop=0}
+  const o=e.target.closest('.qrow');if(o&&!o.classList.contains('ed')){st.open=o.dataset.go?{d:o.dataset.go}:{s:o.dataset.s};$('#sheetc').innerHTML=sheetHtml();const sh=$('#sheet');if(!sh.open)sh.showModal();sh.querySelector('.shx').focus();sh.scrollTop=0}
 });
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 function sheetHtml(){const o=st.open;if(!o)return'';if(o.s){const s=S.find(v=>v.id===o.s);return s?scard(s,1):''}const x=D.find(v=>v.id===o.d);return x?card(x,1):''}
