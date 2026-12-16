@@ -18,7 +18,7 @@
 --line:light-dark(#e8d9cf,#2a3550);--acc:light-dark(#b33a22,#ff8a6b);--accink:light-dark(#ffffff,#1a0a05);
 --navy:light-dark(#13294b,#1d3461);--frame:light-dark(#13294b,#5b74a8);--onnavy:#ffffff;
 --warn:light-dark(#8a4b00,#ffc061);--warnbg:light-dark(#fff1d6,#2e2310);
---c1:light-dark(#a16207,#eab308);--c2:light-dark(#0e7490,#4cc3e0);--c3:light-dark(#7c3aed,#b49bff);--c4:light-dark(#15803d,#5fd38a);--c5:light-dark(#1d4ed8,#7aa2ff);--c6:light-dark(#be185d,#f472b6);--c7:light-dark(#0f766e,#5eead4);--c8:light-dark(#9a3412,#fb923c);
+--c1:light-dark(#a16207,#eab308);--c2:light-dark(#0e7490,#4cc3e0);--c3:light-dark(#7c3aed,#b49bff);--c4:light-dark(#15803d,#5fd38a);--c5:light-dark(#1d4ed8,#7aa2ff);--c6:light-dark(#be185d,#f472b6);--c7:light-dark(#0f766e,#5eead4);--c9:light-dark(#4d7c0f,#a3e635);--c8:light-dark(#9a3412,#fb923c);
 --t-xs:12px;--t-s:13px;--t-m:15px;--t-l:18px;--t-xl:22px;--t-2xl:32px;--r-s:6px;--r-m:10px;--r-l:14px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; each drug card names its page</li><li><strong>The Harriet Lane Handbook</strong> (Johns Hopkins): second reference, used to cross-check doses</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.15.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.16.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -244,7 +244,8 @@ const CATS=[
  {id:'am',n:'Oral antibiotics',c:'--c4'},
  {id:'iv',n:'Injectables',c:'--c5'},
  {id:'sz',n:'Seizures',c:'--c6'},
- {id:'hp',n:'Blood pressure',c:'--c8'}];
+ {id:'hp',n:'Blood pressure',c:'--c8'},
+ {id:'gi',n:'Acidity (PPI)',c:'--c9'}];
 
 /* regimen: b = 'dose' (mg/kg/dose) or 'day' (mg/kg/day, divided into n), n = doses per day, mx = max mg/dose, md = max mg/day, rt = route
    form: c = mg per ml (u:'ml') or mg per unit (u:'tab' | 'supp'), rt = route */
@@ -316,13 +317,13 @@ const D=[
  co:['Cetirizine 5 mg + Phenylephrine 10 mg + Paracetamol 325 mg tab','Cetirizine 5 mg + Phenylephrine 10 mg + Paracetamol 500 mg tab','Cetirizine 2.5 mg + Phenylephrine 5 mg + Paracetamol 125 mg /5 ml syrup'],
  ci:'Not under 6 months. Halve the dose in renal impairment.'},
 {id:'fex',src:'Meharban Singh, p. 78',cat:'ah',n:'Fexofenadine',cl:'Non-sedating H1 blocker (Allegra)',
- r:[{l:'Oral',b:'dose',lo:0,hi:0,n:2,f:'every 12 h',rt:'po',wb:[[12,15,2],[40,30,2],[1e9,120,1]],
-     note:'By age: 6 mo–2 y 15 mg BD; 2–11 y 30 mg BD; 12 y and over 120 mg OD (180 mg OD for urticaria). Without age, weight bands are used: under 12 kg 15 mg BD, 12–39 kg 30 mg BD, 40 kg and over 120 mg OD.'}],
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:2,f:'every 12 h',rt:'po',wb:[[12,15,2],[40,30,2],[1e9,180,1]],
+     note:'By age: 6 mo–2 y 15 mg BD; 2–11 y 30 mg BD; 12 y and over 180 mg OD (120 mg OD is the lower adult dose). Without age, weight bands are used: under 12 kg 15 mg BD, 12–39 kg 30 mg BD, 40 kg and over 180 mg OD.'}],
  fm:[{n:'Suspension 30 mg/5 ml',c:6,u:'ml',rt:'po'},{n:'Tab 30 mg',c:30,u:'tab',rt:'po'},{n:'Tab 120 mg',c:120,u:'tab',rt:'po'},{n:'Tab 180 mg',c:180,u:'tab',rt:'po'}],
  co:['Fexofenadine 60 mg + Pseudoephedrine 120 mg tab (12 y and over)'],
  ci:'Not under 6 months. Avoid fruit juice within 4 h (reduces absorption). Halve in renal impairment.'},
 {id:'lcz',src:'Meharban Singh, p. 79',cat:'ah',n:'Levocetirizine',cl:'2nd-generation H1 blocker',
- r:[{l:'Oral',b:'day',lo:0.125,hi:0.125,n:1,f:'once daily',mx:2.5,md:2.5,rt:'po',note:'By age (Meharban Singh): 2–6 y 0.125 mg/kg/day once; over 6 y 2.5 mg once or in 2 doses; 12 y and over 5 mg.'}],
+ r:[{l:'Oral',b:'day',lo:0.125,hi:0.125,n:1,f:'once daily (at night)',mx:2.5,md:2.5,rt:'po',note:'By age (Meharban Singh): 2–6 y 0.125 mg/kg/day once; over 6 y 2.5 mg once or in 2 doses; 12 y and over 5 mg once at night.'}],
  fm:[{n:'Syrup 2.5 mg/5 ml',c:0.5,u:'ml',rt:'po'},{n:'Tab 5 mg',c:5,u:'tab',rt:'po'}],
  co:['Levocetirizine 2.5 mg + Montelukast 4 mg /5 ml syrup','Levocetirizine 2.5 mg + Montelukast 4 mg kid tab','Levocetirizine 5 mg + Montelukast 10 mg tab','Levocetirizine 2.5 mg + Ambroxol 30 mg /5 ml syrup'],
  ci:'Avoid under 2 years. Montelukast in combinations is age-dosed: 4 mg (6 mo–5 y), 5 mg (6–14 y), 10 mg (15 y and over). Watch for neuropsychiatric effects.'},
@@ -408,7 +409,7 @@ const D=[
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 600 mg',c:600,u:'tab',ns:1,rt:'po'},{n:'Infusion 200 mg/100 ml',c:2,u:'ml',rt:'iv'},{n:'Infusion 600 mg/300 ml',c:2,u:'ml',rt:'iv'}],
  co:[],
  ci:'For MRSA and vancomycin-resistant enterococci only. Protect the infusion from light. IAP/BNFc give 10 mg/kg/dose every 8 h under 12 y for serious infection. Watch for lactic acidosis, seizures and, beyond 2 weeks, bone-marrow suppression (check counts weekly).'},
-{id:'ctr',src:'Meharban Singh, p. 39; The Harriet Lane Handbook',cat:'iv',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
+{id:'ctr',src:'Meharban Singh, p. 39',cat:'iv',n:'Ceftriaxone',inf:{c:40,t:[30,30]},cl:'3rd-generation cephalosporin (IV/IM)',
  r:[{l:'Standard',b:'day',lo:50,hi:100,n:2,f:'every 12 h',mx:2000,md:4000,rt:'iv',note:'Book range 50–75 mg/kg/day; this app shows 100 mg/kg/day split every 12 h (max 2 g per dose, 4 g/day).'},
     {l:'Meningitis',b:'day',lo:100,hi:100,n:2,f:'every 12 h',mx:2000,md:4000,rt:'iv'}],
  fm:[{n:'250 mg vial in 2.5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
@@ -437,7 +438,7 @@ const D=[
  fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Reserve for Pseudomonas. Maximum 6 g/day. Reduce in renal impairment.'},
-{id:'cld',cat:'iv',src:'Meharban Singh, p. 42; The Harriet Lane Handbook',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
+{id:'cld',cat:'iv',src:'Meharban Singh, p. 42',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
  r:[{l:'IV',b:'day',lo:20,hi:40,n:3,f:'every 8 h',mx:900,md:2700,rt:'iv'},
     {l:'Oral',b:'day',lo:20,hi:30,n:3,f:'every 8 h',mx:450,md:1350,rt:'po'}],
  fm:[{n:'Inj 150 mg/ml (2 ml, 4 ml)',c:150,u:'ml',rt:'iv'},{n:'Cap 150 mg',c:150,u:'cap',rt:'po'},{n:'Cap 300 mg',c:300,u:'cap',rt:'po'}],
@@ -449,14 +450,14 @@ const D=[
  fm:[{n:'4.5 g vial in 20 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'},{n:'2.25 g vial in 10 ml (pip 200 mg/ml)',c:200,u:'ml',rt:'iv'}],
  co:['Vials are piperacillin + tazobactam 8:1 (4 g + 0.5 g, 2 g + 0.25 g)'],
  ci:'Dose is the piperacillin component. Ask about penicillin allergy. Reduce in renal impairment.'},
-{id:'mer',src:'Meharban Singh, p. 47; The Harriet Lane Handbook',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
+{id:'mer',src:'Meharban Singh, p. 47',cat:'iv',n:'Meropenem',inf:{c:20,t:[180,180]},cl:'Carbapenem (IV)',
  r:[{l:'Standard',b:'dose',lo:20,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'},
     {l:'Meningitis',b:'dose',lo:40,hi:40,n:3,f:'every 8 h',mx:2000,md:6000,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Sharply lowers valproate levels: avoid together. Reduce in renal impairment.'},
 {id:'van',src:'Meharban Singh, p. 53',cat:'iv',n:'Vancomycin',inf:{c:5,t:[60,60]},cl:'Glycopeptide (IV)',
- r:[{l:'Standard',b:'dose',lo:10,hi:10,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'},
+ r:[{l:'Standard',b:'dose',lo:10,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'},
     {l:'CNS / severe',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
@@ -596,7 +597,31 @@ const D=[
     {l:'IV / IM (crisis)',b:'dose',lo:0.1,hi:0.2,n:4,f:'every 6 h',rt:'iv',note:'Book maximum 2 mg/kg/dose.'}],
  fm:[{n:'Tab 25 mg',c:25,u:'tab',rt:'po'},{n:'Inj 20 mg/ml',c:20,u:'ml',rt:'iv'}],
  co:[],
- ci:'Avoid in porphyria, SLE and rheumatic mitral valve disease. Reflex tachycardia, headache.'}
+ ci:'Avoid in porphyria, SLE and rheumatic mitral valve disease. Reflex tachycardia, headache.'},
+{id:'pan',br:'Pan',src:'IAP Drug Formulary / BNFc / product labels (not in Meharban Singh; not checked against the book)',cat:'gi',n:'Pantoprazole',cl:'Proton-pump inhibitor',
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[15,10,1],[40,20,1],[1e9,40,1]],
+     note:'Without age, weight bands are used: under 15 kg about 0.5–1 mg/kg, 15–39 kg 20 mg, 40 kg and over 40 mg once daily.'}],
+ fm:[{n:'Tab 20 mg (Pan 20)',c:20,u:'tab',ns:1,rt:'po'},{n:'Tab 40 mg (Pan 40)',c:40,u:'tab',ns:1,rt:'po'}],
+ co:['Pantoprazole 40 mg + Domperidone 30 mg SR cap'],
+ ci:'Swallow whole, 30 min before breakfast; do not crush or split. Under 15 kg no tablet strength suits: use a granule or injection form.'},
+{id:'rbp',src:'IAP Drug Formulary / BNFc / product labels (not in Meharban Singh; not checked against the book)',cat:'gi',n:'Rabeprazole',cl:'Proton-pump inhibitor',
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[15,5,1],[40,10,1],[1e9,20,1]],
+     note:'Without age, weight bands are used: under 15 kg 5 mg, 15–39 kg 10 mg, 40 kg and over 20 mg once daily (12 y and over 20 mg).'}],
+ fm:[{n:'Tab 20 mg',c:20,u:'tab',ns:1,rt:'po'}],
+ co:['Rabeprazole 20 mg + Domperidone 30 mg SR cap'],
+ ci:'Swallow whole; do not crush or split. The 20 mg tablet suits 40 kg and over (12 y and over) only.'},
+{id:'lsz',br:'Lanzol',src:'IAP Drug Formulary / BNFc / product labels (not in Meharban Singh; not checked against the book)',cat:'gi',n:'Lansoprazole',cl:'Proton-pump inhibitor',
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[10,7.5,1],[30.01,15,1],[1e9,30,1]],
+     note:'Without age, weight bands are used: under 10 kg 7.5 mg, 10–30 kg 15 mg, over 30 kg 30 mg once daily.'}],
+ fm:[{n:'Cap 15 mg (Lanzol 15)',c:15,u:'cap',rt:'po'},{n:'Cap 30 mg (Lanzol 30)',c:30,u:'cap',rt:'po'}],
+ co:[],
+ ci:'Give 30 min before food. Capsule may be opened and the granules sprinkled on soft food; do not chew them.'},
+{id:'esm',br:'Nexpro',src:'IAP Drug Formulary / BNFc / product labels (not in Meharban Singh; not checked against the book)',cat:'gi',n:'Esomeprazole',cl:'Proton-pump inhibitor',
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[20,10,1],[1e9,20,1]],
+     note:'Without age, weight bands are used: under 20 kg 10 mg, 20 kg and over 20 mg once daily (1–11 y: 10 or 20 mg).'}],
+ fm:[{n:'Tab 10 mg (Nexpro 10)',c:10,u:'tab',ns:1,rt:'po'}],
+ co:['Esomeprazole 40 mg + Domperidone 30 mg SR cap'],
+ ci:'Check the form of your brand: some 10 mg products are sachets or dispersible tablets. Do not crush enteric-coated tablets.'}
 ];
 
 /* quick glance: preferred strength (name prefix) and usual mg/kg where it is not the top of the range */
@@ -606,10 +631,10 @@ const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200'
  ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 /* quick glance: switch to the stronger syrup above this many ml */
 const QX={amc:7.5};
-const QU={ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
+const QU={van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','ond','dom',
  'amx','amc','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
- 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz'];
+ 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 const fq=r=>r.fq||FQ[r.n];
@@ -659,10 +684,10 @@ const AGED={
  ond:m=>m<48?{mx:2,t:'Under 4 y: up to 2 mg per dose'}:m<144?{mx:4,t:'4–11 y: up to 4 mg per dose'}:null,
  dzp:m=>m<60?{mx:5,t:'Under 5 y: total dose up to 5 mg'}:null,
  cet:m=>m<24?{mg:2.5,n:1}:m<72?{mg:2.5,n:2}:{mg:10,n:1},
- lcz:m=>m<72?null:m<144?{mg:2.5,n:1}:{mg:5,n:1},
+ lcz:m=>m<72?null:m<144?{mg:2.5,n:1}:{mg:5,n:1},/* 12 y+: 5 mg at night */
  cpm:m=>m<72?{md:6}:m<144?{md:12}:null,
  hyd:m=>m<72?{md:50}:null,
- fex:m=>m<24?{mg:15,n:2}:m<144?{mg:30,n:2}:{mg:120,n:1},
+ fex:m=>m<24?{mg:15,n:2}:m<144?{mg:30,n:2}:{mg:180,n:1},
  mtk:m=>m<72?{mg:4,n:1}:m<180?{mg:5,n:1}:{mg:10,n:1},
  sal:m=>m>=144?{mx:4,md:16,t:'12 y and over: up to 4 mg per dose'}:null,
  acv:m=>m>=144?{lo:10,hi:10,t:'12 y and over: 10 mg/kg/dose'}:null};
@@ -740,7 +765,7 @@ function glance(x,w,ri=0){
     if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
   }
   if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:Math.round(mg/fs[0].c*4)/4};
-    if(t.n<0.25)return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+    if(t.n<0.25||(t.f.ns&&Math.abs(t.n*t.f.c-mg)/mg>0.12))return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
     return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj}}
   const qs=typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id];
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
