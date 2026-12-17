@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.17.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.17.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -438,8 +438,9 @@ const D=[
  fm:[{n:'500 mg vial in 5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1 g vial in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Reserve for Pseudomonas. Maximum 6 g/day. Reduce in renal impairment.'},
-{id:'cld',cat:'iv',src:'Meharban Singh, p. 42; Harriet Lane Handbook (24th ed.), p. 933',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
- r:[{l:'IV',b:'day',lo:20,hi:40,n:3,f:'every 8 h',mx:900,md:2700,rt:'iv'},
+{id:'cld',cat:'iv',src:'Meharban Singh, p. 42; Frank Shann, Drug Doses (17th ed.), p. 22; Harriet Lane Handbook (24th ed.), pp. 933–934',n:'Clindamycin',inf:{c:15,t:[60,60]},cl:'Lincosamide (IV/oral)',
+ r:[{l:'IV severe',b:'dose',lo:15,hi:20,n:3,f:'every 8 h over 1 h',mx:900,md:2700,rt:'iv',note:'Severe infection (over 28 days): 15–20 mg/kg/dose every 8 h, adult 900 mg (Frank Shann). Harriet Lane gives 20–40 mg/kg/day (max 2.7 g/day): use the IV standard tab for that.'},
+    {l:'IV standard',b:'day',lo:20,hi:40,n:3,f:'every 8 h',mx:900,md:2700,rt:'iv'},
     {l:'Oral',b:'day',lo:20,hi:30,n:3,f:'every 8 h',mx:450,md:1350,rt:'po'}],
  fm:[{n:'Inj 150 mg/ml (2 ml, 4 ml)',c:150,u:'ml',rt:'iv'},{n:'Cap 150 mg',c:150,u:'cap',rt:'po'},{n:'Cap 300 mg',c:300,u:'cap',rt:'po'}],
  co:[],

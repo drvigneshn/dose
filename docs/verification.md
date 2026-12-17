@@ -75,7 +75,7 @@ and must be re-checked against the carton.
 | Drug | App | Reference | Result |
 |---|---|---|---|
 | Ceftriaxone | 100 mg/kg/day ÷ q12h, max 2 g/dose, 4 g/day | HL p. 917: severe/meningitis 100 /day ÷ q12h; mild 50–75 /day | Matches the severe dose (Dr Vignesh's choice for the glance) |
-| Clindamycin IV | 20 mg/kg/day ÷ q8h (range 20–40) | HL p. 933: 20–40 /day ÷ q6–8h, max 2.7 g/day | Matches |
+| Clindamycin IV | glance 20 mg/kg/dose q8h (max 900 mg); standard tab 20–40 /day | Shann p. 22: severe 15–20 mg/kg/dose q8h, adult 900 mg; HL pp. 933–934: 20–40 /day, max 2.7 g/day | Glance follows Shann (unit practice) |
 | Meropenem | 40 mg/kg/dose q8h | HL p. 1095: 40 mg/kg/dose q8h for severe infection/meningitis | Matches |
 | Vancomycin | 15 mg/kg/dose q6h | HL pp. 1265–1266: 15 mg/kg/dose q6h; CNS/severe 20 mg/kg/dose q6h | General dose matches; app CNS regimen is 15, HL says 20 |
 | Cetirizine | 6 y+ 10 mg OD | HL p. 921: 6 y–adult 5–10 mg OD | Matches |
