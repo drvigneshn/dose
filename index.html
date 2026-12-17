@@ -157,14 +157,15 @@ footer a{color:var(--acc)}
 @media (max-width:600px){
  .qrow,.qcols{grid-template-columns:minmax(0,1fr) 96px 66px;gap:8px;padding-inline:10px}.qm b{font-size:16px}.qd b{font-size:16px}
  .bar{padding-block:8px}
- .barin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+ .barin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
  .wt{position:relative;padding:16px 8px 0;gap:2px;justify-content:flex-end}.wt label,.wt .lbl{position:absolute;top:3px;left:10px;font-size:var(--t-xs);color:var(--mute)}#w{font-size:28px;width:4ch}.an{font-size:26px;width:44px}.wt .u{font-size:var(--t-m)}
  .tools #q{flex-basis:100%;max-width:none}
  #abox{padding-inline:4px;gap:4px}#abox .lbl{left:50%;transform:translateX(-50%)}#w{width:3.6ch}
  .presets{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.pre{min-width:0;padding:0}
  .top{flex-wrap:wrap}.cls{white-space:normal}
 }
-@media (max-width:359px){#abox{grid-column:1/-1}}
+@media (max-width:479px){#wbox,#abox{grid-column:1/-1}}
+@media (max-width:600px){#wbox{padding-inline:4px;gap:4px}#wbox .stp:first-of-type{margin-right:auto}#wbox .stp:last-of-type{margin-left:auto}#abox .stp:first-of-type{margin-right:auto}#abox .stp:last-of-type{margin-left:auto}}
 @media (prefers-reduced-motion:no-preference){.dose{transition:color .2s}}
 @media print{.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
 </style>
@@ -182,8 +183,10 @@ footer a{color:var(--acc)}
   <div class="wrap barin">
     <div class="wt" id="wbox">
       <label for="w">Weight</label>
+      <button type="button" class="stp" id="wminus" aria-label="Decrease weight">&minus;</button>
       <input id="w" type="number" inputmode="decimal" min="1" max="150" step="0.1" value="12">
       <span class="u">kg</span>
+      <button type="button" class="stp" id="wplus" aria-label="Increase weight">+</button>
     </div>
     <div class="wt" id="abox" role="group" aria-labelledby="al">
       <span class="lbl" id="al">Age</span>
@@ -232,7 +235,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.19.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -911,6 +914,13 @@ function stepAge(d){
   if(n==null){st.ay='';st.am=''}else{st.ay=n>=12?String(Math.floor(n/12)):'';st.am=n%12?String(n%12):''}
   $('#ay').value=st.ay;$('#am').value=st.am;readAge();save();render();
 }
+/* weight stepper: 0.5 kg below 10 kg, then 1 kg; snaps to the step */
+function stepW(d){
+  let w=st.bad?(d>0?1:150):st.w;const u=(d>0?w<10:w<=10)?0.5:1;
+  w=d>0?Math.floor(w/u+1e-9)*u+u:Math.ceil(w/u-1e-9)*u-u;w=Math.min(150,Math.max(1,+w.toFixed(1)));
+  st.w=w;st.bad=false;$('#w').value=w;save();render();
+}
+$('#wminus').addEventListener('click',()=>stepW(-1));$('#wplus').addEventListener('click',()=>stepW(1));
 $('#aminus').addEventListener('click',()=>stepAge(-1));$('#aplus').addEventListener('click',()=>stepAge(1));
 $('#w').value=st.w;$('#ay').value=st.ay;$('#am').value=st.am;
 ['#ay','#am'].forEach(i=>$(i).addEventListener('input',e=>{st[i.slice(1)]=e.target.value;readAge();save();render()}));
