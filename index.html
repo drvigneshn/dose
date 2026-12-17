@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.17.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.18.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -351,13 +351,19 @@ const D=[
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Dry syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'DT 125 mg',c:125,u:'tab',rt:'po'},{n:'DT 250 mg',c:250,u:'tab',rt:'po'},{n:'Cap 250 mg',c:250,u:'cap',rt:'po'},{n:'Cap 500 mg',c:500,u:'cap',rt:'po'}],
  co:['Amoxicillin + Clavulanate (see separate card)','Amoxicillin 250 mg + Cloxacillin 250 mg cap','Amoxicillin 125 mg + Cloxacillin 125 mg /5 ml dry syrup'],
  ci:'Ask about penicillin allergy.'},
-{id:'amc',src:'Harriet Lane Handbook (24th ed.), p. 860; IAP Drug Formulary',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
+{id:'amc',br:'Moxclav, Augmentin',src:'Harriet Lane Handbook (24th ed.), p. 860; IAP Drug Formulary',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
  r:[{l:'Standard',b:'day',lo:25,hi:45,n:2,f:'every 12 h',mx:875,md:1750,rt:'po'},
     {l:'High dose (AOM)',b:'day',lo:90,hi:90,n:2,f:'every 12 h, use 600 mg/5 ml (14:1)',mx:2000,md:4000,rt:'po'}],
  fm:[{n:'Dry syrup 228 mg/5 ml (200+28.5)',c:40,u:'ml',rt:'po'},{n:'Dry syrup 457 mg/5 ml (400+57)',c:80,u:'ml',rt:'po'},{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'},{n:'Dry syrup 125+31.25 mg/5 ml (4:1)',c:25,u:'ml',rt:'po'},
      {n:'Tab 375 (250+125)',c:250,u:'tab',ns:1,rt:'po'},{n:'Tab 625 (500+125)',c:500,u:'tab',ns:1,rt:'po'},{n:'Tab 1 g (875+125)',c:875,u:'tab',ns:1,rt:'po'}],
  co:['7:1 and 14:1 forms suit 12-hourly dosing; 4:1 form is for 8-hourly dosing','IV 1.2 g (1000+200) and 600 mg (500+100) vials: 30 mg/kg/dose of combined drug every 8 h'],
  ci:'Keep clavulanate under 10 mg/kg/day to limit diarrhoea; for high doses use the 14:1 ES form.'},
+{id:'aes',br:'Moxclav ES, Augmentin ES',src:'Harriet Lane Handbook (24th ed.), p. 860',cat:'am',n:'Amoxicillin-clavulanate ES',cl:'High-dose 14:1 form (600 mg/5 ml)',dose:'amoxicillin component',
+ r:[{l:'Standard',b:'day',lo:90,hi:90,n:2,f:'every 12 h',mx:2000,md:4000,rt:'po',note:'90 mg/kg/day of amoxicillin, 3 months and over and under 40 kg. Harriet Lane: every 8–12 h; every 8 h is preferred for pneumonia, orbital cellulitis and severe infection.'},
+    {l:'Severe (every 8 h)',b:'day',lo:90,hi:90,n:3,f:'every 8 h',mx:2000,md:4000,rt:'po'}],
+ fm:[{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'}],
+ co:['Moxclav ES / Augmentin ES: amoxicillin 600 mg + clavulanate 42.9 mg per 5 ml'],
+ ci:'Only for the ES (14:1) suspension: other strengths give too much clavulanate at this dose (diarrhoea). 40 kg and over: use adult dosing (875 mg tab every 12 h). Ask about penicillin allergy.'},
 {id:'azi',src:'Meharban Singh, p. 42',cat:'am',n:'Azithromycin',cl:'Macrolide',
  r:[{l:'Standard (3 days)',b:'dose',lo:10,hi:10,n:1,f:'once daily × 3 days',mx:500,md:500,rt:'po'},
     {l:'Enteric fever',b:'dose',lo:20,hi:20,n:1,f:'once daily × 7 days',mx:1000,md:1000,rt:'po'}],
@@ -627,14 +633,14 @@ const D=[
 
 /* quick glance: preferred strength (name prefix) and usual mg/kg where it is not the top of the range */
 const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200',cbz:'Syrup 100',oxc:'Syrup 300',mdz:'Inj 1 mg',dzp:'Inj 10',lzp:'Inj 2',lab:'Inj 5',hdz:'Inj 20',lvt:'Syrup 100',amp:'1 g vial',cfz:'1 g vial',caz:'1 g vial',cld:'Inj 150',lnz:'Suspension 100',pcm:w=>w<10?'Syrup 120':'Suspension 250',fex:'Suspension 30',sal:'Syrup 2',lsb:'Syrup 1',cps:'1 g vial',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
- cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 228',azi:'Suspension 200',
+ cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 228',aes:'ES',azi:'Suspension 200',
  cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
  ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 /* quick glance: switch to the stronger syrup above this many ml */
 const QX={amc:7.5};
 const QU={van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','ond','dom',
- 'amx','amc','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
+ 'amx','amc','aes','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
  'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
@@ -678,7 +684,7 @@ const sGot=(s,d,k)=>d&&!d.bad?d.amt*per(s,k):null;
 const labOK=s=>!s.lab||(st.ageM!=null?st.ageM>=s.lab[0]&&st.ageM<s.lab[1]:!s.by||need(s.by,st.w)===s.i[s.by]);
 const gives=(s,d)=>Object.keys(s.i).filter(k=>K[k].k||K[k].fix).map(k=>K[k].n.toLowerCase()+' '+fmtMg(sGot(s,d,k))+' mg').join(' + ');
 /* minimum age in months, taken from each drug's own caution text */
-const MINAGE={ibu:[3,'Avoid under 3 months'],mef:[6,'Not under 6 months'],dxm:[48,'Not under 4 years'],lev:[24,'Not under 2 years'],brx:[24,'Not under 2 years'],
+const MINAGE={aes:[3,'Not under 3 months'],ibu:[3,'Avoid under 3 months'],mef:[6,'Not under 6 months'],dxm:[48,'Not under 4 years'],lev:[24,'Not under 2 years'],brx:[24,'Not under 2 years'],
  cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks'],los:[72,'Not under 6 years'],oxc:[72,'Avoid under 6 years'],dzp:[1,'Not under 1 month']};
 /* age-based doses and caps, taken from each drug's own note */
 const AGED={
