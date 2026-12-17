@@ -167,7 +167,19 @@ footer a{color:var(--acc)}
 @media (max-width:479px){#wbox,#abox{grid-column:1/-1}}
 @media (max-width:600px){#wbox{padding-inline:4px;gap:4px}#wbox .stp:first-of-type{margin-right:auto}#wbox .stp:last-of-type{margin-left:auto}#abox .stp:first-of-type{margin-right:auto}#abox .stp:last-of-type{margin-left:auto}}
 @media (prefers-reduced-motion:no-preference){.dose{transition:color .2s}}
-@media print{.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
+/* phone: the full bar scrolls away; a one-line weight bar stays pinned instead */
+.mini{display:none}
+@media (max-width:600px){
+ .bar{position:static}
+ .mini{display:block;position:fixed;top:0;left:0;right:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-block:6px;transform:translateY(-110%);transition:transform .15s;box-shadow:0 4px 14px rgb(0 0 0/.12)}
+ .mini.on{transform:none}
+ .minin{display:flex;align-items:center;gap:8px}
+ .mw{flex:1 1 auto;min-width:0;min-height:44px;border:2px solid var(--frame);border-radius:var(--r-l);background:var(--panel);color:var(--ink);font:600 20px "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+ .mw small{font:500 14px 'IBM Plex Sans',sans-serif;color:var(--mute)}
+ .mw:focus-visible,.mini .stp:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.mini{transition:none}}
+@media print{.mini{display:none}.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
 </style>
 <script>try{var t=localStorage.getItem('pdc-theme');if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
 <script>/* installed app (Play TWA or home-screen): hide the 'get the app' links */try{if(matchMedia('(display-mode: standalone)').matches||document.referrer.startsWith('android-app://')||sessionStorage.getItem('inapp')){document.documentElement.classList.add('inapp');sessionStorage.setItem('inapp','1')}}catch(e){}</script>
@@ -179,6 +191,7 @@ footer a{color:var(--acc)}
   <button type="button" class="thm" id="thm"></button>
 </header>
 
+<div class="mini" id="mini" aria-hidden="true" inert><div class="wrap minin"><button type="button" class="stp" data-ws="-1" aria-label="Decrease weight">&minus;</button><button type="button" class="mw" id="mw" aria-label="Edit weight and age">12 kg</button><button type="button" class="stp" data-ws="1" aria-label="Increase weight">+</button></div></div>
 <div class="bar">
   <div class="wrap barin">
     <div class="wt" id="wbox">
@@ -235,7 +248,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -887,6 +900,7 @@ function render(){
   else $('#quick').innerHTML=ql.length?(cs?ql.map(srow).concat(extra.map(qrow)):ql.map(qrow)).join(''):`<p class="qfoot">No drug matches${st.q.trim()?` “${st.q.trim().replace(/[<>&"]/g,'')}”`:''}${st.cat!=='all'?' in '+CATS.find(c=>c.id===st.cat).n:''}.</p><button class="clr" type="button">Show all drugs</button>`;
   $('.qcols').hidden=!ql.length||st.edit||favEmpty;
   const hide=st.bad||newborn();
+  $('#mw').innerHTML=st.bad?'Weight?':`${st.w} kg${st.ageM!=null?` <small>· ${ageTxt(st.ageM)}</small>`:''}`;
   $('#qsub').textContent=hide?'':`${st.w} kg${st.ageM!=null?' · '+ageTxt(st.ageM):''} · ${ql.length+extra.length} ${cs?'item':'drug'}${ql.length+extra.length===1?'':'s'}`;
   document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(!st.bad&&+b.dataset.w===st.w)));
   const m=$('main');m.classList.toggle('stale',hide);$('.quick').inert=hide;$('#grid').inert=hide;
@@ -920,7 +934,10 @@ function stepW(d){
   w=d>0?Math.floor(w/u+1e-9)*u+u:Math.ceil(w/u-1e-9)*u-u;w=Math.min(150,Math.max(1,+w.toFixed(1)));
   st.w=w;st.bad=false;$('#w').value=w;save();render();
 }
-$('#wminus').addEventListener('click',()=>stepW(-1));$('#wplus').addEventListener('click',()=>stepW(1));
+$('#wminus').addEventListener('click',()=>stepW(-1));
+document.querySelectorAll('[data-ws]').forEach(b=>b.addEventListener('click',()=>stepW(+b.dataset.ws)));
+$('#mw').addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('#w').focus({preventScroll:true})});
+if('IntersectionObserver' in window){const mi=$('#mini');new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;mi.classList.toggle('on',on);mi.inert=!on;mi.setAttribute('aria-hidden',String(!on))}).observe($('.bar'))}$('#wplus').addEventListener('click',()=>stepW(1));
 $('#aminus').addEventListener('click',()=>stepAge(-1));$('#aplus').addEventListener('click',()=>stepAge(1));
 $('#w').value=st.w;$('#ay').value=st.ay;$('#am').value=st.am;
 ['#ay','#am'].forEach(i=>$(i).addEventListener('input',e=>{st[i.slice(1)]=e.target.value;readAge();save();render()}));
