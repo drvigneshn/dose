@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
 .brand{display:flex;align-items:center;gap:10px}
-.by{color:var(--acc);font-size:var(--t-s);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.by::after{content:'\00a0\2197';text-decoration:none;display:inline-block}.by:hover{color:var(--ink)}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.by{color:var(--acc);font-size:var(--t-s);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.bt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;min-width:0}.bt h1{white-space:nowrap}.by:hover{color:var(--ink)}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
 h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
 .sub{color:var(--mute);margin:0;font-size:var(--t-s);order:2}
@@ -170,7 +170,7 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><img src="icon.svg" alt=""><h1>Dose Companion</h1><a class="by" href="https://pediaos.com" target="_blank" rel="noopener">&ndash; a PediaOS tool</a></div>
+  <div class="brand"><img src="icon.svg" alt=""><div class="bt"><h1>Dose Companion</h1><a class="by" href="https://pediaos.com" target="_blank" rel="noopener">&ndash; a PediaOS tool&nbsp;&#8599;</a></div></div>
   <p class="sub">Paediatric doses in mg and ml, by weight.</p>
   <button type="button" class="thm" id="thm"></button>
 </header>
@@ -228,7 +228,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.18.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.18.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
