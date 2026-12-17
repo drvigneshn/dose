@@ -248,7 +248,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
@@ -801,8 +801,8 @@ function glance(x,w,ri=0){
       .filter(o=>o.n>=0.5&&o.n<=2&&(o.err<=0.02||(o.err<=0.12&&!fs.some(f=>f.u==='ml')))).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
     if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
   }
-  if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:fs[0].ns||fs[0].u==='cap'?Math.round(mg/fs[0].c):Math.round(mg/fs[0].c*4)/4};
-    if(t.n<0.25||(t.f.ns&&Math.abs(t.n*t.f.c-mg)/mg>0.12))return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+  if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns||f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:fs[0].ns||fs[0].u==='cap'?Math.round(mg/fs[0].c):Math.round(mg/fs[0].c*4)/4};
+    if(t.n<0.25||((t.f.ns||t.f.u==='cap')&&Math.abs(t.n*t.f.c-mg)/mg>0.12))return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
     return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj}}
   const qs=typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id];
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
@@ -848,7 +848,7 @@ function qrow(x){
   const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?` · <span class="from">${adultByWt(x)?'adult dose (40 kg+)':'dose by age'}</span>`:'')+(g.ageAdj?` · <span class="from">${x.id==='ond'||x.id==='dzp'?'age cap':'12 y+ dose'}</span>`:'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
   <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?'(by weight band)':`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w).dose;return g.cap?'<small class="qx">at max dose</small>':m&&!g.byAge&&!g.band?`<small>max ${fmtMg(m)} mg</small>`:''})()}</span>
-  <span class="qd"><b>${g.amt}</b><small>${g.small?(g.mg<g.f.c?'no tablet small enough':'no tablet matches'):g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
+  <span class="qd"><b>${g.amt}</b><small>${g.small?(g.mg<g.f.c?`no ${g.f.u==='cap'?'capsule':'tablet'} small enough`:`no ${g.f.u==='cap'?'capsule':'tablet'} matches`):g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){
   const v=mg/i.c,vol=v<10?Math.round(v*10)/10:Math.round(v),rt=m=>{const x=vol*60/m;return x<10?Math.round(x*10)/10:Math.round(x)};
