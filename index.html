@@ -30,7 +30,9 @@ header{padding-block:16px 10px;display:flex;flex-wrap:wrap;align-items:center;ga
 .by{color:var(--acc);font-size:var(--t-s);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;min-width:0;line-height:1.25}.bt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;min-width:0}.bt h1{white-space:nowrap}.by:hover{color:var(--ink)}.by:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .brand img{width:32px;height:32px;border-radius:8px;flex:none;align-self:center}
 h1{font-size:var(--t-xl);line-height:1.2;margin:0;font-weight:700}
-.sub{color:var(--mute);margin:0;font-size:var(--t-s);order:2}
+.sub{color:var(--mute);margin:0;font-size:var(--t-s);order:2}.gp{color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding-block:12px;margin-block:-12px}
+.gpf{margin:0 0 18px}.gpb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 14px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;line-height:1.15}.gpb svg{width:22px;height:22px;flex:none}.gpb small{display:block;font-size:12px;font-weight:500;opacity:.85}.gpb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html.inapp .web-only{display:none}
 .brand{order:1}
 .thm{order:3;margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:var(--t-s);font-weight:600;cursor:pointer}
 .thm:hover{border-color:var(--frame)}
@@ -167,11 +169,12 @@ footer a{color:var(--acc)}
 @media print{.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
 </style>
 <script>try{var t=localStorage.getItem('pdc-theme');if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
+<script>/* installed app (Play TWA or home-screen): hide the 'get the app' links */try{if(matchMedia('(display-mode: standalone)').matches||document.referrer.startsWith('android-app://')||sessionStorage.getItem('inapp')){document.documentElement.classList.add('inapp');sessionStorage.setItem('inapp','1')}}catch(e){}</script>
 </head>
 <body>
 <header class="wrap">
   <div class="brand"><img src="icon.svg" alt=""><div class="bt"><h1>Dose Companion</h1><a class="by" href="https://pediaos.com" target="_blank" rel="noopener">&ndash; a PediaOS tool&nbsp;&#8599;</a></div></div>
-  <p class="sub">Paediatric doses in mg and ml, by weight.</p>
+  <p class="sub">Paediatric doses in mg and ml, by weight. <a class="gp web-only" href="https://play.google.com/store/apps/details?id=com.pediaos.dose.twa" target="_blank" rel="noopener">Android app on Google Play&nbsp;&#8599;</a></p>
   <button type="button" class="thm" id="thm"></button>
 </header>
 
@@ -219,16 +222,17 @@ footer a{color:var(--acc)}
 </dialog>
 
 <footer class="wrap">
+  <p class="gpf web-only"><a class="gpb" href="https://play.google.com/store/apps/details?id=com.pediaos.dose.twa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.6.8 1 .5l15.6-9.2a.6.6 0 0 0 0-1L5 2.3c-.4-.3-1 0-1 .5z"/></svg><span>Get the Android app<small>on Google Play</small></span></a></p>
   <div class="fgrid">
     <section><h3>Before you prescribe</h3>
       <p><strong>Use as a cross-check, not a prescription.</strong> Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
       <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p></section>
     <section><h3>How numbers are rounded</h3>
-      <p>Volumes are rounded to 0.1 ml under 5 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
+      <p>Doses are the exact calculated mg. Volumes are rounded to 0.1 ml under 10 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.18.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.19.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 
 <script>
