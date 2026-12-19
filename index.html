@@ -179,7 +179,13 @@ footer a{color:var(--acc)}
  .mw:focus-visible,.mini .stp:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.mini{transition:none}}
-@media print{.mini{display:none}.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
+/* rating card: non-modal, bottom of the screen */
+.rate{position:fixed;left:12px;right:12px;bottom:12px;z-index:7;max-width:520px;margin:0 auto;padding:14px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--frame);border-top:5px solid var(--acc);border-radius:var(--r-l);box-shadow:0 14px 40px rgb(0 0 0/.35)}
+.rate p{margin:0 0 10px;font-size:15px;line-height:1.4}.rbtn{display:flex;flex-wrap:wrap;gap:8px}
+.rbtn a,.rbtn button{min-height:44px;padding:0 16px;border-radius:10px;font:600 15px 'IBM Plex Sans',sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.rgo{background:var(--acc);color:var(--bg)}.rbtn button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.rbtn a:focus-visible,.rbtn button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media print{.rate{display:none}.mini{display:none}.bar{position:static}.presets,.tools,.thm,#gate{display:none}.qlist{columns:2}}
 </style>
 <script>try{var t=localStorage.getItem('pdc-theme');if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
 <script>/* installed app (Play TWA or home-screen): hide the 'get the app' links */try{if(matchMedia('(display-mode: standalone)').matches||document.referrer.startsWith('android-app://')||sessionStorage.getItem('inapp')){document.documentElement.classList.add('inapp');sessionStorage.setItem('inapp','1')}}catch(e){}</script>
@@ -248,8 +254,12 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.20.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.21.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
+<div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
+  <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
+  <div class="rbtn"><a class="rgo" id="rgo" href="https://play.google.com/store/apps/details?id=com.pediaos.dose.twa" target="_blank" rel="noopener">&#9733; Rate it</a><button type="button" id="rlater">Later</button><button type="button" id="rno">No thanks</button></div>
+</div>
 
 <script>
 {
@@ -955,7 +965,22 @@ document.addEventListener('click',e=>{
 });
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 function sheetHtml(){const o=st.open;if(!o)return'';if(o.s){const s=S.find(v=>v.id===o.s);return s?scard(s,1):''}const x=D.find(v=>v.id===o.d);return x?card(x,1):''}
-$('#sheet').addEventListener('close',()=>{st.open=null});
+$('#sheet').addEventListener('close',()=>{st.open=null;rateMaybe()});
+/* rating prompt: Android only (Play app or Android browser); from the 4th day of use, after a drug card is closed;
+   'Later' waits 3 weeks; 'Rate it' or 'No thanks' never asks again; at most once a visit */
+const RK='pdc-rate';let rShown=false;
+const rGet=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return{}}},rSet=o=>{try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}};
+(()=>{const o=rGet(),d=new Date().toDateString();if(o.day!==d){o.day=d;o.n=(o.n||0)+1;rSet(o)}})();
+function rateMaybe(){
+  const o=rGet();if(rShown||o.done||(o.n||0)<4||Date.now()<(o.next||0))return;
+  if(!(document.documentElement.classList.contains('inapp')||/Android/i.test(navigator.userAgent)))return;
+  if($('#gate')&&$('#gate').open)return;
+  rShown=true;$('#rate').hidden=false;
+}
+const rHide=o=>{rSet(o);$('#rate').hidden=true};
+$('#rgo').addEventListener('click',()=>rHide({...rGet(),done:1}));
+$('#rno').addEventListener('click',()=>rHide({...rGet(),done:1}));
+$('#rlater').addEventListener('click',()=>rHide({...rGet(),next:Date.now()+21*864e5}));
 render();
 }
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
