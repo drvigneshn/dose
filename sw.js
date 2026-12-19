@@ -1,5 +1,5 @@
 // Bump this on every change so installed users get the update.
-const CACHE = 'dose-v1.21.0';
+const CACHE = 'dose-v1.21.1';
 const ASSETS = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
