@@ -110,3 +110,29 @@ Every drug, regimen, weight (1–150 kg) and age group was compared with v1.23.1
 - Cetirizine and levocetirizine, 12 y and over: the printed maximum now matches the adult dose (10 mg, 5 mg).
 - Paracetamol suppositories were rounded to the nearest size, so 4 doses could exceed 60 mg/kg/day. Rectal paracetamol was removed in v1.23.3 (no longer in routine use).
 - v1.23.4: IV valproate (loading), intranasal midazolam, rectal diazepam and IV labetalol were labelled "once daily" beside the dose; they now read as one-off doses. Doses unchanged. Intranasal midazolam volume now uses the 5 mg/ml strength named in its note (15 kg: 0.9 ml, was 4.5 ml of 1 mg/ml).
+
+## v1.23.5 maximum doses
+
+Sixteen dose options had no mg maximum, or only a mg/kg one. Every maximum below is stated in Harriet Lane (HL, 24th ed.)
+or Frank Shann (17th ed.). "Reached at" is the weight where the dose shown stops rising.
+
+| Drug, regimen | Maximum now used | Reference | Reached at |
+|---|---|---|---|
+| Labetalol IV | 40 mg/dose | HL pp. 27, 1061 | 40 kg |
+| Phenobarbitone load | 1000 mg | HL pp. 33, 1162 | 50 kg |
+| Phenytoin load | 1500 mg | HL pp. 33, 1165; Shann p. 84 | 75 kg |
+| Phenytoin maintenance | 300 mg/day | Shann p. 84: over 12 y, usual maximum 100 mg q8h. HL p. 1166: adult starts 100 mg q8h, then 300–600 mg/day by levels | 37.5 kg |
+| Propranolol arrhythmia/spells | 80 mg/dose | Shann p. 88. HL p. 1185 is lower for arrhythmia (60 mg/day): on the card as a note | 40 kg |
+| Propranolol hypertension | 80 mg/dose with 4 mg/kg/day | Shann p. 88 | not reached at the dose shown |
+| Hydralazine IV/IM | 20 mg/dose | HL pp. 27, 1028. Replaces the note "2 mg/kg/dose", which is ten times the usual dose | 100 kg |
+| Gentamicin | 360 mg/day | Shann p. 47: over 10 y, 240–360 mg. HL gives none | 72 kg (5 mg/kg) |
+| Clobazam, starting dose | 10 mg/day | Shann p. 23; HL p. 935 (over 30 kg starts 5 mg twice daily) | 100 kg |
+| Valproate IV | 3000 mg/dose | HL p. 34 | 150 kg |
+| Valproate oral | 1000 mg/dose, 3000 mg/day with 60 mg/kg/day | Shann p. 96: adult 1 g q8–12h | not reached at the dose shown |
+| Vancomycin, both regimens | 2500 mg/dose | HL p. 1266 (over 12 y) | not reached under 160 kg |
+| Acyclovir IV, both regimens | none | HL pp. 844–845 and Shann p. 1 give no mg maximum. HL: ideal body weight in obesity | |
+| Phenobarbitone maintenance | none | No mg maximum in HL or Shann. HL p. 1162: over 12 y 1–3 mg/kg/day (app 3–5): on the card as a note | |
+
+- Midazolam: the 10 mg cap was marked "not from the book". HL p. 33 gives 10 mg for all routes, so that remark is gone.
+- Maximum line: in small children it printed the adult per-dose limit beside a smaller daily limit (10 kg paracetamol: "1000 mg per dose · 600 mg/day"). When two such doses would pass the child's mg/kg daily limit, only the daily limit is now printed, on the card and in the quick glance. The "(60 mg/kg/day)" remark appears only when that is the limit that applies.
+- Vitamin K: the Frank Shann page is 84 (was given as 85).

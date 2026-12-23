@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.4</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.5</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -495,8 +495,8 @@ const D=[
  co:[],
  ci:'Sharply lowers valproate levels: avoid together. Reduce in renal impairment.'},
 {id:'van',src:'Meharban Singh, p. 53; Harriet Lane Handbook (24th ed.), pp. 1265–1266',cat:'iv',n:'Vancomycin',inf:{c:5,t:[60,60]},cl:'Glycopeptide (IV)',
- r:[{l:'Standard',b:'dose',lo:10,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'},
-    {l:'CNS / severe',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:null,md:null,rt:'iv'}],
+ r:[{l:'Standard',b:'dose',lo:10,hi:15,n:4,f:'every 6 h',mx:2500,rt:'iv'},
+    {l:'CNS / severe',b:'dose',lo:15,hi:15,n:4,f:'every 6 h',mx:2500,rt:'iv'}],
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dilute to 5 mg/ml or less and infuse over at least 60 min (red man syndrome). Adjust by trough levels and renal function.'},
@@ -558,15 +558,15 @@ const D=[
  fm:[{n:'Inj 25 mg/ml (10 ml amp)',c:25,u:'ml',rt:'iv'}],
  co:[],
  ci:'Narrow safety margin: ICU or HDU, ECG monitoring and serum levels. Dilute before giving. Vomiting, arrhythmia and seizures signal toxicity. Macrolides and ciprofloxacin raise levels.'},
-{id:'vk',br:'Kenadion',src:'Frank Shann, Drug Doses (17th ed.), p. 85; Harriet Lane Handbook (24th ed.), pp. 1168–1169',cat:'iv',n:'Vitamin K (phytomenadione)',cl:'Vitamin K1 (IV/IM/SC)',
+{id:'vk',br:'Kenadion',src:'Frank Shann, Drug Doses (17th ed.), p. 84; Harriet Lane Handbook (24th ed.), pp. 1168–1169',cat:'iv',n:'Vitamin K (phytomenadione)',cl:'Vitamin K1 (IV/IM/SC)',
  r:[{l:'Deficiency / bleeding',b:'dose',lo:0.3,hi:0.3,n:1,f:'single dose, IV over 15–30 min (or IM/SC); repeat if needed',fq:'single dose',mx:10,md:10,rt:'iv',note:'0.3 mg/kg (max 10 mg) for vitamin K deficiency with bleeding or coagulopathy (Frank Shann). With active bleeding give FFP 10 ml/kg as well. Recheck PT/INR in 4–6 h.'},
     {l:'Warfarin reversal (no major bleed)',b:'dose',lo:0.02,hi:0.03,n:1,f:'single dose; repeat in 12–24 h if needed',fq:'single dose',mx:1,md:1,rt:'iv',note:'0.02–0.03 mg/kg, max 1 mg (Shann). Harriet Lane: 40 kg and over 1–2.5 mg. Severe or life-threatening bleed: use the bleeding dose (max 10 mg) with FFP or PCC.'}],
  fm:[{n:'Inj 10 mg/ml (1 ml amp)',c:10,u:'ml',rt:'iv'},{n:'Inj 2 mg/ml (paediatric 1 mg/0.5 ml)',c:2,u:'ml',rt:'iv'}],
  co:[],
  ci:'IV only when other routes are not suitable: give slowly, no faster than 1 mg/min, because of flushing, hypotension and anaphylaxis. Clotting improves in 1–2 h after IV and 6–12 h after oral. Not for newborn prophylaxis here (newborns are outside this app).'},
-{id:'acv',src:'Meharban Singh, p. 115',cat:'iv',n:'Acyclovir',inf:{c:7,t:[60,90]},cl:'Antiviral (IV/oral)',
- r:[{l:'HSV encephalitis (IV)',b:'dose',lo:20,hi:20,n:3,f:'every 8 h × 14–21 days',mx:null,md:null,rt:'iv'},
-    {l:'Varicella, immunocompromised (IV)',b:'dose',lo:10,hi:10,n:3,f:'every 8 h × 7–10 days',mx:null,md:null,rt:'iv'},
+{id:'acv',src:'Meharban Singh, p. 115; Harriet Lane Handbook (24th ed.), pp. 844–845; Frank Shann, Drug Doses (17th ed.), p. 1',cat:'iv',n:'Acyclovir',inf:{c:7,t:[60,90]},cl:'Antiviral (IV/oral)',
+ r:[{l:'HSV encephalitis (IV)',b:'dose',lo:20,hi:20,n:3,f:'every 8 h × 14–21 days',rt:'iv',note:'Harriet Lane and Frank Shann give no mg maximum. In obesity use ideal body weight (Harriet Lane).'},
+    {l:'Varicella, immunocompromised (IV)',b:'dose',lo:10,hi:10,n:3,f:'every 8 h × 7–10 days',rt:'iv',note:'Harriet Lane and Frank Shann give no mg maximum. In obesity use ideal body weight (Harriet Lane).'},
     {l:'Chickenpox (oral)',b:'dose',lo:20,hi:20,n:4,f:'4 times daily × 5 days',mx:800,md:3200,rt:'po'}],
  fm:[{n:'250 mg vial in 10 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},{n:'500 mg vial in 20 ml (25 mg/ml)',c:25,u:'ml',rt:'iv'},
      {n:'Suspension 400 mg/5 ml',c:80,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},{n:'Tab 800 mg',c:800,u:'tab',rt:'po'}],
@@ -586,8 +586,8 @@ const D=[
      {n:'Inj 500 mg/5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Can be given to newborns. Watch for irritability and behaviour change. Reduce in renal impairment.'},
-{id:'gen',nq:1,src:'Meharban Singh, p. 34',cat:'iv',n:'Gentamicin',cl:'Aminoglycoside (IV/IM)',
- r:[{l:'Once daily',b:'dose',lo:5,hi:7.5,n:1,f:'once daily',mx:null,md:null,rt:'iv'}],
+{id:'gen',nq:1,src:'Meharban Singh, p. 34; Frank Shann, Drug Doses (17th ed.), p. 47',cat:'iv',n:'Gentamicin',cl:'Aminoglycoside (IV/IM)',
+ r:[{l:'Once daily',b:'dose',lo:5,hi:7.5,n:1,f:'once daily',mx:360,md:360,rt:'iv',note:'Frank Shann, over 10 y: 7 mg/kg on day 1, then 5 mg/kg daily, maximum 240–360 mg.'}],
  fm:[{n:'Inj 10 mg/ml (paediatric)',c:10,u:'ml',rt:'iv'},{n:'Inj 40 mg/ml',c:40,u:'ml',rt:'iv'}],
  co:[],
  ci:'Monitor trough levels and renal function. Avoid with other nephrotoxic or ototoxic drugs.'},
@@ -608,21 +608,21 @@ const D=[
  fm:[{n:'Drops 10 mg/ml',c:10,u:'ml',rt:'po'},{n:'Syrup 5 mg/5 ml',c:1,u:'ml',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'}],
  co:[],
  ci:'Book range 0.2–0.4 mg/kg/dose every 4–8 h. European regulators advise at most 0.25 mg/kg three times a day (30 mg/day) because of QT prolongation, so the lower end is shown. Avoid in GI bleeding, obstruction, prolactinoma and epilepsy.'},
-{id:'phb',src:'Meharban Singh, pp. 62–63',cat:'sz',n:'Phenobarbitone',cl:'Barbiturate anticonvulsant',
- r:[{l:'Loading IV',b:'dose',lo:15,hi:20,n:1,fq:'single dose',f:'single IV dose over 15–20 min',rt:'iv',note:'Rate 1 mg/kg/min. May repeat 5 mg/kg every 15–30 min up to a total of 30 mg/kg.'},
-    {l:'Maintenance',b:'day',lo:3,hi:5,n:2,f:'every 12 h (or once at night)',rt:'po',note:'Oral or IV. Therapeutic level 15–40 mg/l.'}],
+{id:'phb',src:'Meharban Singh, pp. 62–63; Harriet Lane Handbook (24th ed.), pp. 33, 1162; Frank Shann, Drug Doses (17th ed.), p. 83',cat:'sz',n:'Phenobarbitone',cl:'Barbiturate anticonvulsant',
+ r:[{l:'Loading IV',b:'dose',lo:15,hi:20,n:1,fq:'single dose',f:'single IV dose over 15–20 min',mx:1000,rt:'iv',note:'Rate 1 mg/kg/min. May repeat 5 mg/kg every 15–30 min up to a total of 30 mg/kg.'},
+    {l:'Maintenance',b:'day',lo:3,hi:5,n:2,f:'every 12 h (or once at night)',rt:'po',note:'Oral or IV. Over 12 y Harriet Lane gives 1–3 mg/kg/day; no mg maximum in the books. Therapeutic level 15–40 mg/l.'}],
  fm:[{n:'Inj 200 mg/ml',c:200,u:'ml',rt:'iv'},{n:'Syrup 20 mg/5 ml',c:4,u:'ml',rt:'po'},{n:'Tab 30 mg',c:30,u:'tab',rt:'po'},{n:'Tab 60 mg',c:60,u:'tab',rt:'po'}],
  co:[],
  ci:'Dilute the injection before IV use and watch breathing. Avoid in porphyria, severe asthma, hepatic or renal disease.'},
-{id:'pht',src:'Meharban Singh, p. 63',cat:'sz',n:'Phenytoin',cl:'Anticonvulsant',
- r:[{l:'Loading IV',b:'dose',lo:15,hi:20,n:1,fq:'single dose',f:'single IV dose, max 1 mg/kg/min',rt:'iv',note:'Dilute in normal saline, not dextrose. Give slowly under cardiac monitoring. Avoid IM.'},
-    {l:'Maintenance',b:'day',lo:5,hi:8,n:2,f:'every 12 h (8–12 h)',rt:'po',note:'Therapeutic level 10–20 mg/l.'}],
+{id:'pht',src:'Meharban Singh, p. 63; Harriet Lane Handbook (24th ed.), pp. 33, 1165–1166; Frank Shann, Drug Doses (17th ed.), p. 84',cat:'sz',n:'Phenytoin',cl:'Anticonvulsant',
+ r:[{l:'Loading IV',b:'dose',lo:15,hi:20,n:1,fq:'single dose',f:'single IV dose, max 1 mg/kg/min',mx:1500,rt:'iv',note:'Dilute in normal saline, not dextrose. Give slowly under cardiac monitoring. Avoid IM.'},
+    {l:'Maintenance',b:'day',lo:5,hi:8,n:2,f:'every 12 h (8–12 h)',md:300,rt:'po',note:'300 mg/day is the usual maximum to start with over 12 y (Frank Shann). After that go by levels: adults 300–600 mg/day (Harriet Lane). Therapeutic level 10–20 mg/l.'}],
  fm:[{n:'Inj 50 mg/ml (2 ml)',c:50,u:'ml',rt:'iv'},{n:'Suspension 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Cap 100 mg',c:100,u:'cap',rt:'po'},{n:'Tab 50 mg',c:50,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in heart block and porphyria. Gum overgrowth, hirsutism and ataxia with long use.'},
-{id:'vpa',src:'Meharban Singh, p. 65',cat:'sz',n:'Sodium valproate',cl:'Broad-spectrum anticonvulsant',
- r:[{l:'Oral',b:'day',lo:10,hi:15,n:2,f:'every 12 h (8–12 h)',mdk:60,rt:'po',note:'Start 10–15 mg/kg/day, raise by 5–10 mg/kg/day each week up to 60 mg/kg/day. Therapeutic level 50–100 mg/l.'},
-    {l:'IV (status)',b:'dose',lo:20,hi:20,n:1,fq:'loading dose',f:'loading dose, then 5–10 mg/kg every 8 h',rt:'iv',note:'Infuse over 1 hour, up to 20 mg/min.'}],
+{id:'vpa',src:'Meharban Singh, p. 65; Harriet Lane Handbook (24th ed.), pp. 34, 1263; Frank Shann, Drug Doses (17th ed.), p. 96',cat:'sz',n:'Sodium valproate',cl:'Broad-spectrum anticonvulsant',
+ r:[{l:'Oral',b:'day',lo:10,hi:15,n:2,f:'every 12 h (8–12 h)',mx:1000,md:3000,mdk:60,rt:'po',note:'Start 10–15 mg/kg/day, raise by 5–10 mg/kg/day each week up to 60 mg/kg/day. Therapeutic level 50–100 mg/l.'},
+    {l:'IV (status)',b:'dose',lo:20,hi:20,n:1,fq:'loading dose',f:'loading dose, then 5–10 mg/kg every 8 h',mx:3000,rt:'iv',note:'Infuse over 1 hour, up to 20 mg/min.'}],
  fm:[{n:'Syrup 200 mg/5 ml',c:40,u:'ml',rt:'po'},{n:'Chrono tab 200 mg',c:200,u:'tab',ns:1,rt:'po'},{n:'Chrono tab 300 mg',c:300,u:'tab',ns:1,rt:'po'},{n:'Chrono tab 500 mg',c:500,u:'tab',ns:1,rt:'po'},
      {n:'Inj 100 mg/ml (5 ml vial)',c:100,u:'ml',rt:'iv'}],
  co:[],
@@ -637,16 +637,16 @@ const D=[
  fm:[{n:'Syrup 300 mg/5 ml',c:60,u:'ml',rt:'po'},{n:'Tab 150 mg',c:150,u:'tab',rt:'po'},{n:'Tab 300 mg',c:300,u:'tab',rt:'po'},{n:'Tab 600 mg',c:600,u:'tab',rt:'po'}],
  co:[],
  ci:'Book: avoid under 6 years. Watch sodium (hyponatraemia) and skin rash.'},
-{id:'clb',src:'Meharban Singh, p. 57',cat:'sz',n:'Clobazam',cl:'Benzodiazepine anticonvulsant',
- r:[{l:'Initial',b:'day',lo:0.1,hi:0.1,n:1,fq:'at bedtime',f:'once daily at bedtime',rt:'po'},
+{id:'clb',src:'Meharban Singh, p. 57; Harriet Lane Handbook (24th ed.), pp. 935–936; Frank Shann, Drug Doses (17th ed.), p. 23',cat:'sz',n:'Clobazam',cl:'Benzodiazepine anticonvulsant',
+ r:[{l:'Initial',b:'day',lo:0.1,hi:0.1,n:1,fq:'at bedtime',f:'once daily at bedtime',mx:10,md:10,rt:'po'},
     {l:'Maintenance',b:'day',lo:0.3,hi:1,n:2,f:'every 12 h (or at bedtime)',md:60,rt:'po'},
     {l:'Febrile seizure prophylaxis',b:'day',lo:1,hi:1,n:2,f:'every 12 h for 2–3 days',md:60,rt:'po'}],
  fm:[{n:'Tab 5 mg',c:5,u:'tab',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 20 mg',c:20,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in myasthenia gravis. Drowsiness, behaviour change and constipation.'},
-{id:'mdz',src:'Meharban Singh, p. 61',cat:'sz',n:'Midazolam',cl:'Benzodiazepine',
- r:[{l:'IV / IM (status)',b:'dose',lo:0.2,hi:0.2,n:1,fq:'single dose',f:'bolus, then 0.1–0.2 mg/kg/h infusion',mx:10,rt:'iv',note:'The 10 mg cap is for large children and is not from the book.'},
-    {l:'Intranasal / buccal',b:'dose',lo:0.3,hi:0.3,n:1,qs:'Inj 5 mg/ml',fq:'single dose',f:'single dose until IV access',mx:10,rt:'iv',note:'Use the IV solution (5 mg/ml). Cap of 10 mg is not from the book.'}],
+{id:'mdz',src:'Meharban Singh, p. 61; Harriet Lane Handbook (24th ed.), p. 33',cat:'sz',n:'Midazolam',cl:'Benzodiazepine',
+ r:[{l:'IV / IM (status)',b:'dose',lo:0.2,hi:0.2,n:1,fq:'single dose',f:'bolus, then 0.1–0.2 mg/kg/h infusion',mx:10,rt:'iv'},
+    {l:'Intranasal / buccal',b:'dose',lo:0.3,hi:0.3,n:1,qs:'Inj 5 mg/ml',fq:'single dose',f:'single dose until IV access',mx:10,rt:'iv',note:'Use the IV solution (5 mg/ml).'}],
  fm:[{n:'Inj 1 mg/ml (5 ml, 10 ml)',c:1,u:'ml',rt:'iv'},{n:'Inj 5 mg/ml (1 ml)',c:5,u:'ml',rt:'iv'}],
  co:[],
  ci:'Risk of respiratory depression: monitor and have airway equipment ready. Avoid with erythromycin. Avoid in shock and coma.'},
@@ -676,9 +676,9 @@ const D=[
  fm:[{n:'Tab 25 mg',c:25,u:'tab',rt:'po'},{n:'Tab 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in bradycardia, heart block, heart failure, asthma and peripheral arterial disease.'},
-{id:'ppl',src:'Meharban Singh, p. 87',cat:'hp',n:'Propranolol',cl:'Beta blocker (non-selective)',
- r:[{l:'Hypertension',b:'day',lo:0.5,hi:1,n:2,f:'every 12 h (6–12 h)',mdk:4,rt:'po',note:'Maximum 4 mg/kg/day. Adult 40–160 mg a day in divided doses.'},
-    {l:'Arrhythmia / cyanotic spells',b:'day',lo:2,hi:6,n:3,f:'every 8 h (6–8 h)',rt:'po'}],
+{id:'ppl',src:'Meharban Singh, p. 87; Harriet Lane Handbook (24th ed.), p. 1185; Frank Shann, Drug Doses (17th ed.), p. 88',cat:'hp',n:'Propranolol',cl:'Beta blocker (non-selective)',
+ r:[{l:'Hypertension',b:'day',lo:0.5,hi:1,n:2,f:'every 12 h (6–12 h)',mx:80,mdk:4,rt:'po',note:'Maximum 4 mg/kg/day. Adult 40–160 mg a day in divided doses.'},
+    {l:'Arrhythmia / cyanotic spells',b:'day',lo:2,hi:6,n:3,f:'every 8 h (6–8 h)',mx:80,rt:'po',note:'For arrhythmia Harriet Lane is lower: usually 2–4 mg/kg/day, maximum 60 mg/day.'}],
  fm:[{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 40 mg',c:40,u:'tab',rt:'po'},{n:'Tab 80 mg',c:80,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in asthma, heart failure and heart block. Can cause bradycardia, hypotension and hypoglycaemia.'},
@@ -687,16 +687,16 @@ const D=[
  fm:[{n:'Tab 25 mg',c:25,u:'tab',rt:'po'},{n:'Tab 50 mg',c:50,u:'tab',rt:'po'}],
  co:[],
  ci:'Check potassium and creatinine. Avoid in pregnancy.'},
-{id:'lab',src:'Meharban Singh, p. 85',cat:'hp',n:'Labetalol',cl:'Alpha and beta blocker',
+{id:'lab',src:'Meharban Singh, p. 85; Harriet Lane Handbook (24th ed.), p. 1061',cat:'hp',n:'Labetalol',cl:'Alpha and beta blocker',
  r:[{l:'Oral',b:'day',lo:10,hi:40,n:2,f:'every 12 h, after meals',md:800,rt:'po',note:'Adult start 100 mg twice daily, up to 200–400 mg twice daily.'},
-    {l:'IV (hypertensive crisis)',b:'dose',lo:0.25,hi:1,n:1,fq:'single dose, may repeat',f:'over 2 min, repeat after 5–10 min',rt:'iv',note:'Or continuous infusion 0.4–3 mg/kg/h.'}],
+    {l:'IV (hypertensive crisis)',b:'dose',lo:0.25,hi:1,n:1,fq:'single dose, may repeat',f:'over 2 min, repeat after 5–10 min',mx:40,rt:'iv',note:'Or continuous infusion 0.4–3 mg/kg/h.'}],
  fm:[{n:'Tab 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},
      {n:'Inj 5 mg/ml',c:5,u:'ml',rt:'iv'}],
  co:[],
  ci:'Avoid in asthma, heart failure and hypoglycaemic states.'},
-{id:'hdz',src:'Meharban Singh, pp. 84–85',cat:'hp',n:'Hydralazine',cl:'Vasodilator',
+{id:'hdz',src:'Meharban Singh, pp. 84–85; Harriet Lane Handbook (24th ed.), p. 1028',cat:'hp',n:'Hydralazine',cl:'Vasodilator',
  r:[{l:'Oral',b:'day',lo:0.5,hi:7,n:3,f:'every 8 h (6–8 h)',md:300,rt:'po',note:'Increase gradually over 3–4 weeks. Adult 10 mg every 6 h up to 100 mg every 6 h.'},
-    {l:'IV / IM (crisis)',b:'dose',lo:0.1,hi:0.2,n:4,f:'every 6 h',rt:'iv',note:'Book maximum 2 mg/kg/dose.'}],
+    {l:'IV / IM (crisis)',b:'dose',lo:0.1,hi:0.2,n:4,f:'every 6 h',mx:20,rt:'iv',note:'Harriet Lane: repeat every 4–6 h only if needed.'}],
  fm:[{n:'Tab 25 mg',c:25,u:'tab',rt:'po'},{n:'Inj 20 mg/ml',c:20,u:'ml',rt:'iv'}],
  co:[],
  ci:'Avoid in porphyria, SLE and rheumatic mitral valve disease. Reflex tachycardia, headache.'},
@@ -851,10 +851,13 @@ function calc(r,w){
   if(r.mn){if(hi<r.mn)hi=r.mn;if(lo<r.mn)lo=r.mn}
   return{lo,hi,cap,day:hi*r.n};
 }
-/* absolute ceilings for this child: per dose and per day (mg), whichever limit is lowest; null if the drug has none */
+/* absolute ceilings for this child: per dose and per day (mg), whichever limit is lowest; null if the drug has none.
+   In a small child the mg/kg daily limit is reached before two adult-size doses (10 kg paracetamol: 600 mg a day against 1000 mg a dose),
+   so the per-dose figure is not this child's limit and only the daily one is given. perKg: the daily limit is the mg/kg one */
 function maxInfo(r,w){
-  const pd=[r.mx||(r.md&&r.md/r.n)].filter(v=>v>0),dy=[r.md,r.mdk&&r.mdk*w].filter(v=>v>0);
-  return{dose:pd.length?Math.min(...pd):null,day:dy.length?Math.min(...dy):null};
+  const pd=[r.mx||(r.md&&r.md/r.n)].filter(v=>v>0),k=r.mdk?r.mdk*w:null,dy=[r.md,k].filter(v=>v>0);
+  const dose=pd.length?Math.min(...pd):null,day=dy.length?Math.min(...dy):null;
+  return{dose:dose&&k&&day<dose*2?null:dose,day,perKg:k!=null&&day===k};
 }
 function formRow(f,d,use){
   let v;
@@ -929,7 +932,7 @@ function qrow(x){
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':x.dose.startsWith('comb')?' combined':' TMP'):'';
   const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?` · <span class="from">${adultByWt(x)?'adult dose (40 kg+)':'dose by age'}</span>`:'')+(g.ageAdj&&st.ageM!=null?` · <span class="from">${(x.id==='ond'||x.id==='dzp'||x.id==='adn'||(x.id==='prd'&&st.ageM<144))?'age cap':'12 y+ dose'}</span>`:'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
-  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w).dose;return g.cap?'<small class="qx">at max dose</small>':m&&!g.byAge&&!g.band?`<small>max ${fmtMg(m)} mg</small>`:''})()}</span>
+  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w);return g.cap?'<small class="qx">at max dose</small>':(m.dose||m.day)&&!g.byAge&&!g.band?`<small>max ${m.dose?fmtMg(m.dose)+' mg':fmtMg(m.day)+' mg/day'}</small>`:''})()}</span>
   <span class="qd"><b>${g.amt}</b><small>${g.small?(g.mg<g.f.c?`no ${g.f.u==='cap'?'capsule':'tablet'} small enough`:`no ${g.f.u==='cap'?'capsule':'tablet'} matches`):g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){
@@ -946,7 +949,7 @@ function card(x,sheet){
   const mi=maxInfo(r,st.w);
   /* fixed age dose (12 y+ cetirizine 10 mg): the per-kg maximum is the small-child one, so never print less than the dose itself */
   if(A.fixed!=null&&!A.band){if(mi.dose)mi.dose=Math.max(mi.dose,A.fixed);if(mi.day)mi.day=Math.max(mi.day,A.fixed*r.n)}
-  const mxt=mi.dose||mi.day?`<b>Maximum</b> ${[mi.dose?fmtMg(mi.dose)+' mg per dose':'',mi.day?fmtMg(mi.day)+' mg/day':''].filter(Boolean).join(' · ')}${r.mdk?` (${r.mdk} mg/kg/day)`:''}`:'';
+  const mxt=mi.dose||mi.day?`<b>Maximum</b> ${[mi.dose?fmtMg(mi.dose)+' mg per dose':'',mi.day?fmtMg(mi.day)+' mg/day':''].filter(Boolean).join(' · ')}${mi.perKg?` (${r.mdk} mg/kg/day)`:''}`:'';
   const g=glance(x,st.w,ri),what=x.dose?' '+x.dose.split(' ')[0]:'';
   return `<article class="card" ${sheet?'':`id="d-${x.id}" `}tabindex="-1" aria-label="${x.n}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
