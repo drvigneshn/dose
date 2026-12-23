@@ -108,5 +108,5 @@ Every drug, regimen, weight (1–150 kg) and age group was compared with v1.23.1
 - Volumes: 0.1 ml steps were too coarse for very small doses (hydralazine IV and warfarin reversal could show 0 ml). They now use 0.01 ml steps when needed; from 3 kg up, volumes are within about 10% of the calculated dose.
 - Daily total on the card: now the dose shown × times per day. It used the top of the range for drugs shown at a starting dose (e.g. carbamazepine, valproate, hydralazine, labetalol).
 - Cetirizine and levocetirizine, 12 y and over: the printed maximum now matches the adult dose (10 mg, 5 mg).
-- Open point: paracetamol suppositories are rounded to the nearest size, so 4 doses can exceed 60 mg/kg/day (worst at 15 kg: 250 mg × 4 = 1000 mg against 900 mg). The card shows both figures.
+- Paracetamol suppositories were rounded to the nearest size, so 4 doses could exceed 60 mg/kg/day. Rectal paracetamol was removed in v1.23.3 (no longer in routine use).
 

@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -285,11 +285,9 @@ const CATS=[
 const D=[
 {id:'pcm',src:'Meharban Singh, p. 23',cat:'ap',n:'Paracetamol',cl:'Analgesic-antipyretic',
  r:[{l:'Oral',b:'dose',lo:10,hi:15,n:4,f:'every 4–6 h',mx:1000,md:4000,mdk:60,rt:'po'},
-    {l:'Rectal',b:'dose',lo:15,hi:20,n:4,f:'every 6 h',mx:1000,md:4000,mdk:60,rt:'pr'},
     {l:'IV (>10 kg)',b:'dose',lo:15,hi:15,n:4,f:'every 6 h over 15 min',mx:1000,md:4000,mdk:60,rt:'iv',note:'Under 10 kg use 7.5–10 mg/kg/dose, max 30 mg/kg/day.'}],
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Syrup 120 mg/5 ml',c:24,u:'ml',rt:'po'},{n:'Syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Suspension 250 mg/5 ml',c:50,u:'ml',rt:'po'},
      {n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'},{n:'Tab 650 mg',c:650,u:'tab',rt:'po'},
-     {n:'Suppository 80 mg',c:80,u:'supp',rt:'pr'},{n:'Suppository 170 mg',c:170,u:'supp',rt:'pr'},{n:'Suppository 250 mg',c:250,u:'supp',rt:'pr'},
      {n:'Infusion 10 mg/ml',c:10,u:'ml',rt:'iv'}],
  co:['Paracetamol 162.5 mg + Ibuprofen 100 mg /5 ml suspension','Paracetamol 125 mg + Mefenamic acid 50 mg /5 ml suspension','Paracetamol 250 mg + Mefenamic acid 100 mg /5 ml suspension','Paracetamol 125 mg + Phenylephrine 5 mg + Chlorpheniramine 1 mg /5 ml syrup','Paracetamol 125 mg + Phenylephrine 2.5 mg + Chlorpheniramine 1 mg /ml drops','Paracetamol 325 mg + Ibuprofen 400 mg tab'],
  ci:'Do not exceed 60 mg/kg/day in routine use. Check for paracetamol inside cold combinations to avoid double dosing.'},
