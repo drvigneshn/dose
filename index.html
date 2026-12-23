@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.21.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.22.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -500,6 +500,12 @@ const D=[
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dilute to 5 mg/ml or less and infuse over at least 60 min (red man syndrome). Adjust by trough levels and renal function.'},
+{id:'vk',br:'Kenadion',src:'Frank Shann, Drug Doses (17th ed.), p. 85; Harriet Lane Handbook (24th ed.), pp. 1168–1169',cat:'iv',n:'Vitamin K (phytomenadione)',cl:'Vitamin K1 (IV/IM/SC)',
+ r:[{l:'Deficiency / bleeding',b:'dose',lo:0.3,hi:0.3,n:1,f:'single dose, IV over 15–30 min (or IM/SC); repeat if needed',fq:'single dose',mx:10,md:10,rt:'iv',note:'0.3 mg/kg (max 10 mg) for vitamin K deficiency with bleeding or coagulopathy (Frank Shann). With active bleeding give FFP 10 ml/kg as well. Recheck PT/INR in 4–6 h.'},
+    {l:'Warfarin reversal (no major bleed)',b:'dose',lo:0.02,hi:0.03,n:1,f:'single dose; repeat in 12–24 h if needed',fq:'single dose',mx:1,md:1,rt:'iv',note:'0.02–0.03 mg/kg, max 1 mg (Shann). Harriet Lane: 40 kg and over 1–2.5 mg. Severe or life-threatening bleed: use the bleeding dose (max 10 mg) with FFP or PCC.'}],
+ fm:[{n:'Inj 10 mg/ml (1 ml amp)',c:10,u:'ml',rt:'iv'},{n:'Inj 2 mg/ml (paediatric 1 mg/0.5 ml)',c:2,u:'ml',rt:'iv'}],
+ co:[],
+ ci:'IV only when other routes are not suitable: give slowly, no faster than 1 mg/min, because of flushing, hypotension and anaphylaxis. Clotting improves in 1–2 h after IV and 6–12 h after oral. Not for newborn prophylaxis here (newborns are outside this app).'},
 {id:'acv',src:'Meharban Singh, p. 115',cat:'iv',n:'Acyclovir',inf:{c:7,t:[60,90]},cl:'Antiviral (IV/oral)',
  r:[{l:'HSV encephalitis (IV)',b:'dose',lo:20,hi:20,n:3,f:'every 8 h × 14–21 days',mx:null,md:null,rt:'iv'},
     {l:'Varicella, immunocompromised (IV)',b:'dose',lo:10,hi:10,n:3,f:'every 8 h × 7–10 days',mx:null,md:null,rt:'iv'},
@@ -666,13 +672,13 @@ const D=[
 const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200',cbz:'Syrup 100',oxc:'Syrup 300',mdz:'Inj 1 mg',dzp:'Inj 10',lzp:'Inj 2',lab:'Inj 5',hdz:'Inj 20',lvt:'Syrup 100',amp:'1 g vial',cfz:'1 g vial',caz:'1 g vial',cld:'Inj 150',lnz:'Suspension 100',pcm:w=>w<10?'Syrup 120':'Suspension 250',fex:'Suspension 30',sal:'Syrup 2',lsb:'Syrup 1',cps:'1 g vial',ibu:'Suspension 100',mef:'Suspension 100',dxm:'Syrup 10',lev:'Syrup 30',amb:'Syrup 15',brx:'Syrup 4',
  cet:'Syrup 5',lcz:'Syrup 2.5',cpm:'Syrup 2',hyd:'Syrup 10',pro:'Syrup 5',amx:'Dry syrup 250',amc:'Dry syrup 228',aes:'ES',azi:'Suspension 200',
  cfx:'Dry syrup 100',cpd:'Dry syrup 100',cxm:'Suspension 125',cfl:'Dry syrup 250',cla:'Suspension 125',ctx:'Suspension',met:'Suspension 200',
- ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
+ vk:w=>w<10?'Inj 2':'Inj 10',ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 /* quick glance: switch to the stronger syrup above this many ml */
 const QX={amc:7.5};
 const QU={van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','ond','dom',
  'amx','amc','aes','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
- 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
+ 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','vk','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 const fq=r=>r.fq||FQ[r.n];
@@ -819,6 +825,7 @@ function glance(x,w,ri=0){
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
   if(QX[x.id]&&mg/f.c>QX[x.id]){const a=fs.filter(g=>g.u==='ml'&&g.c>f.c).sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
+  if(mg/f.c<0.2){const a=fs.filter(g=>g.u==='ml'&&g.c<f.c).sort((p,q)=>q.c-p.c).find(g=>mg/g.c>=0.2)||fs.filter(g=>g.u==='ml').sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   const v=rMl(mg/f.c);
   return{f,amt:v+' ml',mg,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
 }
