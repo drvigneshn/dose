@@ -86,3 +86,18 @@ and must be re-checked against the carton.
 | Lansoprazole | ≤30 kg 15 mg, >30 kg 30 mg | HL p. 1070 | Matches |
 | Esomeprazole | <20 kg 10 mg, 20 kg+ 20 mg | HL p. 989 | Matches |
 | Rabeprazole | adult 20 mg | Shann p. 90 (not in HL) | Adult matches; child bands from product label |
+
+## v1.23.0 steroids and nebulised/asthma drugs, Harriet Lane (HL, 24th ed.) and Frank Shann (17th ed.)
+
+| Drug | App | Reference | Note |
+|---|---|---|---|
+| Prednisolone | asthma 1–2 mg/kg/day, age caps 20/30/40/50 mg; croup 1 mg/kg; nephrotic 2 mg/kg/day max 60 | HL pp. 1180–1181; Shann p. 87 (croup) | Matches |
+| Dexamethasone | croup 0.6 max 16; asthma 0.6; meningitis 0.15 q6h max 12; extubation 0.5 q6h max 10 | HL p. 953; Shann p. 29 (meningitis, mild croup) | Matches |
+| Hydrocortisone | 2–4 mg/kg q6h max 100; load 4–8 max 250 | Shann p. 51; HL pp. 1029–1030 | HL maintenance is 2 mg/kg q6h |
+| Methylprednisolone | 1–2 mg/kg/day ÷ q12h max 60/day; 0.5–1 mg/kg q6h day 1 | HL p. 1104; Shann p. 69 | Matches |
+| Ipratropium | 250 mcg under 20 kg, 500 mcg from 20 kg | HL p. 1045: under 12 y 250–500 mcg | The 20 kg split is a convention, not in HL |
+| Budesonide | 0.5 mg q12h; 12 y+ 1 mg q12h; croup 2 mg | Shann p. 14; HL pp. 890–891 | Matches |
+| Adrenaline neb | 0.5 ml/kg of 1:1000, max 2.5 ml (4 y and under) or 5 ml | HL p. 978 | Matches |
+| Magnesium sulphate | 50 mg/kg (25–75) max 2 g over 20 min | HL p. 1091; Shann p. 65 | Matches |
+| Aminophylline | load 6 mg/kg, max 500 mg | HL p. 855; Shann p. 5 | Shann load is 10 mg/kg over 1 h; cap from Shann |
+

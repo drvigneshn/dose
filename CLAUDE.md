@@ -55,3 +55,5 @@ Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, 
 
 ## Categories (v1.13.0)
 CATS now include Vomiting (`ae`: ondansetron, domperidone), Seizures (`sz`) and Blood pressure (`hp`). Quick glance starting doses for BP drugs are set in `QU`; tablet-only drugs show "no tablet small enough" when a child is too small. Seizure loading doses set `fq:"single dose"`.
+
+v1.23.0 added Steroids (`st`: prd, dex, hct, mpd) and Nebs & asthma (`nb`: snb, ipr, bud, adn, mgs, amn). Fixed doses that do not depend on weight use a single `wb` band plus `fx:1`. `effAge` treats `adn` under 17 kg with no age as 4 y, so the 2.5 ml limit applies.
