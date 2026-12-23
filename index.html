@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.3</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.4</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -622,7 +622,7 @@ const D=[
  ci:'Avoid in heart block and porphyria. Gum overgrowth, hirsutism and ataxia with long use.'},
 {id:'vpa',src:'Meharban Singh, p. 65',cat:'sz',n:'Sodium valproate',cl:'Broad-spectrum anticonvulsant',
  r:[{l:'Oral',b:'day',lo:10,hi:15,n:2,f:'every 12 h (8–12 h)',mdk:60,rt:'po',note:'Start 10–15 mg/kg/day, raise by 5–10 mg/kg/day each week up to 60 mg/kg/day. Therapeutic level 50–100 mg/l.'},
-    {l:'IV (status)',b:'dose',lo:20,hi:20,n:1,f:'loading dose, then 5–10 mg/kg every 8 h',rt:'iv',note:'Infuse over 1 hour, up to 20 mg/min.'}],
+    {l:'IV (status)',b:'dose',lo:20,hi:20,n:1,fq:'loading dose',f:'loading dose, then 5–10 mg/kg every 8 h',rt:'iv',note:'Infuse over 1 hour, up to 20 mg/min.'}],
  fm:[{n:'Syrup 200 mg/5 ml',c:40,u:'ml',rt:'po'},{n:'Chrono tab 200 mg',c:200,u:'tab',ns:1,rt:'po'},{n:'Chrono tab 300 mg',c:300,u:'tab',ns:1,rt:'po'},{n:'Chrono tab 500 mg',c:500,u:'tab',ns:1,rt:'po'},
      {n:'Inj 100 mg/ml (5 ml vial)',c:100,u:'ml',rt:'iv'}],
  co:[],
@@ -646,13 +646,13 @@ const D=[
  ci:'Avoid in myasthenia gravis. Drowsiness, behaviour change and constipation.'},
 {id:'mdz',src:'Meharban Singh, p. 61',cat:'sz',n:'Midazolam',cl:'Benzodiazepine',
  r:[{l:'IV / IM (status)',b:'dose',lo:0.2,hi:0.2,n:1,fq:'single dose',f:'bolus, then 0.1–0.2 mg/kg/h infusion',mx:10,rt:'iv',note:'The 10 mg cap is for large children and is not from the book.'},
-    {l:'Intranasal / buccal',b:'dose',lo:0.3,hi:0.3,n:1,f:'single dose until IV access',mx:10,rt:'iv',note:'Use the IV solution (5 mg/ml). Cap of 10 mg is not from the book.'}],
+    {l:'Intranasal / buccal',b:'dose',lo:0.3,hi:0.3,n:1,qs:'Inj 5 mg/ml',fq:'single dose',f:'single dose until IV access',mx:10,rt:'iv',note:'Use the IV solution (5 mg/ml). Cap of 10 mg is not from the book.'}],
  fm:[{n:'Inj 1 mg/ml (5 ml, 10 ml)',c:1,u:'ml',rt:'iv'},{n:'Inj 5 mg/ml (1 ml)',c:5,u:'ml',rt:'iv'}],
  co:[],
  ci:'Risk of respiratory depression: monitor and have airway equipment ready. Avoid with erythromycin. Avoid in shock and coma.'},
 {id:'dzp',src:'Meharban Singh, p. 57',cat:'sz',n:'Diazepam',cl:'Benzodiazepine',
  r:[{l:'IV',b:'dose',lo:0.2,hi:0.5,n:1,fq:'single dose',f:'repeat after 3–5 min if needed',mx:10,rt:'iv',note:'Maximum total dose 5 mg under 5 y, 10 mg over 5 y. IM is erratic.'},
-    {l:'Rectal',b:'dose',lo:0.3,hi:0.5,n:1,f:'single dose',mx:10,rt:'pr'}],
+    {l:'Rectal',b:'dose',lo:0.3,hi:0.5,n:1,fq:'single dose',f:'single dose',mx:10,rt:'pr'}],
  fm:[{n:'Inj 10 mg/2 ml (5 mg/ml)',c:5,u:'ml',rt:'iv'},{n:'Rectal solution 5 mg/5 ml (1 mg/ml)',c:1,u:'ml',rt:'pr'},{n:'Rectal solution 10 mg/5 ml (2 mg/ml)',c:2,u:'ml',rt:'pr'}],
  co:[],
  ci:'Not under 1 month. Rapid IV bolus can cause apnoea. Flumazenil reverses sedation but may not reverse breathing depression.'},
@@ -689,7 +689,7 @@ const D=[
  ci:'Check potassium and creatinine. Avoid in pregnancy.'},
 {id:'lab',src:'Meharban Singh, p. 85',cat:'hp',n:'Labetalol',cl:'Alpha and beta blocker',
  r:[{l:'Oral',b:'day',lo:10,hi:40,n:2,f:'every 12 h, after meals',md:800,rt:'po',note:'Adult start 100 mg twice daily, up to 200–400 mg twice daily.'},
-    {l:'IV (hypertensive crisis)',b:'dose',lo:0.25,hi:1,n:1,f:'over 2 min, repeat after 5–10 min',rt:'iv',note:'Or continuous infusion 0.4–3 mg/kg/h.'}],
+    {l:'IV (hypertensive crisis)',b:'dose',lo:0.25,hi:1,n:1,fq:'single dose, may repeat',f:'over 2 min, repeat after 5–10 min',rt:'iv',note:'Or continuous infusion 0.4–3 mg/kg/h.'}],
  fm:[{n:'Tab 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},
      {n:'Inj 5 mg/ml',c:5,u:'ml',rt:'iv'}],
  co:[],
@@ -884,11 +884,12 @@ function glance(x,w,ri=0){
   if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns||f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:fs[0].ns||fs[0].u==='cap'?Math.round(mg/fs[0].c):Math.round(mg/fs[0].c*4)/4};
     if(t.n<0.25||((t.f.ns||t.f.u==='cap')&&Math.abs(t.n*t.f.c-mg)/mg>0.12))return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
     return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj}}
-  const qs=typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id];
+  /* a regimen can fix its own strength (r.qs): nasal midazolam needs the 5 mg/ml ampoule to keep the volume small */
+  const qs=r.qs||(typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id]);
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
   if(QX[x.id]&&mg/f.c>QX[x.id]){const a=fs.filter(g=>g.u==='ml'&&g.c>f.c).sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
-  if(mg/f.c<0.2){const a=fs.filter(g=>g.u==='ml'&&g.c<f.c).sort((p,q)=>q.c-p.c).find(g=>mg/g.c>=0.2)||fs.filter(g=>g.u==='ml').sort((p,q)=>p.c-q.c)[0];if(a)f=a}
+  if(mg/f.c<0.2&&!r.qs){const a=fs.filter(g=>g.u==='ml'&&g.c<f.c).sort((p,q)=>q.c-p.c).find(g=>mg/g.c>=0.2)||fs.filter(g=>g.u==='ml').sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   const v=rMl(mg/f.c);
   return{f,amt:v+' ml',mg,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
 }

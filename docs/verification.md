@@ -109,4 +109,4 @@ Every drug, regimen, weight (1–150 kg) and age group was compared with v1.23.1
 - Daily total on the card: now the dose shown × times per day. It used the top of the range for drugs shown at a starting dose (e.g. carbamazepine, valproate, hydralazine, labetalol).
 - Cetirizine and levocetirizine, 12 y and over: the printed maximum now matches the adult dose (10 mg, 5 mg).
 - Paracetamol suppositories were rounded to the nearest size, so 4 doses could exceed 60 mg/kg/day. Rectal paracetamol was removed in v1.23.3 (no longer in routine use).
-
+- v1.23.4: IV valproate (loading), intranasal midazolam, rectal diazepam and IV labetalol were labelled "once daily" beside the dose; they now read as one-off doses. Doses unchanged. Intranasal midazolam volume now uses the 5 mg/ml strength named in its note (15 kg: 0.9 ml, was 4.5 ml of 1 mg/ml).
