@@ -57,3 +57,5 @@ Package `com.pediaos.dose.twa` via PWABuilder; settings in `twa-manifest.json`, 
 CATS now include Vomiting (`ae`: ondansetron, domperidone), Seizures (`sz`) and Blood pressure (`hp`). Quick glance starting doses for BP drugs are set in `QU`; tablet-only drugs show "no tablet small enough" when a child is too small. Seizure loading doses set `fq:"single dose"`.
 
 v1.23.0 added Steroids (`st`: prd, dex, hct, mpd) and Nebs & asthma (`nb`: snb, ipr, bud, adn, mgs, amn). Fixed doses that do not depend on weight use a single `wb` band plus `fx:1`. `effAge` treats `adn` under 17 kg with no age as 4 y, so the 2.5 ml limit applies.
+
+v1.23.2: `rMl` rounds to 0.1 ml, but to 0.01 ml when 0.1 ml would be more than 10% off the dose (small babies, strong injections). On the card, the "This dose ×n" total and the "Capped" badge come from the dose shown (`g`, from `glance()`), never from the top of the range (`d`): drugs in `QU` show a starting dose well below it. Fixed age doses (`g.byAge`) hide the per-kg range line, and their printed maximum is never below the dose itself.

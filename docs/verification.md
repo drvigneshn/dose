@@ -101,3 +101,12 @@ and must be re-checked against the carton.
 | Magnesium sulphate | 50 mg/kg (25–75) max 2 g over 20 min | HL p. 1091; Shann p. 65 | Matches |
 | Aminophylline | load 6 mg/kg, max 500 mg | HL p. 855; Shann p. 5 | Shann load is 10 mg/kg over 1 h; cap from Shann |
 
+## v1.23.2 display check (no mg dose changed)
+
+Every drug, regimen, weight (1–150 kg) and age group was compared with v1.23.1.
+
+- Volumes: 0.1 ml steps were too coarse for very small doses (hydralazine IV and warfarin reversal could show 0 ml). They now use 0.01 ml steps when needed; from 3 kg up, volumes are within about 10% of the calculated dose.
+- Daily total on the card: now the dose shown × times per day. It used the top of the range for drugs shown at a starting dose (e.g. carbamazepine, valproate, hydralazine, labetalol).
+- Cetirizine and levocetirizine, 12 y and over: the printed maximum now matches the adult dose (10 mg, 5 mg).
+- Open point: paracetamol suppositories are rounded to the nearest size, so 4 doses can exceed 60 mg/kg/day (worst at 15 kg: 250 mg × 4 = 1000 mg against 900 mg). The card shows both figures.
+

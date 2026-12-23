@@ -251,11 +251,11 @@ footer a{color:var(--acc)}
       <p><strong>Use as a cross-check, not a prescription.</strong> Confirm indication, renal and hepatic function, allergy and local antibiogram before prescribing.</p>
       <p>Strengths and combinations listed are those commonly marketed in India. Brands vary, so read the label before converting to ml. Combinations marked FDC are marketed but generally not recommended in children.</p></section>
     <section><h3>How numbers are rounded</h3>
-      <p>Doses are the exact calculated mg. Volumes are rounded to 0.1 ml under 10 ml and to 0.5 ml above. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
+      <p>Doses are the exact calculated mg. Volumes are rounded to 0.1 ml under 10 ml and to 0.5 ml above; very small volumes are shown to 0.01 ml when 0.1 ml would be more than 10% off the dose. Tablets are rounded to the nearest quarter and shown only when the result is practical.</p></section>
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.2</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -837,7 +837,8 @@ function ageReg(x,r,ri){
 }
 
 const fmtMg=x=>x>=100?String(Math.round(x)):x>=10?String(+x.toFixed(1)):String(+x.toFixed(2));
-const rMl=x=>x<10?Math.round(x*10)/10:Math.round(x*2)/2;
+/* ml to draw up: 0.1 ml steps (0.5 ml from 10 ml); 0.01 ml steps when 0.1 ml would be more than 10% off the dose */
+const rMl=x=>{if(x>=10)return Math.round(x*2)/2;const a=Math.round(x*10)/10;return Math.abs(a-x)>x*0.1+1e-9?Math.round(x*100)/100:a};
 const FR={0:'',0.25:'¼',0.5:'½',0.75:'¾'};
 const qtr=x=>{const r=Math.round(x*4)/4,i=Math.floor(r),f=r-i;return (i?i:'')+(FR[f]||'')||'0'};
 
@@ -860,7 +861,7 @@ function maxInfo(r,w){
 function formRow(f,d,use){
   let v;
   if(f.u==='ml'){const a=rMl(d.lo/f.c),b=rMl(d.hi/f.c);
-    if(b<0.1)v='<td class="vol na">too small</td>';
+    if(d.hi/f.c<0.05)v='<td class="vol na">too small</td>';
     else v=`<td class="vol">${a===b?a:a+'–'+b} ml</td>`;}
   else if(f.u==='tab'&&f.ns){const n=Math.round(d.hi/f.c),ok=n>=1&&n*f.c>=d.lo*0.9&&n*f.c<=d.hi*1.1;
     v=ok?`<td class="vol">${n} tab</td>`:'<td class="vol na">not suitable</td>'}
@@ -943,17 +944,20 @@ function card(x,sheet){
   const ri=st.reg[x.id]||0,A=ageReg(x,x.r[ri],ri),r=A.r,d=A.fixed!=null?{lo:A.fixed,hi:A.fixed,cap:false,day:A.fixed*r.n}:calc(r,st.w),cat=CATS.find(c=>c.id===x.cat);
   const fs=x.fm.filter(f=>f.rt===r.rt);
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
-  const mi=maxInfo(r,st.w),mxt=mi.dose||mi.day?`<b>Maximum</b> ${[mi.dose?fmtMg(mi.dose)+' mg per dose':'',mi.day?fmtMg(mi.day)+' mg/day':''].filter(Boolean).join(' · ')}${r.mdk?` (${r.mdk} mg/kg/day)`:''}`:'';
+  const mi=maxInfo(r,st.w);
+  /* fixed age dose (12 y+ cetirizine 10 mg): the per-kg maximum is the small-child one, so never print less than the dose itself */
+  if(A.fixed!=null&&!A.band){if(mi.dose)mi.dose=Math.max(mi.dose,A.fixed);if(mi.day)mi.day=Math.max(mi.day,A.fixed*r.n)}
+  const mxt=mi.dose||mi.day?`<b>Maximum</b> ${[mi.dose?fmtMg(mi.dose)+' mg per dose':'',mi.day?fmtMg(mi.day)+' mg/day':''].filter(Boolean).join(' · ')}${r.mdk?` (${r.mdk} mg/kg/day)`:''}`:'';
   const g=glance(x,st.w,ri),what=x.dose?' '+x.dose.split(' ')[0]:'';
   return `<article class="card" ${sheet?'':`id="d-${x.id}" `}tabindex="-1" aria-label="${x.n}">
   <div class="top"><h2>${x.n}</h2><span class="cls"><span class="dot" style="background:var(${cat.c})"></span>${x.cl}</span></div>
   ${tooYoung(x)?`<p class="ban">Not for this child (${ageTxt(st.ageM)}): ${MINAGE[x.id][1].toLowerCase()}.</p>`:''}
   ${x.r.length>1?`<div class="rgs" role="group" aria-label="Regimen">${x.r.map((g,i)=>`<button class="rg" data-d="${x.id}" data-i="${i}" aria-pressed="${i===ri}">${g.l}</button>`).join('')}</div>`:''}
   <div class="res">
-    <div class="use1"><span class="dose">${fmtMg(g.mg)} mg</span><span class="give">${g.amt}</span><span class="per">${what?what.trim()+' · ':''}${fq(g.r)}${g.byAge?` · by age (${ageTxt(st.ageM)})`:g.band?(g.r.fx?' · fixed dose':' · by weight band'):''}${A.ageAdj?' · '+A.ageAdj:''}${A.capAge?` · daily cap for age ${fmtMg(r.md)} mg`:''}<br>${g.f.n}</span></div>
-    ${r.wb?'':`<div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>`}
-    <div class="rule">${[r.n>1?`This dose ×${r.n} = ${fmtMg(d.day)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
-    ${d.cap?'<span class="cap">Capped at maximum dose</span>':''}
+    <div class="use1"><span class="dose">${fmtMg(g.mg)} mg</span><span class="give">${g.amt}</span><span class="per">${what?what.trim()+' · ':''}${fq(g.r)}${g.byAge?(st.ageM==null?' · adult dose (40 kg+)':` · by age (${ageTxt(st.ageM)})`):g.band?(g.r.fx?' · fixed dose':' · by weight band'):''}${A.ageAdj?' · '+A.ageAdj:''}${A.capAge?` · daily cap for age ${fmtMg(r.md)} mg`:''}<br>${g.f.n}</span></div>
+    ${r.wb||g.byAge?'':`<div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>`}
+    <div class="rule">${[r.n>1?`This dose ×${g.r.n} = ${fmtMg(g.mg*g.r.n)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
+    ${g.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
     ${adultByWt(x)&&ri===0?'<div class="rule"><b>Adult dose.</b> No age entered and the weight is 40 kg or more, so the 12 y and over dose is used. Enter the age to change this.</div>':st.ageM==null&&AGED[x.id]&&ri===0?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
   </div>
