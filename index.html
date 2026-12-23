@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -384,14 +384,14 @@ const D=[
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Dry syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'DT 125 mg',c:125,u:'tab',rt:'po'},{n:'DT 250 mg',c:250,u:'tab',rt:'po'},{n:'Cap 250 mg',c:250,u:'cap',rt:'po'},{n:'Cap 500 mg',c:500,u:'cap',rt:'po'}],
  co:['Amoxicillin + Clavulanate (see separate card)','Amoxicillin 250 mg + Cloxacillin 250 mg cap','Amoxicillin 125 mg + Cloxacillin 125 mg /5 ml dry syrup'],
  ci:'Ask about penicillin allergy.'},
-{id:'amc',br:'Moxclav, Augmentin',src:'Harriet Lane Handbook (24th ed.), p. 860; IAP Drug Formulary',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
+{id:'amc',br:'Moxclav, Augmentin',src:'Harriet Lane Handbook (24th ed.), p. 861; IAP Drug Formulary',cat:'am',n:'Amoxicillin-clavulanate',cl:'Penicillin + β-lactamase inhibitor',dose:'amoxicillin component',
  r:[{l:'Standard',b:'day',lo:25,hi:45,n:2,f:'every 12 h',mx:875,md:1750,rt:'po'},
     {l:'High dose (AOM)',b:'day',lo:90,hi:90,n:2,f:'every 12 h, use 600 mg/5 ml (14:1)',mx:2000,md:4000,rt:'po'}],
  fm:[{n:'Dry syrup 228 mg/5 ml (200+28.5)',c:40,u:'ml',rt:'po'},{n:'Dry syrup 457 mg/5 ml (400+57)',c:80,u:'ml',rt:'po'},{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'},{n:'Dry syrup 125+31.25 mg/5 ml (4:1)',c:25,u:'ml',rt:'po'},
      {n:'Tab 375 (250+125)',c:250,u:'tab',ns:1,rt:'po'},{n:'Tab 625 (500+125)',c:500,u:'tab',ns:1,rt:'po'},{n:'Tab 1 g (875+125)',c:875,u:'tab',ns:1,rt:'po'}],
  co:['7:1 and 14:1 forms suit 12-hourly dosing; 4:1 form is for 8-hourly dosing','IV 1.2 g (1000+200) and 600 mg (500+100) vials: 30 mg/kg/dose of combined drug every 8 h'],
  ci:'Keep clavulanate under 10 mg/kg/day to limit diarrhoea; for high doses use the 14:1 ES form.'},
-{id:'aes',br:'Moxclav ES, Augmentin ES',src:'Harriet Lane Handbook (24th ed.), p. 860',cat:'am',n:'Amoxicillin-clavulanate ES',cl:'High-dose 14:1 form (600 mg/5 ml)',dose:'amoxicillin component',
+{id:'aes',br:'Moxclav ES, Augmentin ES',src:'Harriet Lane Handbook (24th ed.), p. 861',cat:'am',n:'Amoxicillin-clavulanate ES',cl:'High-dose 14:1 form (600 mg/5 ml)',dose:'amoxicillin component',
  r:[{l:'Standard',b:'day',lo:90,hi:90,n:2,f:'every 12 h',mx:2000,md:4000,rt:'po',note:'90 mg/kg/day of amoxicillin, 3 months and over and under 40 kg. Harriet Lane: every 8–12 h; every 8 h is preferred for pneumonia, orbital cellulitis and severe infection.'},
     {l:'Severe (every 8 h)',b:'day',lo:90,hi:90,n:3,f:'every 8 h',mx:2000,md:4000,rt:'po'}],
  fm:[{n:'ES 600+42.9 mg/5 ml (14:1)',c:120,u:'ml',rt:'po'}],
@@ -502,7 +502,7 @@ const D=[
  fm:[{n:'500 mg vial in 10 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'},{n:'1 g vial in 20 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dilute to 5 mg/ml or less and infuse over at least 60 min (red man syndrome). Adjust by trough levels and renal function.'},
-{id:'prd',br:'Omnacortil, Wysolone',src:'Harriet Lane Handbook (24th ed.), p. 1180–1181; Frank Shann, Drug Doses (17th ed.), p. 87',cat:'st',n:'Prednisolone',cl:'Oral corticosteroid',
+{id:'prd',br:'Omnacortil, Wysolone',src:'Harriet Lane Handbook (24th ed.), p. 1181; Frank Shann, Drug Doses (17th ed.), p. 87',cat:'st',n:'Prednisolone',cl:'Oral corticosteroid',
  r:[{l:'Asthma',b:'day',lo:1,hi:2,n:1,f:'once daily for 3–5 days',mx:40,md:40,rt:'po',note:'Daily maximum by age (GINA, in Harriet Lane): 2 y and under 20 mg, 3–5 y 30 mg, 6–11 y 40 mg; 12 y and over 1 mg/kg, max 50 mg.'},
     {l:'Croup',b:'dose',lo:1,hi:1,n:1,fq:'now, repeat in 12 h',f:'now and again in 12 h',mx:40,rt:'po',note:'From Frank Shann. Dexamethasone is the usual first choice.'},
     {l:'Nephrotic (start)',b:'day',lo:2,hi:2,n:1,f:'once daily, morning',mx:60,md:60,rt:'po',note:'Starting dose. Use ideal weight if obese or oedematous. Follow your nephrotic protocol for duration and taper.'}],
@@ -517,8 +517,8 @@ const D=[
  fm:[{n:'Inj 4 mg/ml (2 ml vial)',c:4,u:'ml',rt:'iv'}],
  co:['Tablets 0.5, 2, 4 and 8 mg: same mg dose by mouth'],
  ci:'Check blood sugar and blood pressure with repeated doses. Avoid in untreated serious infection.'},
-{id:'hct',br:'Efcorlin, Solu-Cortef',src:'Harriet Lane Handbook (24th ed.), p. 1029–1030; Frank Shann, Drug Doses (17th ed.), p. 51',cat:'st',n:'Hydrocortisone',cl:'Short-acting corticosteroid (IV)',
- r:[{l:'Standard',b:'dose',lo:2,hi:4,n:4,f:'every 6 h',mx:100,rt:'iv',note:'2–4 mg/kg, max 100 mg (Frank Shann). Harriet Lane asthma maintenance is 8 mg/kg/day, that is 2 mg/kg every 6 h.'},
+{id:'hct',br:'Efcorlin, Solu-Cortef',src:'Harriet Lane Handbook (24th ed.), pp. 1029–1030; Frank Shann, Drug Doses (17th ed.), p. 51',cat:'st',n:'Hydrocortisone',cl:'Short-acting corticosteroid (IV)',
+ r:[{l:'Standard',b:'dose',lo:2,hi:2,n:4,f:'every 6 h',mx:100,rt:'iv',note:'Harriet Lane asthma maintenance: 8 mg/kg/day, that is 2 mg/kg every 6 h. Frank Shann gives 2–4 mg/kg every 6 h, max 100 mg.'},
     {l:'Asthma load',b:'dose',lo:4,hi:8,n:1,fq:'single dose',f:'single loading dose (optional)',mx:250,rt:'iv'}],
  fm:[{n:'Inj 100 mg vial in 2 ml (50 mg/ml)',c:50,u:'ml',rt:'iv'}],
  co:[],
@@ -534,18 +534,18 @@ const D=[
  fm:[{n:'Respules 2.5 mg/2.5 ml',c:1,u:'ml',rt:'neb'},{n:'Nebuliser solution 5 mg/ml',c:5,u:'ml',rt:'neb'}],
  co:[],
  ci:'Drive with oxygen in acute asthma. Tachycardia, tremor and low potassium with repeated doses.'},
-{id:'ipr',br:'Ipravent',src:'Harriet Lane Handbook (24th ed.), p. 1045',cat:'nb',n:'Ipratropium neb',cl:'Anticholinergic bronchodilator (nebulised)',
+{id:'ipr',br:'Ipravent',src:'Harriet Lane Handbook (24th ed.), p. 1046',cat:'nb',n:'Ipratropium neb',cl:'Anticholinergic bronchodilator (nebulised)',
  r:[{l:'Acute asthma',b:'dose',lo:0,hi:0,n:1,fq:'every 20 min × 3',f:'every 20 min × 3, then every 2–4 h if needed',rt:'neb',wb:[[20,0.25,1],[1e9,0.5,1]],note:'Harriet Lane: under 12 y 250–500 mcg, 12 y and over 500 mcg. The app uses 250 mcg under 20 kg and 500 mcg from 20 kg. 0.25 mg = 250 mcg.'}],
  fm:[{n:'Respules 500 mcg/2 ml',c:0.25,u:'ml',rt:'neb'}],
  co:['Duolin respules: levosalbutamol 1.25 mg + ipratropium 500 mcg /2.5 ml'],
  ci:'Mix with salbutamol in the same neb. For moderate to severe attacks. Keep mist out of the eyes.'},
-{id:'bud',br:'Budecort',src:'Harriet Lane Handbook (24th ed.), p. 890–891; Frank Shann, Drug Doses (17th ed.), p. 14',cat:'nb',n:'Budesonide neb',cl:'Inhaled corticosteroid (nebulised)',
+{id:'bud',br:'Budecort',src:'Harriet Lane Handbook (24th ed.), pp. 890–891; Frank Shann, Drug Doses (17th ed.), p. 14',cat:'nb',n:'Budesonide neb',cl:'Inhaled corticosteroid (nebulised)',
  r:[{l:'Asthma',b:'dose',lo:0,hi:0,n:2,f:'every 12 h',rt:'neb',fx:1,wb:[[1e9,0.5,2]],note:'Fixed dose, not per kg. Under 12 y 0.5–1 mg every 12 h, stepping down to 0.25–0.5 mg; 12 y and over 1–2 mg, stepping down to 0.5–1 mg (Frank Shann). Harriet Lane maximum for 1–8 y is 1 mg/day.'},
     {l:'Croup',b:'dose',lo:0,hi:0,n:1,fq:'single dose',f:'single dose; may repeat every 12 h',rt:'neb',fx:1,wb:[[1e9,2,1]],note:'Fixed dose: 2 mg, repeated every 12 h if needed (Frank Shann).'}],
  fm:[{n:'Respules 0.5 mg/2 ml',c:0.25,u:'ml',rt:'neb'},{n:'Respules 0.25 mg/2 ml',c:0.125,u:'ml',rt:'neb'},{n:'Respules 1 mg/2 ml',c:0.5,u:'ml',rt:'neb'}],
  co:[],
  ci:'Not a reliever: does not replace salbutamol or systemic steroid in an acute attack. Rinse the mouth and wipe the face after.'},
-{id:'adn',src:'Harriet Lane Handbook (24th ed.), p. 978',cat:'nb',n:'Adrenaline neb',cl:'Nebulised adrenaline 1:1000 (1 mg/ml)',
+{id:'adn',src:'Harriet Lane Handbook (24th ed.), p. 980',cat:'nb',n:'Adrenaline neb',cl:'Nebulised adrenaline 1:1000 (1 mg/ml)',
  r:[{l:'Croup / stridor',b:'dose',lo:0.5,hi:0.5,n:1,fq:'single neb, reassess',f:'single neb; reassess and repeat if needed',mx:5,rt:'neb',note:'0.5 ml/kg of 1:1000, made up with 3 ml normal saline. Maximum 2.5 ml at 4 y and under, 5 ml over 4 y. Without age, the 2.5 ml limit is used under 17 kg.'}],
  fm:[{n:'Amp 1 mg/ml (1:1000)',c:1,u:'ml',rt:'neb'}],
  co:[],

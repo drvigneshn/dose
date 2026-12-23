@@ -18,7 +18,7 @@ and Frank Shann, *Drug Doses* (17th ed.) are cross-check references; the page is
 | Hydroxyzine | was 2 mg/kg/day ÷3 | 2 mg/kg/day q6h; not <6 mo (79) | **Changed** to q6h, not under 6 months |
 | Promethazine | was 0.25–0.5 mg/kg q8h | 0.1 mg/kg q6–8h; 0.5 mg/kg at night; nausea 0.25–1 (80) | **Changed** to three regimens |
 | Amoxicillin | 40–50 /day; high dose 80–90 | 25–50 /day q8–12h (43) | Matches (high dose from IAP) |
-| Amoxicillin-clavulanate | 25–45 /day; high dose 90 | Harriet Lane p. 860: 25–45 /day q12h; 90 high dose | Matches |
+| Amoxicillin-clavulanate | 25–45 /day; high dose 90 | Harriet Lane p. 861: 25–45 /day q12h; 90 high dose | Matches |
 | Azithromycin | 10 mg/kg × 3 days | 10 day 1 then 5 × 4 days; avoid <6 mo (42) | Kept 3-day course; book course and <6 mo caution added |
 | Cefixime | 8–10 /day (quick glance 10, your choice) | 8 /day; enteric 20 (36) | Your 10 kept; flagged |
 | Cefpodoxime | 10 /day | 10 /day, max 400 (38) | Matches |
@@ -91,13 +91,13 @@ and must be re-checked against the carton.
 
 | Drug | App | Reference | Note |
 |---|---|---|---|
-| Prednisolone | asthma 1–2 mg/kg/day, age caps 20/30/40/50 mg; croup 1 mg/kg; nephrotic 2 mg/kg/day max 60 | HL pp. 1180–1181; Shann p. 87 (croup) | Matches |
+| Prednisolone | asthma 1–2 mg/kg/day, age caps 20/30/40/50 mg; croup 1 mg/kg; nephrotic 2 mg/kg/day max 60 | HL p. 1181; Shann p. 87 (croup) | Matches |
 | Dexamethasone | croup 0.6 max 16; asthma 0.6; meningitis 0.15 q6h max 12; extubation 0.5 q6h max 10 | HL p. 953; Shann p. 29 (meningitis, mild croup) | Matches |
-| Hydrocortisone | 2–4 mg/kg q6h max 100; load 4–8 max 250 | Shann p. 51; HL pp. 1029–1030 | HL maintenance is 2 mg/kg q6h |
+| Hydrocortisone | 2 mg/kg q6h max 100; load 4–8 max 250 | HL pp. 1029–1030: 8 mg/kg/day ÷ q6h; Shann p. 51: 2–4 mg/kg q6h max 100 | Set to 2 mg/kg by decision (v1.23.1) |
 | Methylprednisolone | 1–2 mg/kg/day ÷ q12h max 60/day; 0.5–1 mg/kg q6h day 1 | HL p. 1104; Shann p. 69 | Matches |
-| Ipratropium | 250 mcg under 20 kg, 500 mcg from 20 kg | HL p. 1045: under 12 y 250–500 mcg | The 20 kg split is a convention, not in HL |
+| Ipratropium | 250 mcg under 20 kg, 500 mcg from 20 kg | HL p. 1046: under 12 y 250–500 mcg | The 20 kg split is a convention, not in HL |
 | Budesonide | 0.5 mg q12h; 12 y+ 1 mg q12h; croup 2 mg | Shann p. 14; HL pp. 890–891 | Matches |
-| Adrenaline neb | 0.5 ml/kg of 1:1000, max 2.5 ml (4 y and under) or 5 ml | HL p. 978 | Matches |
+| Adrenaline neb | 0.5 ml/kg of 1:1000, max 2.5 ml (4 y and under) or 5 ml | HL p. 980 | Matches |
 | Magnesium sulphate | 50 mg/kg (25–75) max 2 g over 20 min | HL p. 1091; Shann p. 65 | Matches |
 | Aminophylline | load 6 mg/kg, max 500 mg | HL p. 855; Shann p. 5 | Shann load is 10 mg/kg over 1 h; cap from Shann |
 
