@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.5</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.6</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -283,14 +283,15 @@ const CATS=[
 /* regimen: b = 'dose' (mg/kg/dose) or 'day' (mg/kg/day, divided into n), n = doses per day, mx = max mg/dose, md = max mg/day, rt = route
    form: c = mg per ml (u:'ml') or mg per unit (u:'tab' | 'supp'), rt = route */
 const D=[
-{id:'pcm',src:'Meharban Singh, p. 23',cat:'ap',n:'Paracetamol',cl:'Analgesic-antipyretic',
+{id:'pcm',src:'Meharban Singh, p. 23 (oral); Harriet Lane Handbook (24th ed.), pp. 840–841; Frank Shann, Drug Doses (17th ed.), p. 80',cat:'ap',n:'Paracetamol',cl:'Analgesic-antipyretic',
  r:[{l:'Oral',b:'dose',lo:10,hi:15,n:4,f:'every 4–6 h',mx:1000,md:4000,mdk:60,rt:'po'},
-    {l:'IV (>10 kg)',b:'dose',lo:15,hi:15,n:4,f:'every 6 h over 15 min',mx:1000,md:4000,mdk:60,rt:'iv',note:'Under 10 kg use 7.5–10 mg/kg/dose, max 30 mg/kg/day.'}],
+    {l:'IV',b:'dose',lo:15,hi:15,n:4,f:'every 6 h over 15 min',mx:1000,md:4000,mdk:60,rt:'iv',
+     lw:[10,{lo:10,hi:10,n:3,f:'every 6–8 h over 15 min, at most 3 doses a day',mdk:30,note:'Books go up to 15 mg/kg every 6 h, maximum 60 mg/kg/day: Harriet Lane p. 840 (29 days to 2 y), Frank Shann p. 80. The 30 mg/kg/day limit used here is from the product leaflet.'},'under 10 kg: 10 mg/kg/dose']}],
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Syrup 120 mg/5 ml',c:24,u:'ml',rt:'po'},{n:'Syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Suspension 250 mg/5 ml',c:50,u:'ml',rt:'po'},
      {n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'},{n:'Tab 650 mg',c:650,u:'tab',rt:'po'},
      {n:'Infusion 10 mg/ml',c:10,u:'ml',rt:'iv'}],
  co:['Paracetamol 162.5 mg + Ibuprofen 100 mg /5 ml suspension','Paracetamol 125 mg + Mefenamic acid 50 mg /5 ml suspension','Paracetamol 250 mg + Mefenamic acid 100 mg /5 ml suspension','Paracetamol 125 mg + Phenylephrine 5 mg + Chlorpheniramine 1 mg /5 ml syrup','Paracetamol 125 mg + Phenylephrine 2.5 mg + Chlorpheniramine 1 mg /ml drops','Paracetamol 325 mg + Ibuprofen 400 mg tab'],
- ci:'Do not exceed 60 mg/kg/day in routine use. Check for paracetamol inside cold combinations to avoid double dosing.'},
+ ci:'Do not exceed 60 mg/kg/day in routine use (IV under 10 kg: 30 mg/kg/day). Check for paracetamol inside cold combinations to avoid double dosing.'},
 {id:'ibu',src:'Meharban Singh, p. 21',cat:'ap',n:'Ibuprofen',cl:'NSAID',
  r:[{l:'Oral',b:'dose',lo:5,hi:10,n:3,f:'every 6–8 h with food',mx:400,md:1200,mdk:40,rt:'po'}],
  fm:[{n:'Suspension 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'}],
@@ -824,6 +825,8 @@ const ADULT_KG=40;
 const effAge=x=>st.ageM!=null?st.ageM:(st.w>=ADULT_KG&&x.id!=='mtk'?144:x.id==='adn'&&st.w<17?48:null);
 const adultByWt=x=>st.ageM==null&&st.w>=ADULT_KG&&AGED[x.id]&&x.id!=='mtk';
 function ageReg(x,r,ri){
+  /* lw:[kg, changes, label] = another mg/kg dose below that weight, whatever the age (IV paracetamol under 10 kg) */
+  if(r.lw&&st.w<r.lw[0])return{r:{...r,...r.lw[1]},ageAdj:r.lw[2]};
   const wb=r.wb&&r.wb.find(b=>st.w<b[0]);
   const band=()=>wb?{r:{...r,n:wb[2]},fixed:wb[1],band:true}:{r};
   const em=effAge(x);

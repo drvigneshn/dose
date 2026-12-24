@@ -5,7 +5,7 @@ and Frank Shann, *Drug Doses* (17th ed.) are cross-check references; the page is
 
 | Drug | App | Book (page) | Result |
 |---|---|---|---|
-| Paracetamol | 10–15 mg/kg/dose q4–6h, max 60 mg/kg/day | 15 mg/kg/dose q4–6h, max 60/day (23) | Matches |
+| Paracetamol (oral) | 10–15 mg/kg/dose q4–6h, max 60 mg/kg/day | 15 mg/kg/dose q4–6h, max 60/day (23) | Matches. The book has no IV dose: see v1.23.6 |
 | Ibuprofen | 5–10 mg/kg/dose q6–8h, max 40/day | same (21) | Matches |
 | Mefenamic acid | was 25 mg/kg/day | antipyretic 5–8 mg/kg/dose; arthritis 25/day (22) | **Changed**: antipyretic 5–8 mg/kg/dose + arthritis regimen |
 | Dextromethorphan | was 1 mg/kg/day | 1–2 mg/kg/day q8h, max 60 mg/day (176) | **Changed** to 1–2 (quick glance stays at 1) |
@@ -136,3 +136,17 @@ or Frank Shann (17th ed.). "Reached at" is the weight where the dose shown stops
 - Midazolam: the 10 mg cap was marked "not from the book". HL p. 33 gives 10 mg for all routes, so that remark is gone.
 - Maximum line: in small children it printed the adult per-dose limit beside a smaller daily limit (10 kg paracetamol: "1000 mg per dose · 600 mg/day"). When two such doses would pass the child's mg/kg daily limit, only the daily limit is now printed, on the card and in the quick glance. The "(60 mg/kg/day)" remark appears only when that is the limit that applies.
 - Vitamin K: the Frank Shann page is 84 (was given as 85).
+
+## v1.23.6 IV paracetamol under 10 kg
+
+Before this the card showed 15 mg/kg at every weight, with a note "under 10 kg use 7.5–10 mg/kg/dose, max 30 mg/kg/day"
+that is not in any of the three books. It now switches by weight.
+
+| Weight | App | Basis |
+|---|---|---|
+| Under 10 kg | 10 mg/kg/dose, at most 3 doses a day (30 mg/kg/day) | 10 mg/kg by Dr Vignesh's decision; the same dose and daily limit are in the MSF Essential Drugs guide (1 month and over, under 10 kg). 30 mg/kg/day is also the product leaflet limit (leaflet dose 7.5 mg/kg) |
+| 10 kg and over | 15 mg/kg/dose q6h, max 1 g/dose, 60 mg/kg/day, 4 g/day (unchanged) | HL pp. 840–841; Shann p. 80 |
+
+- Upper limit in the books, printed on the card: HL p. 840, 29 days to under 2 y, 15 mg/kg q6h, max 60 mg/kg/day; Shann p. 80, 15 mg/kg q4–6h, usual daily max 60 mg/kg.
+- Meharban Singh p. 23 gives oral, rectal and IM paracetamol, no IV dose.
+- MSF and leaflet figures were taken from published extracts, not from the full documents.
