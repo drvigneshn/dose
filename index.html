@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.8</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.9</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -690,7 +690,7 @@ const D=[
  co:[],
  ci:'Check potassium and creatinine. Avoid in pregnancy.'},
 {id:'lab',src:'Meharban Singh, p. 85; Harriet Lane Handbook (24th ed.), p. 1061; Frank Shann, Drug Doses (17th ed.), p. 58',cat:'hp',n:'Labetalol',cl:'Alpha and beta blocker',
- r:[{l:'Oral',b:'day',lo:10,hi:40,n:2,f:'every 12 h, after meals',md:800,rt:'po',note:'Adult start 100 mg twice daily, up to 200–400 mg twice daily.'},
+ r:[{l:'Oral',b:'day',lo:3,hi:40,sh:[3,'starting dose 3 mg/kg/day'],n:2,f:'every 12 h, after meals',md:800,rt:'po',note:'Start low and raise slowly to effect. Harriet Lane: start 1–3, maximum 12 mg/kg/day. Meharban Singh: 10–40 mg/kg/day. Adult start 100 mg twice daily, up to 200–400 mg twice daily.'},
     {l:'IV (hypertensive crisis)',b:'dose',lo:0.25,hi:1,sh:[0.25,'starting dose 0.25 mg/kg'],n:1,fq:'single dose, may repeat',f:'over 2 min, repeat after 5–10 min',mx:40,rt:'iv',note:'Start low and build up to effect, up to 1 mg/kg/dose (Harriet Lane). Or continuous infusion 0.4–3 mg/kg/h.'}],
  fm:[{n:'Tab 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'},
      {n:'Inj 5 mg/ml',c:5,u:'ml',rt:'iv'}],
@@ -735,7 +735,7 @@ const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200'
  vk:w=>w<10?'Inj 2':'Inj 10',prd:'Syrup 5',snb:'Respules',ipr:'Respules',bud:'Respules 0.5',ctr:'1 g vial',cft:'1 g vial',ptz:'4.5 g vial',mer:'1 g vial',van:'500 mg vial',acv:'250 mg vial',gen:'Inj 10',amk:'Inj 100'};
 /* quick glance: switch to the stronger syrup above this many ml */
 const QX={amc:7.5,prd:5,bud:3};
-const QU={mgs:50,van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,lab:10,hdz:0.5};
+const QU={mgs:50,van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','snb','ipr','bud','adn','prd','dex','hct','mpd','mgs','amn','ond','dom',
  'amx','amc','aes','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
  'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','vk','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
@@ -941,7 +941,7 @@ function qrow(x){
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':x.dose.startsWith('comb')?' combined':' TMP'):'';
   const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?` · <span class="from">${adultByWt(x)?'adult dose (40 kg+)':'dose by age'}</span>`:'')+(g.ageAdj&&st.ageM!=null?` · <span class="from">${(x.id==='ond'||x.id==='dzp'||x.id==='adn'||(x.id==='prd'&&st.ageM<144))?'age cap':'12 y+ dose'}</span>`:'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
-  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):`(${QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w);return g.cap?'<small class="qx">at max dose</small>':(m.dose||m.day)&&!g.byAge&&!g.band?`<small>max ${m.dose?fmtMg(m.dose)+' mg':fmtMg(m.day)+' mg/day'}</small>`:''})()}</span>
+  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):`(${g.r.sh?g.r.sh[0]:QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w);return g.cap?'<small class="qx">at max dose</small>':(m.dose||m.day)&&!g.byAge&&!g.band?`<small>max ${m.dose?fmtMg(m.dose)+' mg':fmtMg(m.day)+' mg/day'}</small>`:''})()}</span>
   <span class="qd"><b>${g.amt}</b><small>${g.small?(g.mg<g.f.c?`no ${g.f.u==='cap'?'capsule':'tablet'} small enough`:`no ${g.f.u==='cap'?'capsule':'tablet'} matches`):g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){

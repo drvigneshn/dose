@@ -179,3 +179,17 @@ Three drugs opened at the top of a wide range although the books start them low.
 
 - 20 kg: ondansetron 8 → 3 mg per dose; propranolol 120 → 22.5 mg/day (arrhythmia) or 37.5 mg/day (spells); labetalol 20 → 5 mg.
 - Propranolol is tablets only (10 mg smallest). When the nearest quarter tablet is more than 12% off, the card prints the calculated dose. It never rounds a starting dose up by more than a third: arrhythmia under 6 kg shows the exact mg and "too small for tablets".
+
+## v1.23.9 oral labetalol starting dose
+
+Shown dose lowered from 10 to 3 mg/kg/day in 2 doses, by Dr Vignesh's decision. The upper limit (40 mg/kg/day, 800 mg/day) is unchanged.
+
+| Reference | Oral dose |
+|---|---|
+| Harriet Lane p. 1061 | start 1–3 mg/kg/day, maximum 12 mg/kg/day up to 1200 mg/day |
+| Frank Shann p. 58 | 1–2 mg/kg (adult 50–100 mg) 12-hourly, raised weekly |
+| Meharban Singh p. 85 | 10–40 mg/kg/day every 12 h; adult start 100 mg twice a day, up to 200–400 mg twice a day |
+
+- 20 kg: calculated 30 mg twice a day, shown as 25 mg (half a 50 mg tablet); it was 100 mg twice a day. 70 kg: 100 mg twice a day (was 350 mg).
+- 6 kg and under: exact mg shown, no tablet is small enough.
+- All drugs' shown doses were also compared with Frank Shann (not in it or unreadable there: levocetirizine, levodropropizine, ambroxol and a few others). A full comparison with Harriet Lane is not done.
