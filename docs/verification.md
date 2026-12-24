@@ -131,7 +131,7 @@ or Frank Shann (17th ed.). "Reached at" is the weight where the dose shown stops
 | Valproate oral | 1000 mg/dose, 3000 mg/day with 60 mg/kg/day | Shann p. 96: adult 1 g q8–12h | not reached at the dose shown |
 | Vancomycin, both regimens | 2500 mg/dose | HL p. 1266 (over 12 y) | not reached under 160 kg |
 | Acyclovir IV, both regimens | none | HL pp. 844–845 and Shann p. 1 give no mg maximum. HL: ideal body weight in obesity | |
-| Phenobarbitone maintenance | none | No mg maximum in HL or Shann. HL p. 1162: over 12 y 1–3 mg/kg/day (app 3–5): on the card as a note | |
+| Phenobarbitone maintenance | none (240 mg/day since v1.23.7, below) | No mg maximum in HL or Shann; the adult dose in Meharban Singh p. 63 was missed here | |
 
 - Midazolam: the 10 mg cap was marked "not from the book". HL p. 33 gives 10 mg for all routes, so that remark is gone.
 - Maximum line: in small children it printed the adult per-dose limit beside a smaller daily limit (10 kg paracetamol: "1000 mg per dose · 600 mg/day"). When two such doses would pass the child's mg/kg daily limit, only the daily limit is now printed, on the card and in the quick glance. The "(60 mg/kg/day)" remark appears only when that is the limit that applies.
@@ -150,3 +150,17 @@ that is not in any of the three books. It now switches by weight.
 - Upper limit in the books, printed on the card: HL p. 840, 29 days to under 2 y, 15 mg/kg q6h, max 60 mg/kg/day; Shann p. 80, 15 mg/kg q4–6h, usual daily max 60 mg/kg.
 - Meharban Singh p. 23 gives oral, rectal and IM paracetamol, no IV dose.
 - MSF and leaflet figures were taken from published extracts, not from the full documents.
+
+## v1.23.7 phenobarbitone maintenance
+
+Before this the card showed 5 mg/kg/day at every age with no maximum (70 kg: 350 mg/day). Changed by Dr Vignesh's decision.
+
+| Child | App | Reference |
+|---|---|---|
+| Under 12 y | 3–5 mg/kg/day, 5 shown (unchanged) | Meharban Singh p. 63. HL p. 1162 is the same or higher: infant 5–6, 1–5 y 6–8, 6–12 y 4–6 |
+| 12 y and over, or 40 kg and over with no age entered | 1–3 mg/kg/day, 3 shown | HL p. 1162, over 12 y |
+| Any age | maximum 240 mg/day | Meharban Singh p. 63: adult dose 60–240 mg daily in 2–3 divided doses |
+
+- 50 kg teenager: 250 → 150 mg/day. 70 kg: 350 → 210 mg/day. The maximum is reached at 48 kg under 12 y and at 80 kg from 12 y.
+- Frank Shann p. 83: usual 2 mg/kg (adult 100 mg) daily, increased to 3–8 mg/kg daily. Doses above the app's maximum are for titration by level.
+- Loading dose unchanged (20 mg/kg, max 1000 mg).

@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.6</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.7</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -611,7 +611,7 @@ const D=[
  ci:'Book range 0.2–0.4 mg/kg/dose every 4–8 h. European regulators advise at most 0.25 mg/kg three times a day (30 mg/day) because of QT prolongation, so the lower end is shown. Avoid in GI bleeding, obstruction, prolactinoma and epilepsy.'},
 {id:'phb',src:'Meharban Singh, pp. 62–63; Harriet Lane Handbook (24th ed.), pp. 33, 1162; Frank Shann, Drug Doses (17th ed.), p. 83',cat:'sz',n:'Phenobarbitone',cl:'Barbiturate anticonvulsant',
  r:[{l:'Loading IV',b:'dose',lo:15,hi:20,n:1,fq:'single dose',f:'single IV dose over 15–20 min',mx:1000,rt:'iv',note:'Rate 1 mg/kg/min. May repeat 5 mg/kg every 15–30 min up to a total of 30 mg/kg.'},
-    {l:'Maintenance',b:'day',lo:3,hi:5,n:2,f:'every 12 h (or once at night)',rt:'po',note:'Oral or IV. Over 12 y Harriet Lane gives 1–3 mg/kg/day; no mg maximum in the books. Therapeutic level 15–40 mg/l.'}],
+    {l:'Maintenance',b:'day',lo:3,hi:5,n:2,f:'every 12 h (or once at night)',md:240,od:1,rt:'po',ov:[144,{lo:1,hi:3},'12 y and over: 1–3 mg/kg/day'],note:'Oral or IV. From 12 y the dose is lower, 1–3 mg/kg/day (Harriet Lane). Adult dose 60–240 mg/day (Meharban Singh). Therapeutic level 15–40 mg/l.'}],
  fm:[{n:'Inj 200 mg/ml',c:200,u:'ml',rt:'iv'},{n:'Syrup 20 mg/5 ml',c:4,u:'ml',rt:'po'},{n:'Tab 30 mg',c:30,u:'tab',rt:'po'},{n:'Tab 60 mg',c:60,u:'tab',rt:'po'}],
  co:[],
  ci:'Dilute the injection before IV use and watch breathing. Avoid in porphyria, severe asthma, hepatic or renal disease.'},
@@ -830,6 +830,8 @@ function ageReg(x,r,ri){
   const wb=r.wb&&r.wb.find(b=>st.w<b[0]);
   const band=()=>wb?{r:{...r,n:wb[2]},fixed:wb[1],band:true}:{r};
   const em=effAge(x);
+  /* ov:[months, changes, label] = another mg/kg dose from that age up, on any regimen (phenobarbitone maintenance from 12 y) */
+  if(r.ov&&em!=null&&em>=r.ov[0])return{r:{...r,...r.ov[1]},ageAdj:r.ov[2]};
   if(ri!==0||em==null||!AGED[x.id])return band();
   const a=AGED[x.id](em);if(!a)return band();
   if(a.mg!=null)return{r:{...r,n:a.n},fixed:a.mg};
@@ -856,9 +858,10 @@ function calc(r,w){
 }
 /* absolute ceilings for this child: per dose and per day (mg), whichever limit is lowest; null if the drug has none.
    In a small child the mg/kg daily limit is reached before two adult-size doses (10 kg paracetamol: 600 mg a day against 1000 mg a dose),
-   so the per-dose figure is not this child's limit and only the daily one is given. perKg: the daily limit is the mg/kg one */
+   so the per-dose figure is not this child's limit and only the daily one is given. perKg: the daily limit is the mg/kg one.
+   od:1 = the whole day's dose may go in one (phenobarbitone once at night), so only the daily limit is given */
 function maxInfo(r,w){
-  const pd=[r.mx||(r.md&&r.md/r.n)].filter(v=>v>0),k=r.mdk?r.mdk*w:null,dy=[r.md,k].filter(v=>v>0);
+  const pd=[r.mx||(!r.od&&r.md&&r.md/r.n)].filter(v=>v>0),k=r.mdk?r.mdk*w:null,dy=[r.md,k].filter(v=>v>0);
   const dose=pd.length?Math.min(...pd):null,day=dy.length?Math.min(...dy):null;
   return{dose:dose&&k&&day<dose*2?null:dose,day,perKg:k!=null&&day===k};
 }
@@ -948,6 +951,7 @@ function infLine(i,mg){
 function card(x,sheet){
   const ri=st.reg[x.id]||0,A=ageReg(x,x.r[ri],ri),r=A.r,d=A.fixed!=null?{lo:A.fixed,hi:A.fixed,cap:false,day:A.fixed*r.n}:calc(r,st.w),cat=CATS.find(c=>c.id===x.cat);
   const fs=x.fm.filter(f=>f.rt===r.rt);
+  const byAge=st.ageM==null&&(x.r[ri].ov||(AGED[x.id]&&ri===0)); /* no age entered, and this regimen's dose depends on it */
   const rule=`${r.lo===r.hi?r.lo:r.lo+'–'+r.hi} mg/kg/${r.b==='day'?'day ÷ '+r.n:'dose'} · ${r.f}`;
   const mi=maxInfo(r,st.w);
   /* fixed age dose (12 y+ cetirizine 10 mg): the per-kg maximum is the small-child one, so never print less than the dose itself */
@@ -964,7 +968,7 @@ function card(x,sheet){
     <div class="rule">${[r.n>1?`This dose ×${g.r.n} = ${fmtMg(g.mg*g.r.n)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
     ${g.cap?'<span class="cap">Capped at maximum dose</span>':''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
-    ${adultByWt(x)&&ri===0?'<div class="rule"><b>Adult dose.</b> No age entered and the weight is 40 kg or more, so the 12 y and over dose is used. Enter the age to change this.</div>':st.ageM==null&&AGED[x.id]&&ri===0?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
+    ${byAge&&st.w>=ADULT_KG&&x.id!=='mtk'?'<div class="rule"><b>Adult dose.</b> No age entered and the weight is 40 kg or more, so the 12 y and over dose is used. Enter the age to change this.</div>':byAge?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
   </div>
   ${r.rt==='iv'&&x.inf?infLine(x.inf,g.mg):''}
   ${x.ci?`<p class="ci">${x.ci}</p>`:''}
