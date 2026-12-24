@@ -122,7 +122,7 @@ or Frank Shann (17th ed.). "Reached at" is the weight where the dose shown stops
 | Phenobarbitone load | 1000 mg | HL pp. 33, 1162 | 50 kg |
 | Phenytoin load | 1500 mg | HL pp. 33, 1165; Shann p. 84 | 75 kg |
 | Phenytoin maintenance | 300 mg/day | Shann p. 84: over 12 y, usual maximum 100 mg q8h. HL p. 1166: adult starts 100 mg q8h, then 300–600 mg/day by levels | 37.5 kg |
-| Propranolol arrhythmia/spells | 80 mg/dose | Shann p. 88. HL p. 1185 is lower for arrhythmia (60 mg/day): on the card as a note | 40 kg |
+| Propranolol arrhythmia/spells (two options since v1.23.8, below) | 80 mg/dose | Shann p. 88. HL p. 1185 is lower for arrhythmia (60 mg/day): on the card as a note | 40 kg |
 | Propranolol hypertension | 80 mg/dose with 4 mg/kg/day | Shann p. 88 | not reached at the dose shown |
 | Hydralazine IV/IM | 20 mg/dose | HL pp. 27, 1028. Replaces the note "2 mg/kg/dose", which is ten times the usual dose | 100 kg |
 | Gentamicin | 360 mg/day | Shann p. 47: over 10 y, 240–360 mg. HL gives none | 72 kg (5 mg/kg) |
@@ -164,3 +164,18 @@ Before this the card showed 5 mg/kg/day at every age with no maximum (70 kg: 350
 - 50 kg teenager: 250 → 150 mg/day. 70 kg: 350 → 210 mg/day. The maximum is reached at 48 kg under 12 y and at 80 kg from 12 y.
 - Frank Shann p. 83: usual 2 mg/kg (adult 100 mg) daily, increased to 3–8 mg/kg daily. Doses above the app's maximum are for titration by level.
 - Loading dose unchanged (20 mg/kg, max 1000 mg).
+
+## v1.23.8 starting doses instead of the top of the range
+
+Three drugs opened at the top of a wide range although the books start them low. IV ondansetron had shown
+0.45 mg/kg/dose (the top chemotherapy dose) since v1.13.0. Changed by Dr Vignesh's decision; the full range stays on the card.
+
+| Drug, regimen | Shown before | Shown now | Reference |
+|---|---|---|---|
+| Ondansetron IV | 0.45 mg/kg/dose, max 8 mg | 0.15 mg/kg/dose, max 8 mg | HL p. 1142: 0.15 mg/kg/dose; p. 1143, gastroenteritis: 0.15–0.3 mg/kg once, max 8 mg. Shann p. 78: 0.15 (prophylaxis), 0.2 (treatment). Meharban Singh p. 69: 0.15–0.45, chemotherapy, over 3 y |
+| Propranolol, arrhythmia (own option now) | 6 mg/kg/day, max 80 mg/dose | 1 mg/kg/day (range 0.5–4), max 60 mg/day | HL p. 1185: start 0.5–1, usual 2–4, max 60 mg/day. Meharban Singh p. 32: 0.5–1; p. 87: 2–6. Shann p. 88: 0.2–0.5 mg/kg/dose q6–8h to start |
+| Propranolol, cyanotic spells (own option now) | 6 mg/kg/day, max 80 mg/dose | 2 mg/kg/day (range 2–6), max 160 mg/day | HL p. 1185: start 2–4, usual 4–8, q6h. Meharban Singh p. 87: 2–6; adult 40–160 mg daily |
+| Labetalol IV | 1 mg/kg/dose, max 40 mg | 0.25 mg/kg/dose (range 0.25–1), max 40 mg | HL p. 1061: 0.2–1, "start at lowest dose and titrate to effect". Shann p. 58: 0.25–0.5. Meharban Singh p. 85: 0.25–1 |
+
+- 20 kg: ondansetron 8 → 3 mg per dose; propranolol 120 → 22.5 mg/day (arrhythmia) or 37.5 mg/day (spells); labetalol 20 → 5 mg.
+- Propranolol is tablets only (10 mg smallest). When the nearest quarter tablet is more than 12% off, the card prints the calculated dose. It never rounds a starting dose up by more than a third: arrhythmia under 6 kg shows the exact mg and "too small for tablets".
