@@ -217,4 +217,9 @@ Shown dose lowered from 10 to 3 mg/kg/day in 2 doses, by Dr Vignesh's decision. 
 
 Ranges and maximum doses are unchanged. With no age entered, 12 y is taken as 40 kg.
 Compared with Harriet Lane: 106 of 125 options are in it, 71 matched at 5–70 kg. Still open: linezolid 8-hourly under 12 y,
-gentamicin 7.5 mg/kg/day, levetiracetam start 20 mg/kg/day, levetiracetam loading 60 mg/kg. Newborn doses were not compared.
+gentamicin 7.5 mg/kg/day, levetiracetam start 20 mg/kg/day (loading added in v1.25.0). Newborn doses were not compared.
+
+## v1.25.0 levetiracetam IV loading for status
+
+60 mg/kg once over 10 min, max 4500 mg (Harriet Lane pp. 33, 1074). Frank Shann p. 59: 50 mg/kg, max 2500 mg, over 10 min.
+No book gives a dilution for it, so the card shows no infusion line on this tab (`noinf:1`).

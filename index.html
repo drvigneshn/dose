@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.24.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.25.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -579,10 +579,11 @@ const D=[
  fm:[{n:'1 g vial (0.5 g + 0.5 g, 1:1) in 10 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'2 g vial (1 g + 1 g, 1:1) in 20 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'},{n:'1.5 g vial (1 g + 0.5 g, 2:1) in 15 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Dose is the combined drug. Keep sulbactam at or below 80 mg/kg/day: at 160 mg/kg/day the 1:1 vial reaches that limit. Can cause bleeding (vitamin K): watch the INR.'},
-{id:'lvt',cat:'sz',src:'Meharban Singh, p. 60',n:'Levetiracetam',inf:{c:15,t:[60,60]},cl:'Anticonvulsant',
+{id:'lvt',cat:'sz',src:'Meharban Singh, p. 60; Harriet Lane Handbook (24th ed.), pp. 33, 1074; Frank Shann, Drug Doses (17th ed.), p. 59',n:'Levetiracetam',inf:{c:15,t:[60,60]},cl:'Anticonvulsant',
  r:[{l:'Starting dose',b:'day',lo:10,hi:10,n:2,f:'every 12 h',mx:1500,md:3000,rt:'po',note:'Increase by 10 mg/kg/day every 2 weeks up to 60 mg/kg/day.'},
     {l:'Maximum',b:'day',lo:60,hi:60,n:2,f:'every 12 h',mx:1500,md:3000,rt:'po'},
-    {l:'IV (nil by mouth)',b:'day',lo:10,hi:10,n:2,f:'every 12 h, same mg as the oral dose',mx:1500,md:3000,rt:'iv',note:'Give the same daily mg as the current oral dose.'}],
+    {l:'IV (nil by mouth)',b:'day',lo:10,hi:10,n:2,f:'every 12 h, same mg as the oral dose',mx:1500,md:3000,rt:'iv',note:'Give the same daily mg as the current oral dose. For status, use the loading dose.'},
+    {l:'IV loading (status)',b:'dose',lo:50,hi:60,n:1,fq:'single dose, over 10 min',f:'single IV dose over 10 min',mx:4500,rt:'iv',noinf:1,note:'60 mg/kg once, maximum 4500 mg (Harriet Lane). Frank Shann: 50 mg/kg, maximum 2500 mg. Then start maintenance. Dilute as your unit does; the 60-minute infusion is for maintenance doses only.'}],
  fm:[{n:'Syrup 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'},{n:'Tab 750 mg',c:750,u:'tab',rt:'po'},{n:'Tab 1000 mg',c:1000,u:'tab',rt:'po'},
      {n:'Inj 500 mg/5 ml (100 mg/ml)',c:100,u:'ml',rt:'iv'}],
  co:[],
@@ -986,7 +987,7 @@ function card(x,sheet){
     ${r.note?`<div class="rule">${r.note}</div>`:''}
     ${byAge&&st.w>=ADULT_KG&&x.id!=='mtk'?'<div class="rule"><b>Adult dose.</b> No age entered and the weight is 40 kg or more, so the 12 y and over dose is used. Enter the age to change this.</div>':byAge?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
   </div>
-  ${r.rt==='iv'&&x.inf?infLine(x.inf,g.mg):''}
+  ${r.rt==='iv'&&x.inf&&!r.noinf?infLine(x.inf,g.mg):''}
   ${x.ci?`<p class="ci">${x.ci}</p>`:''}
   <table><thead><tr><th scope="col">Available as</th><th scope="col" style="text-align:right">Give per dose</th></tr></thead><tbody>${fs.map(f=>formRow(f,d,f===g.f)).join('')}</tbody></table>
   ${x.src?`<p class="src">Reference: ${x.src}</p>`:''}
