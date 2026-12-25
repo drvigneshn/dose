@@ -69,3 +69,5 @@ v1.23.7: a regimen can carry `ov:[months, changes, label]`, another mg/kg dose f
 v1.23.8: `sh:[mg/kg, label]` on a regimen sets the dose shown (and its label beside the frequency) when the top of the range is not the usual or starting dose; it works on any regimen index, `QU` only on index 0. Without either, the card opens at the top of the range, so give every wide range (IV and blood-pressure drugs above all) an `sh` or `QU` value from the books. For `sh` regimens given as tablets the card prints the calculated dose when the quarter tablet is more than 12% off.
 
 Dose changes (Dr Vignesh, 24 Dec 2026): no more dose changes without the doctor's yes. If a shown dose differs from the books, list it with page numbers and ask. No further adult dosing; keep the maximum doses.
+
+Regimen `sm:[mg/day under 12 y, from 12 y]` limits only the starting dose shown (carbamazepine, enalapril, amlodipine); range and maximum stay.

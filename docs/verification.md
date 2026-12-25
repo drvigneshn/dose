@@ -205,3 +205,16 @@ Shown dose lowered from 10 to 3 mg/kg/day in 2 doses, by Dr Vignesh's decision. 
 - Opens at 0.02 mg/kg/day in 2 doses, max 0.5 mg per dose. The Maximum tab is 0.2 mg/kg/day in 3 doses, max 8 mg/day.
 - Oral only: the IV status dose (Frank Shann) is not included.
 - No other drug's dose or text changed.
+
+## v1.24.1 four starting doses corrected (approved by Dr Vignesh)
+
+| Drug | Before | Now | Harriet Lane |
+|---|---|---|---|
+| Esomeprazole | 10 mg at any weight under 20 kg | up to 5 kg 2.5 mg, to 7.5 kg 5 mg, then 10 mg; not under 1 month | p. 989 |
+| Carbamazepine start | 10 mg/kg/day, no starting limit | at most 200 mg/day under 12 y, 400 mg/day from 12 y | pp. 901–902 |
+| Enalapril start | 0.1 mg/kg, no starting limit | at most 5 mg | p. 975 |
+| Amlodipine start | 0.1 mg/kg, no starting limit | at most 5 mg | p. 859 (2.5 mg from 6 y, adult 2.5–5 mg) |
+
+Ranges and maximum doses are unchanged. With no age entered, 12 y is taken as 40 kg.
+Compared with Harriet Lane: 106 of 125 options are in it, 71 matched at 5–70 kg. Still open: linezolid 8-hourly under 12 y,
+gentamicin 7.5 mg/kg/day, levetiracetam start 20 mg/kg/day, levetiracetam loading 60 mg/kg. Newborn doses were not compared.

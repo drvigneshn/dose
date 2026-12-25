@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.24.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.24.1</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -628,8 +628,8 @@ const D=[
      {n:'Inj 100 mg/ml (5 ml vial)',c:100,u:'ml',rt:'iv'}],
  co:[],
  ci:'Avoid in active liver disease and urea cycle disorders. Check liver function, platelets and ammonia if drowsy.'},
-{id:'cbz',src:'Meharban Singh, p. 56',cat:'sz',n:'Carbamazepine',cl:'Anticonvulsant',
- r:[{l:'Oral',b:'day',lo:10,hi:30,n:3,f:'every 8 h (12-hourly if retard)',md:1000,rt:'po',note:'Start at 30–50% of the target dose and increase every 5–7 days.'}],
+{id:'cbz',src:'Meharban Singh, p. 56; Harriet Lane Handbook (24th ed.), pp. 901–902',cat:'sz',n:'Carbamazepine',cl:'Anticonvulsant',
+ r:[{l:'Oral',b:'day',lo:10,hi:30,n:3,f:'every 8 h (12-hourly if retard)',md:1000,sm:[200,400],rt:'po',note:'Starting dose shown: 10 mg/kg/day, at most 200 mg/day under 12 y and 400 mg/day from 12 y (Harriet Lane). Increase every 5–7 days.'}],
  fm:[{n:'Syrup 100 mg/5 ml',c:20,u:'ml',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'},{n:'Tab 200 mg',c:200,u:'tab',rt:'po'},{n:'Tab 400 mg',c:400,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid with MAO inhibitors, AV block, bone-marrow depression and porphyria, and in absence or myoclonic epilepsy.'},
@@ -668,13 +668,13 @@ const D=[
  fm:[{n:'Inj 2 mg/ml (1 ml)',c:2,u:'ml',rt:'iv'}],
  co:[],
  ci:'Longer-acting than diazepam with less hypotension and respiratory depression, but still monitor breathing.'},
-{id:'amd',src:'Meharban Singh, p. 82',cat:'hp',n:'Amlodipine',cl:'Calcium-channel blocker',
- r:[{l:'Oral',b:'day',lo:0.05,hi:0.5,n:1,f:'once daily (every 12–24 h)',mx:10,md:10,rt:'po',note:'Start low and titrate to blood pressure. Adult 5–10 mg once daily.'}],
+{id:'amd',src:'Meharban Singh, p. 82; Harriet Lane Handbook (24th ed.), p. 859',cat:'hp',n:'Amlodipine',cl:'Calcium-channel blocker',
+ r:[{l:'Oral',b:'day',lo:0.05,hi:0.5,n:1,f:'once daily (every 12–24 h)',mx:10,md:10,sm:[5,5],rt:'po',note:'Start low, at most 5 mg, and titrate to blood pressure. Harriet Lane starts at 2.5 mg from 6 y. Adult 5–10 mg once daily.'}],
  fm:[{n:'Tab 2.5 mg',c:2.5,u:'tab',rt:'po'},{n:'Tab 5 mg',c:5,u:'tab',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'}],
  co:[],
  ci:'Starting dose shown. Ankle swelling, headache and flushing are common.'},
-{id:'ena',src:'Meharban Singh, p. 84',cat:'hp',n:'Enalapril',cl:'ACE inhibitor',
- r:[{l:'Oral',b:'day',lo:0.1,hi:1,n:1,f:'once daily (or divided every 12 h)',mx:20,md:40,rt:'po',note:'Start low and titrate. Adult 5 mg to start, usual 10–20 mg, maximum 40 mg a day.'}],
+{id:'ena',src:'Meharban Singh, p. 84; Harriet Lane Handbook (24th ed.), p. 975',cat:'hp',n:'Enalapril',cl:'ACE inhibitor',
+ r:[{l:'Oral',b:'day',lo:0.1,hi:1,n:1,f:'once daily (or divided every 12 h)',mx:20,md:40,sm:[5,5],rt:'po',note:'Start low, at most 5 mg, and titrate. Adult 5 mg to start, usual 10–20 mg, maximum 40 mg a day.'}],
  fm:[{n:'Tab 2.5 mg',c:2.5,u:'tab',rt:'po'},{n:'Tab 5 mg',c:5,u:'tab',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 20 mg',c:20,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in aortic stenosis, bilateral renal artery stenosis and GFR below 30 ml/min/1.73 m². Check potassium and creatinine. Cough and angioedema.'},
@@ -727,8 +727,8 @@ const D=[
  co:[],
  ci:'Give 30 min before food. Capsule may be opened and the granules sprinkled on soft food; do not chew them.'},
 {id:'esm',br:'Nexpro',src:'Harriet Lane Handbook (24th ed.), p. 989',cat:'gi',n:'Esomeprazole',cl:'Proton-pump inhibitor',
- r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[20,10,1],[1e9,20,1]],
-     note:'Without age, weight bands are used: under 20 kg 10 mg, 20 kg and over 20 mg once daily (1–11 y: 10 or 20 mg).'}],
+ r:[{l:'Oral',b:'dose',lo:0,hi:0,n:1,f:'once daily, before food',rt:'po',wb:[[5.001,2.5,1],[7.501,5,1],[20,10,1],[1e9,20,1]],
+     note:'By weight, once daily: up to 5 kg 2.5 mg, over 5 to 7.5 kg 5 mg, over 7.5 kg 10 mg, 20 kg and over 20 mg (Harriet Lane). The 10 mg tablet does not suit babies of 7.5 kg or less.'}],
  fm:[{n:'Tab 10 mg (Nexpro 10)',c:10,u:'tab',ns:1,rt:'po'}],
  co:['Esomeprazole 40 mg + Domperidone 30 mg SR cap'],
  ci:'Check the form of your brand: some 10 mg products are sachets or dispersible tablets. Do not crush enteric-coated tablets.'}
@@ -788,7 +788,7 @@ const labOK=s=>!s.lab||(st.ageM!=null?st.ageM>=s.lab[0]&&st.ageM<s.lab[1]:!s.by|
 const gives=(s,d)=>Object.keys(s.i).filter(k=>K[k].k||K[k].fix).map(k=>K[k].n.toLowerCase()+' '+fmtMg(sGot(s,d,k))+' mg').join(' + ');
 /* minimum age in months, taken from each drug's own caution text */
 const MINAGE={aes:[3,'Not under 3 months'],ibu:[3,'Avoid under 3 months'],mef:[6,'Not under 6 months'],dxm:[48,'Not under 4 years'],lev:[24,'Not under 2 years'],brx:[24,'Not under 2 years'],
- cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks'],los:[72,'Not under 6 years'],oxc:[72,'Avoid under 6 years'],dzp:[1,'Not under 1 month']};
+ cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks'],los:[72,'Not under 6 years'],oxc:[72,'Avoid under 6 years'],dzp:[1,'Not under 1 month'],esm:[1,'Not under 1 month']};
 /* age-based doses and caps, taken from each drug's own note */
 const AGED={
  prd:m=>m<36?{mx:20,md:20,t:'2 y and under: up to 20 mg/day'}:m<72?{mx:30,md:30,t:'3–5 y: up to 30 mg/day'}:m<144?null:{lo:1,hi:1,mx:50,md:50,t:'12 y and over: 1 mg/kg/day, up to 50 mg'},
@@ -806,7 +806,7 @@ const AGED={
  sal:m=>m>=144?{mx:4,md:16,t:'12 y and over: up to 4 mg per dose'}:null,
  acv:m=>m>=144?{lo:10,hi:10,t:'12 y and over: 10 mg/kg/dose'}:null};
 const ageTxt=m=>{const y=Math.floor(m/12),mo=Math.round(m%12);return y?(mo?`${y} y ${mo} m`:`${y} y`):`${mo} m`};
-const minTxt=m=>m<2?'6 wk':m<24?m+' mo':m/12+' y';
+const minTxt=m=>m===1.5?'6 wk':m<24?m+' mo':m/12+' y';
 const expWt=m=>m<12?m/2+4:m<72?2*m/12+8:3*m/12+7;
 
 const $=s=>document.querySelector(s);
@@ -890,18 +890,20 @@ function formRow(f,d,use){
 const fp=n=>n%1===0?0:n%0.5===0?1:2;
 function glance(x,w,ri=0){
   /* mg/kg shown: r.sh [mg/kg, label] on any regimen, else QU (regimen 0), else the top of the range */
-  const A=ageReg(x,x.r[ri],ri),r=A.r,u=(r.sh&&r.sh[0])||(ri===0&&QU[x.id])||r.hi,d=A.fixed!=null?{hi:A.fixed,cap:false}:calc({...r,lo:u,hi:u},w),mg=d.hi;
+  const A=ageReg(x,x.r[ri],ri),r=A.r,u=(r.sh&&r.sh[0])||(ri===0&&QU[x.id])||r.hi,d=A.fixed!=null?{hi:A.fixed,cap:false}:calc({...r,lo:u,hi:u},w);
+  /* sm:[mg/day under 12 y, from 12 y] = limit on the starting dose shown; the range and maximum on the card stay as they are */
+  const sl=r.sm?r.sm[effAge(x)>=144?1:0]:null,lim=sl&&d.hi*r.n>sl+1e-9?sl:null,mg=lim?lim/r.n:d.hi;
   const fs=x.fm.filter(f=>f.rt===r.rt);
   if(w>=30){
     const t=fs.filter(f=>f.u==='tab'||f.u==='cap').map(f=>{const n=f.u==='cap'||f.ns?Math.round(mg/f.c):Math.round(mg/f.c*4)/4;return{f,n,err:Math.abs(n*f.c-mg)/mg}})
       
       .filter(o=>o.n>=0.5&&o.n<=2&&(o.err<=0.02||(o.err<=0.12&&!fs.some(f=>f.u==='ml')))).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1)||a.err-b.err)[0];
-    if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+    if(t)return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,lim,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
   }
   if(!fs.some(f=>f.u==='ml')){const t=fs.map(f=>({f,n:f.ns||f.u==='cap'?Math.round(mg/f.c):Math.round(mg/f.c*4)/4})).filter(o=>o.n>=0.5&&Math.abs(o.n*o.f.c-mg)/mg<=0.12).sort((a,b)=>fp(a.n)-fp(b.n)||Math.abs(a.n-1)-Math.abs(b.n-1))[0]||{f:fs[0],n:fs[0].ns||fs[0].u==='cap'?Math.round(mg/fs[0].c):Math.round(mg/fs[0].c*4)/4};
     /* a starting dose (r.sh) is never raised by more than a third to reach a quarter tablet */
-    if(t.n<0.25||((t.f.ns||t.f.u==='cap')&&Math.abs(t.n*t.f.c-mg)/mg>0.12)||(r.sh&&t.n*t.f.c>mg*4/3))return{f:t.f,amt:'—',mg,r,cap:d.cap,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
-    return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj}}
+    if(t.n<0.25||((t.f.ns||t.f.u==='cap')&&Math.abs(t.n*t.f.c-mg)/mg>0.12)||(r.sh&&t.n*t.f.c>mg*4/3))return{f:t.f,amt:'—',mg,r,cap:d.cap,lim,small:1,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+    return{f:t.f,amt:qtr(t.n)+' '+t.f.u,mg:t.n*t.f.c,r,cap:d.cap,lim,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj}}
   /* a regimen can fix its own strength (r.qs): nasal midazolam needs the 5 mg/ml ampoule to keep the volume small */
   const qs=r.qs||(typeof QS[x.id]==='function'?QS[x.id](w):QS[x.id]);
   let f=fs.find(f=>f.n.startsWith(qs))||fs.find(f=>f.u==='ml');
@@ -909,7 +911,7 @@ function glance(x,w,ri=0){
   if(mg/f.c>10){const a=fs.filter(g=>g.u==='ml'&&!/^Drops/.test(g.n)&&g.c>f.c).sort((p,q)=>p.c-q.c).find(g=>mg/g.c<=10);if(a)f=a}
   if(mg/f.c<0.2&&!r.qs){const a=fs.filter(g=>g.u==='ml'&&g.c<f.c).sort((p,q)=>q.c-p.c).find(g=>mg/g.c>=0.2)||fs.filter(g=>g.u==='ml').sort((p,q)=>p.c-q.c)[0];if(a)f=a}
   const v=rMl(mg/f.c);
-  return{f,amt:v+' ml',mg,r,cap:d.cap,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
+  return{f,amt:v+' ml',mg,r,cap:d.cap,lim,byAge:A.fixed!=null&&!A.band,band:!!A.band,ageAdj:A.ageAdj};
 }
 function srow(s){
   const dot=`<span class="dot" style="background:var(--c2)"></span>`,m=sMin(s);
@@ -947,7 +949,7 @@ function qrow(x){
   const g=glance(x,st.w),what=x.dose?(x.dose.startsWith('amox')?' amox':x.dose.startsWith('pip')?' pip':x.dose.startsWith('comb')?' combined':' TMP'):'';
   const from=(st.ageM==null&&MINAGE[x.id]?` · <span class="from">from ${minTxt(MINAGE[x.id][0])}</span>`:'')+(st.ageM==null&&AGED[x.id]?` · <span class="from">${adultByWt(x)?'adult dose (40 kg+)':'dose by age'}</span>`:'')+(g.ageAdj&&st.ageM!=null?` · <span class="from">${(x.id==='ond'||x.id==='dzp'||x.id==='adn'||(x.id==='prd'&&st.ageM<144))?'age cap':'12 y+ dose'}</span>`:'');
   return `<button class="qrow" data-go="${x.id}"><span class="qn"><b>${dot}${x.n}</b><small>${fq(g.r)}${x.r.length>1&&g.r.l!=='Oral'?' · '+g.r.l:''}${from}</small></span>
-  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):`(${g.r.sh?g.r.sh[0]:QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w);return g.cap?'<small class="qx">at max dose</small>':(m.dose||m.day)&&!g.byAge&&!g.band?`<small>max ${m.dose?fmtMg(m.dose)+' mg':fmtMg(m.day)+' mg/day'}</small>`:''})()}</span>
+  <span class="qm"><b>${fmtMg(g.mg)} mg</b><small>${g.byAge?(adultByWt(x)?'(adult dose)':'(by age)'):g.band?(g.r.fx?'(fixed dose)':'(by weight band)'):g.lim?'(starting limit)':`(${g.r.sh?g.r.sh[0]:QU[x.id]??g.r.hi} mg/kg${g.r.b==='day'?'/day':'/dose'})`}</small>${what?'<small>'+what.trim()+'</small>':''}${(()=>{const m=maxInfo(g.r,st.w);return g.cap?'<small class="qx">at max dose</small>':(m.dose||m.day)&&!g.byAge&&!g.band?`<small>max ${m.dose?fmtMg(m.dose)+' mg':fmtMg(m.day)+' mg/day'}</small>`:''})()}</span>
   <span class="qd"><b>${g.amt}</b><small>${g.small?(g.mg<g.f.c?`no ${g.f.u==='cap'?'capsule':'tablet'} small enough`:`no ${g.f.u==='cap'?'capsule':'tablet'} matches`):g.f.n.replace(/^(Dry syrup|Suspension|Syrup|Inj|Infusion) /,'').replace(/ \(.*\)$/,'').replace(/ mg\/(\d+) ml/,'/$1').replace(/ mg\/ml/,'/ml').replace(' vial in ','/')}</small></span></button>`;
 }
 function infLine(i,mg){
@@ -979,6 +981,7 @@ function card(x,sheet){
     ${r.wb||g.byAge?'':`<div class="rule">Range ${d.lo===d.hi||fmtMg(d.lo)===fmtMg(d.hi)?fmtMg(d.hi):fmtMg(d.lo)+'–'+fmtMg(d.hi)} mg per dose · ${rule}</div>`}
     <div class="rule">${[r.n>1?`This dose ×${g.r.n} = ${fmtMg(g.mg*g.r.n)} mg/day`:'',mxt].filter(Boolean).join(' · ')}</div>
     ${g.cap?'<span class="cap">Capped at maximum dose</span>':''}
+    ${g.lim?`<div class="rule"><b>Starting limit</b> ${fmtMg(g.lim)} mg/day, reached at this weight.</div>`:''}
     ${exact?`<div class="rule">${exact}</div>`:''}
     ${r.note?`<div class="rule">${r.note}</div>`:''}
     ${byAge&&st.w>=ADULT_KG&&x.id!=='mtk'?'<div class="rule"><b>Adult dose.</b> No age entered and the weight is 40 kg or more, so the 12 y and over dose is used. Enter the age to change this.</div>':byAge?'<div class="rule"><b>Dose depends on age.</b> Without age this uses the weight-based dose; add age for the age-based dose.</div>':''}
