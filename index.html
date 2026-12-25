@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.23.9</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.24.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -645,6 +645,12 @@ const D=[
  fm:[{n:'Tab 5 mg',c:5,u:'tab',rt:'po'},{n:'Tab 10 mg',c:10,u:'tab',rt:'po'},{n:'Tab 20 mg',c:20,u:'tab',rt:'po'}],
  co:[],
  ci:'Avoid in myasthenia gravis. Drowsiness, behaviour change and constipation.'},
+{id:'clz',src:'Meharban Singh, p. 57; Harriet Lane Handbook (24th ed.), pp. 936–937; Frank Shann, Drug Doses (17th ed.), p. 23',cat:'sz',n:'Clonazepam',cl:'Benzodiazepine anticonvulsant',
+ r:[{l:'Starting dose',b:'day',lo:0.01,hi:0.03,sh:[0.02,'starting dose 0.02 mg/kg/day'],n:2,f:'every 12 h (8–12 h)',mx:0.5,md:1,rt:'po',note:'Increase every 3 days as needed, by no more than 0.25–0.5 mg a day. From 10 y or 30 kg, Harriet Lane starts at 1.5 mg/day in 3 doses; the other two books start at up to 0.5 mg twice a day, used here.'},
+    {l:'Maximum',b:'day',lo:0.2,hi:0.2,n:3,f:'every 8 h',md:8,rt:'po',note:'The highest dose, reached slowly. Not a starting dose. Adult maintenance 4–8 mg/day (Meharban Singh).'}],
+ fm:[{n:'Tab 0.25 mg',c:0.25,u:'tab',rt:'po'},{n:'Tab 0.5 mg',c:0.5,u:'tab',rt:'po'},{n:'Tab 1 mg',c:1,u:'tab',rt:'po'},{n:'Tab 2 mg',c:2,u:'tab',rt:'po'}],
+ co:[],
+ ci:'Not clobazam: the mg dose is much smaller. Avoid in severe liver disease and narrow-angle glaucoma. Drowsiness, behaviour change and more secretions; watch breathing. Do not stop suddenly.'},
 {id:'mdz',src:'Meharban Singh, p. 61; Harriet Lane Handbook (24th ed.), p. 33',cat:'sz',n:'Midazolam',cl:'Benzodiazepine',
  r:[{l:'IV / IM (status)',b:'dose',lo:0.2,hi:0.2,n:1,fq:'single dose',f:'bolus, then 0.1–0.2 mg/kg/h infusion',mx:10,rt:'iv'},
     {l:'Intranasal / buccal',b:'dose',lo:0.3,hi:0.3,n:1,qs:'Inj 5 mg/ml',fq:'single dose',f:'single dose until IV access',mx:10,rt:'iv',note:'Use the IV solution (5 mg/ml).'}],
@@ -738,7 +744,7 @@ const QX={amc:7.5,prd:5,bud:3};
 const QU={mgs:50,van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','snb','ipr','bud','adn','prd','dex','hct','mpd','mgs','amn','ond','dom',
  'amx','amc','aes','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
- 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','vk','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
+ 'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','vk','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','clz','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
 const fq=r=>r.fq||FQ[r.n];

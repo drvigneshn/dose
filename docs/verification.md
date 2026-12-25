@@ -193,3 +193,15 @@ Shown dose lowered from 10 to 3 mg/kg/day in 2 doses, by Dr Vignesh's decision. 
 - 20 kg: calculated 30 mg twice a day, shown as 25 mg (half a 50 mg tablet); it was 100 mg twice a day. 70 kg: 100 mg twice a day (was 350 mg).
 - 6 kg and under: exact mg shown, no tablet is small enough.
 - All drugs' shown doses were also compared with Frank Shann (not in it or unreadable there: levocetirizine, levodropropizine, ambroxol and a few others). A full comparison with Harriet Lane is not done.
+
+## v1.24.0 clonazepam added
+
+| Reference | Start | Highest |
+|---|---|---|
+| Meharban Singh p. 57 | 0.01–0.03 mg/kg/day every 8–12 h; adult 0.5 mg every 12 h | 0.2 mg/kg/day; adult maintenance 4–8 mg/day |
+| Harriet Lane pp. 936–937 | 0.01–0.03 mg/kg/day in 2–3 doses; from 10 y or 30 kg 1.5 mg/day in 3 doses | 0.2 mg/kg/day in 3 doses; older 20 mg/day |
+| Frank Shann p. 23 | 0.01 mg/kg (max 0.5 mg) 12-hourly | 0.1 mg/kg (max 5 mg) 6–12-hourly |
+
+- Opens at 0.02 mg/kg/day in 2 doses, max 0.5 mg per dose. The Maximum tab is 0.2 mg/kg/day in 3 doses, max 8 mg/day.
+- Oral only: the IV status dose (Frank Shann) is not included.
+- No other drug's dose or text changed.
