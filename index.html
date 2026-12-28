@@ -255,7 +255,7 @@ footer a{color:var(--acc)}
     <section><h3>References used to build this app</h3>
       <ul class="refs"><li><strong>Drug Dosages in Children, Meharban Singh (9th edition)</strong>: main reference; drug cards give the page</li><li><strong>The Harriet Lane Handbook, 24th edition</strong> (Johns Hopkins): cross-check; drug cards give the page</li><li><strong>Drug Doses, Frank Shann (17th edition)</strong>: cross-check; drug cards give the page</li><li>IAP Drug Formulary (Indian Academy of Pediatrics)</li><li>BNF for Children (BNFc)</li><li>IV dilution and infusion chart: unit ward protocol</li></ul></section>
   </div>
-  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.25.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
+  <p class="cred">Decision support for trained health-care professionals only · <span class="ver">v1.26.0</span> · created by Dr Vignesh N · a <a href="https://pediaos.com" target="_blank" rel="noopener">PediaOS</a> tool · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Feedback: <span id="fb">contact@pediaos.com</span><span id="visits" hidden></span></p>
 </footer>
 <div class="rate" id="rate" role="region" aria-label="Rate Dose Companion" hidden>
   <p><b>Finding Dose Companion useful?</b> A rating on Google Play helps other doctors find it.</p>
@@ -418,8 +418,9 @@ const D=[
  fm:[{n:'Suspension 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Tab 125 mg',c:125,u:'tab',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:['Cefuroxime 250 mg + Clavulanate 62.5 mg tab','Cefuroxime 500 mg + Clavulanate 125 mg tab'],
  ci:''},
-{id:'cfl',src:'Meharban Singh, p. 39',cat:'am',n:'Cephalexin',cl:'1st-generation cephalosporin',
- r:[{l:'Oral',b:'day',lo:25,hi:50,n:3,f:'every 8 h',mx:500,md:2000,rt:'po'}],
+{id:'cfl',src:'Meharban Singh, p. 39; Frank Shann, Drug Doses (17th ed.), p. 19',cat:'am',n:'Cephalexin',cl:'1st-generation cephalosporin',
+ r:[{l:'Oral',b:'day',lo:25,hi:50,n:3,f:'every 8 h',mx:500,md:2000,rt:'po'},
+    {l:'UTI prophylaxis',b:'dose',lo:12.5,hi:12.5,n:1,fq:'once at night',f:'once at night',mx:250,md:250,rt:'po',note:'From Frank Shann: 12.5 mg/kg at night, maximum 250 mg.'}],
  fm:[{n:'Drops 100 mg/ml',c:100,u:'ml',rt:'po'},{n:'Dry syrup 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Dry syrup 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'DT 125 mg',c:125,u:'tab',rt:'po'},{n:'Cap 250 mg',c:250,u:'cap',rt:'po'},{n:'Cap 500 mg',c:500,u:'cap',rt:'po'}],
  co:[],
  ci:'Severe skin and bone infections may need up to 100 mg/kg/day.'},
@@ -428,12 +429,17 @@ const D=[
  fm:[{n:'Suspension 125 mg/5 ml',c:25,u:'ml',rt:'po'},{n:'Suspension 250 mg/5 ml',c:50,u:'ml',rt:'po'},{n:'Tab 250 mg',c:250,u:'tab',rt:'po'},{n:'Tab 500 mg',c:500,u:'tab',rt:'po'}],
  co:[],
  ci:'Many interactions (CYP3A4). Caution with QT prolongation.'},
-{id:'ctx',src:'Meharban Singh, p. 48',cat:'am',n:'Cotrimoxazole',cl:'Sulfonamide + trimethoprim',dose:'trimethoprim component',
+{id:'ctx',br:'Septran Bactrim co-trimoxazole',src:'Meharban Singh, p. 48; Harriet Lane Handbook (24th ed.), p. 1231; Frank Shann, Drug Doses (17th ed.), p. 25',cat:'am',n:'Cotrimoxazole',cl:'Sulfonamide + trimethoprim',dose:'trimethoprim component',
  r:[{l:'Treatment',b:'day',lo:6,hi:8,n:2,f:'every 12 h',mx:160,md:320,rt:'po'},
-    {l:'UTI prophylaxis',b:'dose',lo:2,hi:2,n:1,f:'once at night',mx:80,md:80,rt:'po'}],
+    {l:'UTI prophylaxis',b:'dose',lo:2,hi:2,n:1,fq:'once at night',f:'once at night',mx:80,md:80,rt:'po',note:'Trimethoprim per kg, once a day: Meharban Singh 1–3 mg, Harriet Lane 2–4 mg, Frank Shann 2 mg (maximum 80 mg).'}],
  fm:[{n:'Suspension TMP 40 + SMX 200 mg/5 ml',c:8,u:'ml',rt:'po'},{n:'Paed tab TMP 20 + SMX 100',c:20,u:'tab',rt:'po'},{n:'SS tab TMP 80 + SMX 400',c:80,u:'tab',rt:'po'},{n:'DS tab TMP 160 + SMX 800',c:160,u:'tab',rt:'po'}],
  co:[],
  ci:'Not under 6 weeks. Avoid in G6PD deficiency.'},
+{id:'nit',br:'Furadantin Niftran',src:'Meharban Singh, p. 51; Harriet Lane Handbook (24th ed.), p. 1132; Frank Shann, Drug Doses (17th ed.), p. 75',cat:'am',n:'Nitrofurantoin',cl:'Urinary antibacterial',
+ r:[{l:'UTI prophylaxis',b:'dose',lo:1,hi:2,sh:[1,'1 mg/kg shown'],n:1,fq:'once at night',f:'once at night, with food or milk',mx:100,md:100,rt:'po',ov:[144,{mn:50},'12 y and over: 50–100 mg'],note:'Prophylaxis only; the dose to treat cystitis is higher and is not on this card. Not for pyelonephritis.'}],
+ fm:[{n:'Suspension 25 mg/5 ml',c:5,u:'ml',rt:'po'},{n:'Tab 50 mg',c:50,u:'tab',rt:'po'},{n:'Tab 100 mg',c:100,u:'tab',rt:'po'}],
+ co:[],
+ ci:'Not under 1 month. Avoid in G6PD deficiency and renal impairment (GFR below 60). Can cause nausea, rash, and lung, liver or nerve toxicity. Do not split SR tablets or capsules.'},
 {id:'met',src:'Meharban Singh, p. 99',cat:'am',n:'Metronidazole',cl:'Nitroimidazole',
  r:[{l:'Amoebiasis',b:'day',lo:35,hi:50,n:3,f:'every 8 h × 7–10 days',mx:750,md:2250,rt:'po'},
     {l:'Giardiasis',b:'day',lo:15,hi:20,n:3,f:'every 8 h × 5–7 days',mx:250,md:750,rt:'po'},
@@ -744,7 +750,7 @@ const QS={ond:'Syrup 2',dom:'Syrup 5',phb:'Inj 200',pht:'Inj 50',vpa:'Syrup 200'
 const QX={amc:7.5,prd:5,bud:3};
 const QU={mgs:50,van:15,ctr:100,cld:20,gen:5,amk:15,cfl:40,mer:40,dxm:1,dom:0.25,phb:20,pht:20,vpa:10,cbz:10,oxc:8,clb:0.1,mdz:0.2,dzp:0.3,lzp:0.1,amd:0.1,ena:0.1,ate:0.5,ppl:0.5,los:0.7,hdz:0.5};
 const ORDER=['pcm','ibu','mef','cet','lcz','fex','cpm','hyd','pro','dxm','lev','amb','brx','sal','lsb','mtk','snb','ipr','bud','adn','prd','dex','hct','mpd','mgs','amn','ond','dom',
- 'amx','amc','aes','azi','cfx','cpd','cfl','ctx','met','lnz','cxm','cla',
+ 'amx','amc','aes','azi','cfx','cpd','cfl','ctx','nit','met','lnz','cxm','cla',
  'ctr','cft','amp','cfz','caz','cld','ptz','cps','mer','van','acv','vk','gen','amk','lvt','phb','pht','vpa','cbz','oxc','clb','clz','mdz','dzp','lzp','amd','ena','ate','ppl','los','lab','hdz','pan','rbp','lsz','esm'];
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const FQ={1:'once daily',2:'every 12 h',3:'every 8 h',4:'every 6 h'};
@@ -789,7 +795,7 @@ const labOK=s=>!s.lab||(st.ageM!=null?st.ageM>=s.lab[0]&&st.ageM<s.lab[1]:!s.by|
 const gives=(s,d)=>Object.keys(s.i).filter(k=>K[k].k||K[k].fix).map(k=>K[k].n.toLowerCase()+' '+fmtMg(sGot(s,d,k))+' mg').join(' + ');
 /* minimum age in months, taken from each drug's own caution text */
 const MINAGE={aes:[3,'Not under 3 months'],ibu:[3,'Avoid under 3 months'],mef:[6,'Not under 6 months'],dxm:[48,'Not under 4 years'],lev:[24,'Not under 2 years'],brx:[24,'Not under 2 years'],
- cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks'],los:[72,'Not under 6 years'],oxc:[72,'Avoid under 6 years'],dzp:[1,'Not under 1 month'],esm:[1,'Not under 1 month']};
+ cet:[6,'Not under 6 months'],hyd:[6,'Not under 6 months'],azi:[6,'Avoid under 6 months'],fex:[6,'Not under 6 months'],lsb:[24,'Oral form not under 2 years'],lcz:[24,'Avoid under 2 years'],cpm:[24,'Avoid under 2 years'],pro:[24,'Contraindicated under 2 years'],ctx:[1.5,'Not under 6 weeks'],los:[72,'Not under 6 years'],oxc:[72,'Avoid under 6 years'],dzp:[1,'Not under 1 month'],esm:[1,'Not under 1 month'],nit:[1,'Not under 1 month']};
 /* age-based doses and caps, taken from each drug's own note */
 const AGED={
  prd:m=>m<36?{mx:20,md:20,t:'2 y and under: up to 20 mg/day'}:m<72?{mx:30,md:30,t:'3–5 y: up to 30 mg/day'}:m<144?null:{lo:1,hi:1,mx:50,md:50,t:'12 y and over: 1 mg/kg/day, up to 50 mg'},

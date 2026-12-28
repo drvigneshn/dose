@@ -223,3 +223,11 @@ gentamicin 7.5 mg/kg/day, levetiracetam start 20 mg/kg/day (loading added in v1.
 
 60 mg/kg once over 10 min, max 4500 mg (Harriet Lane pp. 33, 1074). Frank Shann p. 59: 50 mg/kg, max 2500 mg, over 10 min.
 No book gives a dilution for it, so the card shows no infusion line on this tab (`noinf:1`).
+
+## v1.26.0 UTI prophylaxis: nitrofurantoin (new), cephalexin (new tab), cotrimoxazole (unchanged)
+
+| Drug, once at night | App | Meharban Singh | Harriet Lane | Frank Shann |
+|---|---|---|---|---|
+| Nitrofurantoin | 1 mg/kg shown, range 1–2, max 100 mg; 12 y+ 50–100 mg | p. 51: 1–2 mg/kg | p. 1132: 1–2 mg/kg, max 100 mg; 12 y+ 50–100 mg | p. 75: 1–2 mg/kg, adult 50–100 mg |
+| Cephalexin | 12.5 mg/kg, max 250 mg | none | none | p. 19: 12.5 mg/kg, max 250 mg |
+| Cotrimoxazole (TMP) | 2 mg/kg, max 80 mg | p. 48: 1–3 mg/kg | p. 1231: 2–4 mg/kg | p. 25: 2 mg/kg, max 80 mg |
